@@ -276,7 +276,7 @@ export function Header({ logoSheet }: { logoSheet: LogoSheet | null }) {
                 pointerEvents: showNav ? 'auto' : 'none',
               }}
             >
-              ¿Agendamos un tinto?
+              Diagnóstico gratis
             </Link>
           </div>
           <button

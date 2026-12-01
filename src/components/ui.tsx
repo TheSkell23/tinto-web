@@ -268,7 +268,7 @@ export function ClosingCard({
   title,
   accent,
   text,
-  cta = '¿Agendamos un tinto?',
+  cta = 'Agenda tu diagnóstico gratis',
   href = '/agendar',
   rows,
 }: {

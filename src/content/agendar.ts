@@ -1,15 +1,15 @@
 export const agendarHero = {
-  ghost: 'Reserva tu cita',
-  title: '¿Agendamos un',
-  accent: 'tinto?',
-  text: 'Elige cómo, cuándo y déjanos tus datos. Te confirmamos por correo en menos de 24 horas.',
+  ghost: 'Reserva tu diagnóstico',
+  title: 'Agenda tu diagnóstico',
+  accent: 'gratis',
+  text: 'Elige día, hora y déjanos tus datos. Te confirmamos por WhatsApp en menos de 24 horas.',
 };
 
 export const bookingChannels = [
   {
-    name: 'Demo por videollamada',
-    meta: '20 min',
-    desc: 'Te mostramos Tinto con tus propios datos, sin salir de la oficina.',
+    name: 'Diagnóstico por videollamada',
+    meta: '30 min',
+    desc: 'Revisamos tus procesos y te decimos qué automatizar primero.',
   },
 ] as const;
 
@@ -29,4 +29,9 @@ export const months = [
   'dic',
 ] as const;
 export const timeSlots = ['9:00', '10:00', '11:00', '14:00', '15:00', '16:00'] as const;
-export const bookingWants = ['Captar leads', 'Precalificar', 'Pipeline', 'Reportes'] as const;
+export const bookingWants = [
+  'Responder mensajes',
+  'Agendar citas',
+  'Seguimiento de clientes',
+  'Cobros y reportes',
+] as const;

@@ -94,7 +94,7 @@ export default function SolucionesPage() {
           accent={solHero.accent}
           text={solHero.text}
           primary={{ label: 'Ver soluciones', href: '#tipos' }}
-          secondary={{ label: 'Agendar una demo →', href: '/agendar' }}
+          secondary={{ label: 'Diagnóstico gratis →', href: '/agendar' }}
         >
           <AssignBoard
             title={solHero.board.title}
@@ -518,10 +518,10 @@ export default function SolucionesPage() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: u(1.4), flexWrap: 'wrap' }}>
                 <Button href="/agendar" lift>
-                  ¿Agendamos un tinto?
+                  Agenda tu diagnóstico gratis
                 </Button>
                 <Link href="/contacto" className="link-brand" style={{ fontSize: textSize(1.05) }}>
-                  Hablar con ventas →
+                  Hablar con nosotros →
                 </Link>
               </div>
             </CreamCard>
@@ -677,7 +677,7 @@ export default function SolucionesPage() {
                   className="link-brand"
                   style={{ fontSize: textSize(1.05), marginTop: u(0.4) }}
                 >
-                  Pedir una demo →
+                  Pedir diagnóstico →
                 </Link>
               </CreamCard>
             ))}
@@ -709,7 +709,7 @@ export default function SolucionesPage() {
         <div style={{ paddingBottom: u(6.5) }}>
           <SectionTitle ghost={solTable.ghost} title={solTable.title} sub={solTable.sub} />
           <Reveal>
-            <MobileScroll label="Comparación de equipos. Desliza horizontalmente para ver todas las columnas.">
+            <MobileScroll label="Comparación por tipo de negocio. Desliza horizontalmente para ver todas las columnas.">
               <div
                 className="cream soft sol-table"
                 style={{ padding: u(1.4, 2), overflow: 'hidden' }}
@@ -756,7 +756,7 @@ export default function SolucionesPage() {
       </div>
 
       <section
-        aria-label="Qui?n se beneficia de Tinto"
+        aria-label="Quién se beneficia de OLIVA IA"
         className="cq"
         style={{
           position: 'relative',

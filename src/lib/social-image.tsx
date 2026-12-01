@@ -4,13 +4,13 @@ import path from 'node:path';
 import { homeHero } from '@/content/home';
 
 export const socialImageSize = { width: 1200, height: 630 };
-export const socialImageAlt = 'Tinto: atrae, precalifica y organiza tus oportunidades';
+export const socialImageAlt = 'OLIVA IA: que la IA trabaje, tu negocio florece';
 
 /** Imagen global: misma promesa de marca para todas las páginas, sin cifras de ejemplo. */
 export async function socialImage() {
   const [font, logo] = await Promise.all([
     readFile(path.join(process.cwd(), 'assets/fonts/PlusJakartaSans-Bold.ttf')),
-    readFile(path.join(process.cwd(), 'public/images/tinto-logo.png')),
+    readFile(path.join(process.cwd(), 'public/images/oliva-logo.png')),
   ]);
   return new ImageResponse(
     <div
@@ -29,14 +29,14 @@ export async function socialImage() {
       {/* ImageResponse usa imágenes embebidas, no next/image. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        alt="Tinto"
+        alt="OLIVA IA"
         src={`data:image/png;base64,${logo.toString('base64')}`}
         width={236}
         height={68}
         style={{ objectFit: 'contain' }}
       />
       <div style={{ display: 'flex', fontSize: 30, marginTop: 36, color: '#e8782a' }}>
-        CRM para agencias de seguros
+        Implementación y automatización con IA
       </div>
       <div
         style={{

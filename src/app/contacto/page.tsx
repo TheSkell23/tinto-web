@@ -428,7 +428,7 @@ export default function ContactoPage() {
                   lift
                   style={{ padding: u(1.05, 2.5), fontSize: textSize(1.1) }}
                 >
-                  Ver producto
+                  Ver servicios
                 </Button>
                 <Button
                   href="/dudas"
@@ -436,7 +436,7 @@ export default function ContactoPage() {
                   lift
                   style={{ padding: u(1.05, 2.5), fontSize: textSize(1.1), fontWeight: 700 }}
                 >
-                  Hablar con un asesor
+                  Hablar con el equipo
                 </Button>
               </div>
               <div
@@ -489,7 +489,7 @@ export default function ContactoPage() {
                   />
                 ))}
                 <span style={{ marginLeft: u(0.8), fontSize: textSize(0.95), fontWeight: 800 }}>
-                  Oportunidades
+                  Clientes
                 </span>
                 <span
                   style={{

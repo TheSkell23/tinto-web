@@ -24,7 +24,7 @@ export async function sendMail(opts: {
   if (!key || !to || !from) {
     if (process.env.NODE_ENV !== 'production') {
       console.info(
-        '[tinto] Formulario recibido (sin Resend configurado):',
+        '[oliva] Formulario recibido (sin Resend configurado):',
         opts.subject,
         Object.fromEntries(opts.fields),
       );
@@ -52,7 +52,7 @@ export async function sendMail(opts: {
     if (error) throw new Error(error.message);
     return { ok: true };
   } catch (e) {
-    console.error('[tinto] Error al enviar con Resend', e);
+    console.error('[oliva] Error al enviar con Resend', e);
     return {
       ok: false,
       error:

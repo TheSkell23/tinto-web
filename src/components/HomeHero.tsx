@@ -6,7 +6,7 @@ import './HomeHero.css';
 /**
  * Hero de la portada: ocupa toda la pantalla (100svh) con fondo de degradado naranja, así al abrir la página
  * no se ve nada de las secciones siguientes. Insignia, titular, dos botones, tarjetas de vidrio y carrusel
- * de agencias al pie.
+ * de negocios al pie.
  */
 export function HomeHero() {
   const logos = homeHero.trust.logos;
@@ -22,10 +22,10 @@ export function HomeHero() {
       <div className="hc-body">
         <span className="hc-badge">
           <span className="hc-dot" aria-hidden="true" />
-          CRM para agencias de seguros
+          Implementación y automatización con IA
         </span>
         <h1 id="hc-title" className="hc-title">
-          Atrae, precalifica y <em>organiza tus oportunidades.</em>
+          Que la IA trabaje. <em>Tu negocio florece.</em>
         </h1>
         <p className="hc-text">{homeHero.body.trim()}</p>
         <div className="hc-actions">
@@ -34,7 +34,7 @@ export function HomeHero() {
             <Icon name="arrow" size={18} stroke={2.4} />
           </Button>
           <Button href="/producto" variant="glass" lift className="hc-btn hc-alt">
-            Ver el producto
+            Ver los servicios
           </Button>
         </div>
         <div className="hc-journey">
@@ -47,7 +47,7 @@ export function HomeHero() {
           ))}
         </div>
       </div>
-      <span className="hc-wordmark" aria-hidden="true">tinto</span>
+      <span className="hc-wordmark" aria-hidden="true">oliva</span>
 
       <div className="hc-person l">
         <div className="hc-glass hc-mini">
@@ -58,7 +58,7 @@ export function HomeHero() {
           <span className="hc-bar" aria-hidden="true">
             <i />
           </span>
-          <span className="hc-sub">Cierre estimado · 12 días</span>
+          <span className="hc-sub">Cita sugerida · jueves 10:00</span>
         </div>
       </div>
 

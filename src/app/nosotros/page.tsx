@@ -198,7 +198,7 @@ export default function NosotrosPage() {
                 Ver planes
               </Button>
               <Button href="/contacto" variant="glass" lift>
-                Hablar con ventas
+                Hablar con nosotros
               </Button>
             </div>
           </Reveal>

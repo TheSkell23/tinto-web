@@ -5,42 +5,42 @@
  * No se llama a ningún servicio externo.
  */
 export const FALLBACK_ERROR =
-  'No pude responder en este momento, pero un asesor puede ayudarte por WhatsApp o correo en menos de 24 horas.';
+  'No pude responder en este momento, pero alguien del equipo puede ayudarte por WhatsApp o correo en menos de 24 horas.';
 
 const RULES: Array<[RegExp, string]> = [
   [
-    /precio|plan|cuesta|cobr|pago/,
-    'Tenemos tres planes mensuales: Esencial ($49.000), Profesional ($129.000) y Equipo ($399.000). Todos incluyen 14 días de prueba gratis y no pedimos tarjeta.',
+    /precio|plan|cuesta|costo|cu[aá]nto cobran|tarifa/,
+    'El diagnóstico es gratis. Después hay tres planes mensuales: Arranque ($4,900), Crecimiento ($9,900) y A la medida (a cotizar). Sin tarjeta y sin letra chica.',
   ],
   [
-    /demo|agendar|cita|reuni/,
-    'Puedes agendar una demo de 20 minutos por videollamada o visitarnos en la oficina de Bogotá. Entra a "¿Agendamos un tinto?" y elige día y hora.',
+    /gratis|prueba|compromiso/,
+    'El diagnóstico de 30 minutos es gratis y sin compromiso. Sales de la llamada con un plan claro aunque no trabajes con nosotros.',
   ],
   [
-    /whatsapp|integra|correo|calendario|excel|importar/,
-    'Tinto se conecta con WhatsApp Business, correo y calendario (Google u Outlook), y puedes importar tus contactos desde Excel en minutos.',
+    /diagn|agend|cita|reuni|llamada|videollamada/,
+    'Agenda tu diagnóstico gratis de 30 minutos por videollamada: revisamos tus procesos y sales con un plan claro. Entra a "Agenda tu diagnóstico gratis" y elige día y hora.',
   ],
   [
-    /segur|dato|privacidad|cifr/,
-    'Tus datos son tuyos: van cifrados, con roles por asesor, respaldo diario y siempre puedes exportarlos.',
+    /whatsapp|instagram|integra|conect|correo|gmail|calendar|sheets|hubspot|shopify|stripe|notion|n8n|make|crm|tienda/,
+    'Conectamos la IA a lo que ya usas: WhatsApp, Instagram, Gmail, Google Calendar, Google Sheets, HubSpot, Shopify, Stripe, Notion, n8n y Make. No cambias de herramientas.',
   ],
   [
-    /precalific|calific|lead|oportunidad/,
-    'La precalificación hace unas preguntas clave a cada persona (por ejemplo, cuándo vence su póliza) y le da un puntaje para que sepas a quién llamar primero.',
+    /segur|dato|privacidad|cifr|confiden/,
+    'Tus datos son tuyos: la IA solo accede a lo que necesita, con permisos que tú controlas, y puedes pedirnos que los borremos o exportarlos cuando quieras.',
   ],
   [
-    /equipo|asesores|agencia|corredora/,
-    'Con el plan Equipo puedes tener hasta 25 asesores y sumar más agencias, repartir oportunidades automáticamente y ver reportes por persona.',
+    /cu[aá]nto tiempo|cu[aá]ndo|lista|tarda|semana|implementa/,
+    'Tu primera automatización queda funcionando en 1 a 2 semanas. Antes de lanzarla la probamos con casos reales, y luego la medimos y ajustamos cada mes.',
   ],
   [
-    /prueba|gratis/,
-    'Pruebas Tinto 14 días gratis, sin tarjeta de crédito y con soporte en español.',
+    /qu[eé] hace|qu[eé] puede|hacer|automatiz|negocio|servicio|cobr|factur|reporte/,
+    'Ponemos asistentes de IA a contestar WhatsApp, Instagram y correo 24/7, agendar y recordar citas, dar seguimiento a tus clientes, cobrar y llenar tus reportes.',
   ],
-  [/hola|buenas|hey/, '¡Hola! ¿Qué te gustaría saber de Tinto?'],
+  [/hola|buenas|hey/, '¡Hola! ¿Qué te gustaría saber de OLIVA IA?'],
 ];
 
 const NO_MATCH =
-  'Buena pregunta. Todavía no tengo una respuesta exacta, pero un asesor puede ayudarte por WhatsApp o correo en menos de 24 horas desde la página de Contacto.';
+  'Buena pregunta. Todavía no tengo una respuesta exacta, pero alguien del equipo puede ayudarte por WhatsApp o correo en menos de 24 horas desde la página de Contacto.';
 
 export async function answer(q: string): Promise<string> {
   const t = q.toLowerCase();

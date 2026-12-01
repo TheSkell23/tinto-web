@@ -200,7 +200,7 @@ export function BookingFlow() {
             letterSpacing: '-.035em',
           }}
         >
-          ¡Listo, {name.trim().split(' ')[0]}! Tu tinto está agendado.
+          ¡Listo, {name.trim().split(' ')[0]}! Tu diagnóstico está agendado.
         </h2>
         <p
           style={{
@@ -444,7 +444,7 @@ export function BookingFlow() {
                 autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+57 300 000 0000"
+                placeholder="+52 55 0000 0000"
                 style={inputSt}
               />
             </label>

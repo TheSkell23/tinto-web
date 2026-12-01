@@ -10,7 +10,7 @@ export function HomeHeroClassic() {
   return (
     <div>
       <h1 id="inicio-title" className="sr-only">
-        tinto: atrae, precalifica y organiza tus oportunidades
+        oliva: que la IA trabaje, tu negocio florece
       </h1>
       <section
         aria-labelledby="inicio-title"
@@ -68,10 +68,10 @@ export function HomeHeroClassic() {
           >
             <Image
               className="hero-logo"
-              src="/images/tinto-blanco.png"
-              alt="tinto"
-              width={2376}
-              height={683}
+              src="/images/oliva-blanco.png"
+              alt="OLIVA IA"
+              width={1586}
+              height={456}
               sizes="(max-width: 899px) 150px, 20vw"
               style={{
                 width: '43%',

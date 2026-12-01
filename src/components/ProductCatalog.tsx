@@ -54,7 +54,7 @@ function Visual({ v }: { v: ModuleCard['visual'] }) {
         </div>
         <div style={chip}>
           <span style={dot('#e8782a')} />
-          Formulario web · 7
+          Correo · 7
         </div>
         <div style={chip}>
           <span style={dot('#c2561a')} />
@@ -118,9 +118,9 @@ function Visual({ v }: { v: ModuleCard['visual'] }) {
         style={{ display: 'flex', gap: u(0.8), padding: u(3, 1.4, 2.6) }}
       >
         {[
-          ['ATRAÍDA', [2.1, 1.6, 2.1]],
-          ['CALIFICADA', [2.1, 1.6]],
-          ['ORGANIZADA', [2.1, 1.6]],
+          ['NUEVO', [2.1, 1.6, 2.1]],
+          ['AGENDADO', [2.1, 1.6]],
+          ['CLIENTE', [2.1, 1.6]],
         ].map(([label, hs]) => (
           <div
             key={label as string}
@@ -153,14 +153,14 @@ function Visual({ v }: { v: ModuleCard['visual'] }) {
   );
 }
 
-/** Catálogo de módulos con filtro (estado `cat`): Todos / Captar / Calificar / Organizar / Medir. */
+/** Catálogo de servicios con filtro (estado `cat`): Todos / Atender / Agendar / Seguir / Medir. */
 export function ProductCatalog() {
   const [cat, setCat] = useState<Category>('Todos');
   return (
     <>
       <div
         role="group"
-        aria-label="Filtrar módulos"
+        aria-label="Filtrar servicios"
         style={{
           display: 'flex',
           justifyContent: 'center',
@@ -325,7 +325,7 @@ export function ProductCatalog() {
                       boxShadow: '0 4px 10px rgba(232,120,42,.3)',
                     }}
                   >
-                    Ver demo
+                    Diagnóstico gratis
                   </Link>
                 </div>
               </div>

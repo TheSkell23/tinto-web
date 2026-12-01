@@ -174,7 +174,7 @@ export function MobileMenu({
             Ingresar
           </a>
           <Link href="/agendar" onClick={onClose} className={`btn btn-primary ${styles.cta}`}>
-            ¿Agendamos un tinto?
+            Agenda tu diagnóstico gratis
             <Icon name="arrow" size={19} stroke={2.2} />
           </Link>
         </div>

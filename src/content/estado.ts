@@ -5,7 +5,7 @@ export const notFoundPage = {
   accent: 'por aquí.',
   text: 'Puede que el enlace esté roto o que la página se haya movido. Volvamos a un lugar seguro.',
   primary: { label: 'Volver al inicio', href: '/' },
-  secondary: { label: 'Ver el producto →', href: '/producto' },
+  secondary: { label: 'Ver los servicios →', href: '/producto' },
 };
 
 export const offlinePage = {

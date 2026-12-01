@@ -27,7 +27,7 @@ const ellipsis: CSSProperties = {
   textOverflow: 'ellipsis',
 };
 
-/** Maqueta del CRM: ventana con 3 puntos, columnas con tarjetas y una ficha de oportunidad superpuesta. */
+/** Maqueta del panel: ventana con 3 puntos, columnas con tarjetas y una ficha de cliente superpuesta. */
 export function CrmMockup({
   title,
   period,

@@ -94,10 +94,10 @@ export function DudasChat({ children }: { children: ReactNode }) {
               boxShadow: '0 4px 10px rgba(255,120,60,.3)',
             }}
           >
-            t
+            o
           </span>
           <div style={{ lineHeight: 1.25 }}>
-            <div style={{ fontSize: textSize(1.25), fontWeight: 800 }}>Asistente de Tinto</div>
+            <div style={{ fontSize: textSize(1.25), fontWeight: 800 }}>Asistente de OLIVA IA</div>
             <div
               style={{
                 display: 'flex',
@@ -160,7 +160,7 @@ export function DudasChat({ children }: { children: ReactNode }) {
                     aria-hidden="true"
                     style={{ ...dot, width: u(2.4), height: u(2.4), fontSize: textSize(1) }}
                   >
-                    t
+                    o
                   </span>
                 )}
                 <div
@@ -194,7 +194,7 @@ export function DudasChat({ children }: { children: ReactNode }) {
                 aria-hidden="true"
                 style={{ ...dot, width: u(2.4), height: u(2.4), fontSize: textSize(1) }}
               >
-                t
+                o
               </span>
               <div
                 style={{

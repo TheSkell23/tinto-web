@@ -44,11 +44,11 @@ function frameAt(starts: number[], t: number): number {
  * El GIF no se usa en el navegador: se reproduce una hoja de sprites en <canvas> hacia delante o hacia atrás.
  */
 /**
- * Animación por sprites ACTIVA: "tinto" → "t·" al compactar el header y al revés al expandirlo.
+ * Animación por sprites (desactivada en OLIVA IA: la hoja de sprites es la del logo anterior).
  * Si se pone ANIMATE_LOGO en false, vuelve al respaldo sin animación: logo completo en reposo y la
- * marca "t·" (public/images/tinto-mark.png) con un fundido cuando el header se compacta.
+ * flor de OLIVA IA (public/images/oliva-mark.png) con un fundido cuando el header se compacta.
  */
-const ANIMATE_LOGO = true;
+const ANIMATE_LOGO = false; // OLIVA IA: la animación de sprites era la del logo de Tinto
 
 export function HeaderLogo({
   compact,
@@ -240,7 +240,7 @@ export function HeaderLogo({
   return (
     <Link
       href="/"
-      aria-label="tinto — inicio"
+      aria-label="OLIVA IA — inicio"
       style={{
         position: 'relative',
         display: 'block',
@@ -254,8 +254,8 @@ export function HeaderLogo({
       }}
     >
       <Image
-        src="/images/tinto-logo.png"
-        alt="tinto"
+        src="/images/oliva-logo.png"
+        alt="OLIVA IA"
         width={793}
         height={228}
         sizes="96px"
@@ -273,10 +273,10 @@ export function HeaderLogo({
       />
       {/* Al bajar (header compacto) el logo completo cede su lugar a la marca "t·" */}
       <Image
-        src="/images/tinto-mark.png"
+        src="/images/oliva-mark.png"
         alt=""
         aria-hidden="true"
-        width={590}
+        width={512}
         height={512}
         sizes="40px"
         style={{

@@ -108,7 +108,7 @@ export default function DudasPage() {
                 />
                 <span style={{ fontSize: textSize(0.95), fontWeight: 800 }}>{site.advisor}</span>
                 <span style={{ fontSize: textSize(0.85), color: '#7a6a58' }}>
-                  Asesora · en línea
+                  Equipo OLIVA · en línea
                 </span>
               </div>
             </div>
@@ -195,7 +195,7 @@ export default function DudasPage() {
                   Contactar
                 </Button>
                 <Link href="/agendar" className="link-brand" style={{ fontSize: textSize(1.05) }}>
-                  Agendar demo →
+                  Diagnóstico gratis →
                 </Link>
               </div>
             </div>

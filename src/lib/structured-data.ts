@@ -5,29 +5,25 @@ import { absoluteUrl } from '@/lib/site-url';
 
 const organizationId = absoluteUrl('/#organization');
 const websiteId = absoluteUrl('/#website');
-// Perfiles oficiales de la marca (los mismos del pie de página).
-const sameAs: string[] = [
-  'https://www.instagram.com/softseguroslatam/',
-  'https://www.linkedin.com/company/softseguros/',
-  'https://www.youtube.com/@softseguros8477',
-];
+// Perfiles oficiales de la marca (los mismos del pie de página). Pendientes: ver CONTENIDO_A_CONFIRMAR.md.
+const sameAs: string[] = [];
 export const globalStructuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Organization',
       '@id': organizationId,
-      name: 'Tinto',
+      name: 'OLIVA IA',
       url: absoluteUrl('/'),
-      logo: absoluteUrl('/images/tinto-logo.png'),
+      logo: absoluteUrl('/images/oliva-logo.png'),
       sameAs,
     },
     {
       '@type': 'WebSite',
       '@id': websiteId,
-      name: 'Tinto',
+      name: 'OLIVA IA',
       url: absoluteUrl('/'),
-      inLanguage: 'es-CO',
+      inLanguage: 'es-MX',
       publisher: { '@id': organizationId },
     },
   ],
@@ -46,21 +42,20 @@ export function pageStructuredData(path: Exclude<SeoPath, '/'>): Record<string, 
   ];
   if (path === '/producto')
     graph.push({
-      '@type': 'SoftwareApplication',
-      '@id': absoluteUrl('/producto#software'),
-      name: 'Tinto',
-      applicationCategory: 'BusinessApplication',
+      '@type': 'Service',
+      '@id': absoluteUrl('/producto#servicio'),
+      name: 'OLIVA IA',
       url: absoluteUrl('/producto'),
       description: productoHero.text,
       publisher: { '@id': organizationId },
-      inLanguage: 'es-CO',
+      inLanguage: 'es-MX',
     });
   if (path === '/dudas')
     graph.push({
       '@type': 'FAQPage',
       '@id': absoluteUrl('/dudas#faq'),
       url: absoluteUrl('/dudas'),
-      inLanguage: 'es-CO',
+      inLanguage: 'es-MX',
       isPartOf: { '@id': websiteId },
       // El umbral de facturación está marcado como provisional en CONTENIDO_A_CONFIRMAR.md.
       // Las respuestas publicadas aquí siguen siendo exactamente las que muestra la UI.
@@ -78,7 +73,7 @@ export function pageStructuredData(path: Exclude<SeoPath, '/'>): Record<string, 
       '@id': absoluteUrl('/contacto#page'),
       url: absoluteUrl('/contacto'),
       name: seoPages[path].title,
-      inLanguage: 'es-CO',
+      inLanguage: 'es-MX',
       about: { '@id': organizationId },
       isPartOf: { '@id': websiteId },
     });

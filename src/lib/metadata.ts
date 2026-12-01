@@ -4,13 +4,13 @@ import { absoluteUrl, siteUrlConfigured } from '@/lib/site-url';
 
 export function pageMetadata(path: SeoPath): Metadata {
   const { title, description } = seoPages[path];
-  const fullTitle = `${title} | Tinto`;
+  const fullTitle = `${title} | OLIVA IA`;
   const images = [
     {
       url: absoluteUrl('/opengraph-image'),
       width: 1200,
       height: 630,
-      alt: 'Tinto: atrae, precalifica y organiza tus oportunidades',
+      alt: 'OLIVA IA: que la IA trabaje, tu negocio florece',
     },
   ];
   return {
@@ -19,8 +19,8 @@ export function pageMetadata(path: SeoPath): Metadata {
     alternates: { canonical: absoluteUrl(path) },
     openGraph: {
       type: 'website',
-      locale: 'es_CO',
-      siteName: 'Tinto',
+      locale: 'es_MX',
+      siteName: 'OLIVA IA',
       url: absoluteUrl(path),
       title: fullTitle,
       description,

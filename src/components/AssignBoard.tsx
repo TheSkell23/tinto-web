@@ -16,8 +16,8 @@ const person = (label: string) =>
     .join(' ');
 
 /**
- * Visual de Soluciones: el reparto por asesor como carriles horizontales (carga de cada asesor y sus
- * oportunidades en fichas) y la asignación automática encima. Distinto del tablero por columnas de Producto.
+ * Visual de Soluciones: el reparto de conversaciones de la IA a tu equipo en carriles (carga de cada uno y sus
+ * conversaciones en fichas) y el traspaso de la IA encima. Distinto del tablero por columnas de Producto.
  */
 export function AssignBoard({
   title,
@@ -156,7 +156,7 @@ export function AssignBoard({
                 </div>
                 <div style={{ marginTop: u(0.3), fontSize: textSize(0.7), color: '#7a6a58' }}>
                   <b style={{ color: '#2a1d12', fontSize: textSize(0.9) }}>{lane.count}</b>{' '}
-                  oportunidades
+                  conversaciones
                 </div>
               </div>
               <div

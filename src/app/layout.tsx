@@ -43,10 +43,10 @@ export const metadata: Metadata = {
   ...pageMetadata('/'),
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'CRM para agencias de seguros: vende con contexto | Tinto',
-    template: '%s | Tinto',
+    default: 'Implementación y automatización con IA | OLIVA IA',
+    template: '%s | OLIVA IA',
   },
-  applicationName: 'Tinto',
+  applicationName: 'OLIVA IA',
 };
 
 export const viewport: Viewport = {

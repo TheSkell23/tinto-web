@@ -1,11 +1,11 @@
 /* Respaldo de navegación. Aumentar la versión cuando cambie cualquier recurso de la lista. */
-const CACHE = 'tinto-offline-v2';
+const CACHE = 'oliva-offline-v1';
 const ASSETS = [
   '/offline.html',
   '/error-state.css',
   '/offline-retry.js',
   '/fonts/PlusJakartaSans-Bold.ttf',
-  '/images/tinto-logo.png',
+  '/images/oliva-logo.png',
   '/icons/icon-192.png',
 ];
 
@@ -24,7 +24,7 @@ self.addEventListener('activate', (event) => {
       .then((names) =>
         Promise.all(
           names
-            .filter((name) => name.startsWith('tinto-offline-') && name !== CACHE)
+            .filter((name) => (name.startsWith('oliva-offline-') || name.startsWith('tinto-offline-')) && name !== CACHE)
             .map((name) => caches.delete(name)),
         ),
       )
@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (request.mode === 'navigate') {
-    // Si la red falla, o no responde en 12 s (señal muy mala), se muestra la página sin conexión de Tinto
+    // Si la red falla, o no responde en 12 s (señal muy mala), se muestra la página sin conexión de OLIVA IA
     // en lugar de la pantalla gris del navegador.
     const offline = async () => (await caches.open(CACHE)).match('/offline.html');
     const slow = new Promise((resolve) => setTimeout(resolve, 12000, null));

@@ -76,7 +76,7 @@ export function HomeHeroPreview() {
         </div>
         <div className={styles.modules}>
           <p>{homeModules.title}</p>
-          <ul aria-label="Módulos de Tinto">
+          <ul aria-label="Servicios de OLIVA IA">
             {homeModules.items.map((item) => (
               <li key={item.title}>
                 <Icon name={item.icon} size={24} stroke={1.8} />

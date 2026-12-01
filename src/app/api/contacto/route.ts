@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       ['Nombre', d.name],
       ['Correo', d.email],
       ['Teléfono', d.phone || '—'],
-      ['Qué busca', d.want.join(', ') || '—'],
+      ['Qué quiere automatizar', d.want.join(', ') || '—'],
       ['Mensaje', d.message || '—'],
     ],
   });

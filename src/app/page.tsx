@@ -74,7 +74,7 @@ export default function HomePage() {
       <HomeHero />
 
       <section
-        aria-label="C?mo funciona Tinto"
+        aria-label="Cómo funciona OLIVA IA"
         className="cq"
         style={{
           position: 'relative',
@@ -120,18 +120,18 @@ export default function HomePage() {
             {[
               {
                 n: 1,
-                t: 'Conecta tus canales',
-                d: 'WhatsApp, formularios y redes llegan a un solo lugar.',
+                t: 'Diagnóstico gratis',
+                d: 'Llamada de 30 min: te decimos qué automatizar primero.',
               },
               {
                 n: 2,
-                t: 'Precalifica',
-                d: 'Define las preguntas clave que filtran a cada oportunidad.',
+                t: 'Implementación',
+                d: 'Conectamos la IA a tu WhatsApp, correo y calendario.',
               },
               {
                 n: 3,
-                t: 'Da seguimiento',
-                d: 'Cada oportunidad avanza por su etapa hasta cerrar.',
+                t: 'Acompañamiento',
+                d: 'Medimos resultados y la ajustamos cada mes.',
               },
             ].map((s, i) => (
               <Reveal
@@ -176,7 +176,7 @@ export default function HomePage() {
                   {s.n === 1 && (
                     <>
                       <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(1) }}>
-                        Tus canales
+                        Tu diagnóstico
                       </div>
                       <div
                         style={{
@@ -187,7 +187,7 @@ export default function HomePage() {
                           marginBottom: u(0.8),
                         }}
                       >
-                        WhatsApp Business
+                        Llamada de 30 min
                       </div>
                       <div
                         style={{
@@ -199,7 +199,7 @@ export default function HomePage() {
                           color: '#7a6a58',
                         }}
                       >
-                        Conectado
+                        Gratis y sin compromiso
                       </div>
                       <div
                         style={{
@@ -214,14 +214,14 @@ export default function HomePage() {
                           fontWeight: 600,
                         }}
                       >
-                        Continuar
+                        Agendar
                       </div>
                     </>
                   )}
                   {s.n === 2 && (
                     <>
                       <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(1) }}>
-                        Pregunta clave
+                        Pregunta de la IA
                       </div>
                       <div
                         style={{
@@ -240,20 +240,20 @@ export default function HomePage() {
                             boxShadow: '0 4px 10px rgba(232,120,42,.3)',
                           }}
                         >
-                          Este mes
+                          Hoy
                         </span>
-                        {['En 3 meses', 'En 6 meses', 'No sé'].map((c) => (
+                        {['Mañana', 'Esta semana', 'Otro día'].map((c) => (
                           <span key={c} style={chipOff}>
                             {c}
                           </span>
                         ))}
                       </div>
                       <div style={row}>
-                        <span>¿Cuándo vence su póliza?</span>
+                        <span>¿Qué día te queda mejor?</span>
                         <span style={{ color: '#7a6a58' }}>Activa</span>
                       </div>
                       <div style={row}>
-                        <span>Puntaje</span>
+                        <span>Lead calificado</span>
                         <span style={{ color: '#7a6a58' }}>84 / 100</span>
                       </div>
                     </>
@@ -263,19 +263,19 @@ export default function HomePage() {
                       <div
                         style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(0.6) }}
                       >
-                        Tu pipeline
+                        Tu panel
                       </div>
                       <div style={row}>
-                        <span>Contactada</span>
+                        <span>Respondió a Laura</span>
                         <Icon name="check" size={u(1.2)} style={{ color: '#7a6a58' }} />
                       </div>
                       <div style={row}>
-                        <span>En propuesta</span>
+                        <span>Agendó cita con Pedro</span>
                         <Icon name="check" size={u(1.2)} style={{ color: '#7a6a58' }} />
                       </div>
                       <div style={row}>
-                        <span>Cierre estimado</span>
-                        <span style={{ color: '#7a6a58' }}>12 días</span>
+                        <span>Horas ahorradas</span>
+                        <span style={{ color: '#7a6a58' }}>18 h</span>
                       </div>
                       <div
                         style={{
@@ -453,7 +453,7 @@ export default function HomePage() {
             {homeModules.items.map((m, i) => (
               <CreamCard
                 key={m.title}
-                href="/producto?go=Elige%20tu%20m%C3%B3dulo"
+                href="/producto?go=Elige%20tu%20servicio"
                 lift
                 delay={i * 70}
               >
@@ -474,7 +474,7 @@ export default function HomePage() {
                     color: '#e8782a',
                   }}
                 >
-                  Ver módulo →
+                  Ver servicio →
                 </span>
               </CreamCard>
             ))}
@@ -621,7 +621,7 @@ export default function HomePage() {
                 >
                   <Button href="/soluciones">Ver soluciones</Button>
                   <Link href="/agendar" className="link-brand" style={{ fontSize: textSize(1.05) }}>
-                    Agendar demo →
+                    Diagnóstico gratis →
                   </Link>
                 </div>
               </Reveal>
@@ -834,7 +834,7 @@ export default function HomePage() {
               lift
               style={{ flex: 'none', padding: u(1.2, 3), fontSize: textSize(1.2) }}
             >
-              ¿Agendamos un tinto?
+              Agenda tu diagnóstico gratis
             </Button>
           </Reveal>
         </div>

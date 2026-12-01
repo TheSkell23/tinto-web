@@ -1,36 +1,41 @@
 export const contactoHero = {
-  ghost: 'Agenda tu cita',
+  ghost: 'Agenda tu diagnóstico',
   title: 'Conversemos con nuestro',
   accent: 'equipo',
-  text: 'Cuéntanos cómo vendes y te confirmamos tu demo en menos de 24 horas.',
+  text: 'Cuéntanos cómo trabajas y te escribimos por WhatsApp en menos de 24 horas.',
   info: [
-    { icon: 'mail', label: 'Escríbenos', value: 'hola@tinto.co' },
-    { icon: 'pin', label: 'Oficina', value: 'Cra. 15 #93-60, Bogotá' },
-    { icon: 'phone', label: 'Llámanos', value: '+57 300 000 0000' },
+    { icon: 'mail', label: 'Escríbenos', value: 'hola@olivaia.com' },
+    { icon: 'pin', label: 'Atendemos', value: 'En línea en todo México' },
+    { icon: 'phone', label: 'Llámanos', value: '+52 55 0000 0000' },
     { icon: 'clock', label: 'Horarios', value: 'Lun – Vie · 9:00 – 18:00' },
   ],
 };
 
-export const wants = ['Captar leads', 'Precalificar', 'Pipeline', 'Reportes'] as const;
+export const wants = [
+  'Responder mensajes',
+  'Agendar citas',
+  'Seguimiento de clientes',
+  'Cobros y reportes',
+] as const;
 
 export const contactoWays = {
   ghost: 'Tres formas',
   title: 'Elige cómo quieres',
-  accent: 'tomarte el tinto.',
-  text: 'Tres formas de conversar con nosotros. Todas terminan en un CRM que trabaja para ti.',
+  accent: 'conversar.',
+  text: 'Tres formas de hablar con nosotros. Todas terminan en un plan claro para tu negocio.',
   items: [
     {
       icon: 'video',
-      tag: '20 min',
+      tag: '30 min',
       title: 'Videollamada',
-      text: 'Cuéntanos cómo vendes y te mostramos Tinto con tus datos.',
+      text: 'Diagnóstico gratis: revisamos tus procesos y te decimos qué automatizar.',
       cta: 'Reservar →',
     },
     {
-      icon: 'pin',
-      tag: 'Bogotá',
-      title: 'Visita a la oficina',
-      text: 'Conoce al equipo y prueba Tinto con un tinto en la mano.',
+      icon: 'phone',
+      tag: 'Lun – Vie',
+      title: 'Llamada',
+      text: 'Te llamamos, resolvemos tus dudas y vemos por dónde empezar.',
       cta: 'Agendar →',
     },
     {
@@ -50,8 +55,8 @@ export const contactoChannels = [
     tag: 'Rápido',
     title: 'Llama o escribe por WhatsApp',
     rows: [
-      ['Línea 1', '+57 300 000 0000'],
-      ['Línea 2', '+57 301 111 2233'],
+      ['Línea 1', '+52 55 0000 0000'],
+      ['Línea 2', '+52 55 1111 2233'],
     ],
     cta: 'Escribir ahora →',
   },
@@ -64,49 +69,49 @@ export const contactoChannels = [
       ['Sábado', '10:00 – 15:00'],
       ['Domingo', 'Cerrado'],
     ],
-    cta: 'Agendar visita →',
+    cta: 'Agendar llamada →',
   },
   {
     icon: 'mail',
     tag: '24 h',
     title: 'Escríbenos',
     rows: [
-      ['General', 'hola@tinto.co'],
-      ['Citas', 'citas@tinto.co'],
+      ['General', 'hola@olivaia.com'],
+      ['Citas', 'citas@olivaia.com'],
     ],
     cta: 'Enviar correo →',
   },
 ];
 
 export const contactoCta = {
-  title: 'Empieza a ordenar',
-  accent: 'tus oportunidades',
-  text: 'Importa tus contactos en minutos y empieza a vender con contexto.',
-  checks: ['Prueba gratis por 14 días', 'Sin tarjeta de crédito', 'Soporte en español'],
+  title: 'Pon a la IA a trabajar',
+  accent: 'en tu negocio',
+  text: 'Conectamos la IA a lo que ya usas y tu primera automatización queda en 1–2 semanas.',
+  checks: ['Diagnóstico gratis de 30 min', 'Sin tarjeta y sin letra chica', 'Soporte en español'],
   stats: [
-    ['50K+', 'Oportunidades gestionadas'],
-    ['4.9★', 'Reseñas'],
-    ['14 días', 'Prueba gratis'],
+    ['24/7', 'Atención a tus clientes'],
+    ['< 1 min', 'Tiempo de respuesta'],
+    ['30 min', 'Diagnóstico gratis'],
   ],
   mock: {
-    header: '★ 4.9 · 1.2K reseñas',
+    header: '★ 4.9 · 120 reseñas',
     card: {
-      label: 'FICHA DE OPORTUNIDAD',
-      badge: 'Precalificada',
-      title: 'Camilo Díaz · Salud colectiva',
+      label: 'FICHA DE CLIENTE',
+      badge: 'Cita agendada',
+      title: 'Laura Gómez · Limpieza dental',
       rows: [
-        ['Pregunta clave', '¿Cuándo vence su póliza?'],
-        ['Presupuesto', '$180.000 / mes'],
+        ['Pregunta clave', '¿Qué día te queda mejor?'],
+        ['Cita', 'Jueves · 10:00'],
       ],
     },
     counters: [
-      ['Atraídas', '24', false],
-      ['Precalificadas', '12', false],
-      ['Organizadas', '8', true],
+      ['Mensajes', '24', false],
+      ['Respondidos', '24', false],
+      ['Citas', '8', true],
     ],
     alerts: [
-      ['ALERTA', 'Vence en 12 días'],
-      ['PRÓXIMO PASO', 'Llamar mañana'],
+      ['RECORDATORIO', 'Cita mañana 10:00'],
+      ['PRÓXIMO PASO', 'Confirmar por WhatsApp'],
     ],
   },
 };

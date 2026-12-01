@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   if (d.website) return NextResponse.json({ ok: true });
 
   const res = await sendMail({
-    subject: `Nueva cita — ${d.name} (${d.day} ${d.slot})`,
+    subject: `Nuevo diagnóstico agendado — ${d.name} (${d.day} ${d.slot})`,
     replyTo: d.email,
     fields: [
       ['Canal', bookingChannels[d.channel].name],
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       ['Nombre', d.name],
       ['Correo', d.email],
       ['Teléfono', d.phone || '—'],
-      ['Qué busca', d.what.join(', ') || '—'],
+      ['Qué quiere automatizar', d.what.join(', ') || '—'],
     ],
   });
   if (!res.ok) return NextResponse.json({ ok: false, error: res.error }, { status: 503 });

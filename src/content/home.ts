@@ -1,94 +1,100 @@
 export const homeHero = {
-  tagline: 'Atrae, precalifica y organiza tus oportunidades.',
-  body: ' Llega a cada conversación con contexto y mide cada siembra: citas y pólizas cerradas.',
-  cta: '¿Agendamos un tinto?',
+  tagline: 'Que la IA trabaje. Tu negocio florece.',
+  body: ' Asistentes de IA que contestan, agendan y dan seguimiento a tus clientes, 24/7.',
+  cta: 'Agenda tu diagnóstico gratis',
   card: {
-    label: 'FICHA DE OPORTUNIDAD',
-    badge: 'Precalificada',
-    title: '¿Qué sabe tu asesor antes de sentarse a conversar?',
+    label: 'FICHA DE CLIENTE',
+    badge: 'Lista para cita',
+    title: '¿Qué sabe tu equipo antes de atender al cliente?',
     rows: [
-      ['Interés', 'Salud colectiva'],
-      ['Pregunta clave', '¿Cuándo vence su póliza?'],
+      ['Interés', 'Limpieza dental'],
+      ['Pregunta clave', '¿Qué día te queda mejor?'],
     ],
-    steps: ['Atraída', 'Precalificada', 'Organizada'],
+    steps: ['Atendido', 'Agendado', 'Confirmado'],
   },
   trust: {
-    label: 'Agencias que ya venden confían en Tinto',
-    logos: ['Agencia Norte', 'Seguros Lumen', 'Corredora Andina', 'Red Sur', 'Cobre Corredores'],
+    label: 'Negocios que ya dejan trabajar a la IA',
+    logos: [
+      'Clínica Dental Sonrisa',
+      'Distribuidora Andina',
+      'Casa Verde Inmobiliaria',
+      'Tienda Lúa',
+      'Despacho Ríos',
+    ],
   },
 };
 
 export const homeSteps = {
   ghost: '3 pasos simples',
   title: 'Empieza en tres pasos',
-  sub: 'Conecta, califica y da seguimiento. Sin complicaciones.',
+  sub: 'Diagnóstico, implementación y acompañamiento. Sin tecnicismos.',
 };
 
 export const homeBanner = {
   alt: 'Colinas verdes',
-  ghost: 'Tu agenda',
-  title: 'Todo lo que te imaginas',
-  accent: 'está aquí.',
-  sub: 'Un espacio comercial pensado para que solo te preocupes por vender.',
+  ghost: 'Tu negocio',
+  title: 'Tú atiendes lo importante.',
+  accent: 'La IA hace el resto.',
+  sub: 'Asistentes que trabajan 24/7 para que solo te preocupes por crecer.',
 };
 
 export const homeModules = {
-  ghost: 'Todo en un lugar',
-  title: 'Un CRM, cuatro módulos',
-  sub: 'Desde que llega el contacto hasta que se cierra la póliza.',
+  ghost: 'Lo que hacemos',
+  title: 'Una IA, cuatro servicios',
+  sub: 'Desde el primer mensaje hasta la venta cobrada.',
   items: [
-    { icon: 'chat', title: 'Captación', text: 'Todos tus canales llegan a un solo buzón.' },
+    { icon: 'chat', title: 'Atención 24/7', text: 'Contesta WhatsApp, Instagram y correo al instante.' },
     {
       icon: 'shield',
-      title: 'Precalificación',
-      text: 'Cada oportunidad llega con puntaje y contexto.',
+      title: 'Agenda automática',
+      text: 'Agenda, confirma y recuerda tus citas.',
     },
-    { icon: 'columns', title: 'Pipeline', text: 'Etapas, tareas y citas para todo el equipo.' },
-    { icon: 'bars', title: 'Reportes', text: 'Conversión y cierres por asesor y por agencia.' },
+    { icon: 'columns', title: 'Seguimiento', text: 'Da seguimiento a cada cliente y lo guarda en tu CRM.' },
+    { icon: 'bars', title: 'Cobros y reportes', text: 'Cobra, manda facturas y llena tus reportes.' },
   ],
 };
 
 export const homeStats = [
-  { value: '50K+', label: 'oportunidades gestionadas' },
-  { value: '2.000', label: 'asesores activos' },
-  { value: '38%', label: 'más citas agendadas' },
-  { value: '4.9★', label: 'en 1.2K reseñas' },
+  { value: '24/7', label: 'atención a tus clientes' },
+  { value: '< 1 min', label: 'tiempo de respuesta' },
+  { value: '18 h', label: 'ahorradas por semana' },
+  { value: '11', label: 'herramientas que conectamos' },
 ];
 
 export const homeFor = {
   ghost: 'Para quién es',
-  title: 'Agencias que ya venden y quieren',
-  accent: 'crecer con orden',
-  text: 'Tinto tiene más sentido desde USD 25.000 de facturación mensual con un equipo ya vendiendo.',
-  alt: 'Equipo de una agencia revisando oportunidades en un portátil',
+  title: 'Negocios que reciben mensajes y quieren',
+  accent: 'crecer sin saturarse',
+  text: 'Ideal para clínicas, tiendas en línea, inmobiliarias y despachos que ya venden todos los días.',
+  alt: 'Equipo de un negocio revisando su panel en un portátil',
   checks: [
-    'Ya tienen un equipo de asesores en operación.',
-    'Quieren más oportunidades calificadas, no más contactos.',
-    'Buscan saber de dónde viene cada venta.',
+    'Contestan lo mismo todos los días por WhatsApp.',
+    'Agendan a mano y se les pasan los seguimientos.',
+    'Quieren crecer sin cambiar sus herramientas.',
   ],
 };
 
 export const homeReviews = {
   ghost: 'Lo que dicen',
-  title: 'Equipos que ya venden con contexto',
+  title: 'Negocios que ya delegan en la IA',
   items: [
     {
-      quote: '“Dejé de perder leads en el chat desde la primera semana.”',
-      initial: 'A',
-      role: 'Asesora de seguros',
-      org: 'Agencia Norte',
+      quote: '“La IA contesta y agenda por WhatsApp; ya no perdemos pacientes de noche.”',
+      initial: 'S',
+      role: 'Dentista',
+      org: 'Clínica Dental Sonrisa',
     },
     {
-      quote: '“Pusimos a todo el equipo en Tinto y los cierres subieron enseguida.”',
-      initial: 'D',
-      role: 'Directora comercial',
-      org: 'Corredora Andina',
+      quote: '“Los clientes preguntan por su pedido y la IA les responde al momento.”',
+      initial: 'L',
+      role: 'Dueña de tienda en línea',
+      org: 'Tienda Lúa',
     },
     {
-      quote: '“Ahora sé de dónde viene cada venta y a quién llamar mañana.”',
-      initial: 'G',
-      role: 'Gerente de agencia',
-      org: 'Red Sur',
+      quote: '“Cada interesado recibe seguimiento y llega listo para el recorrido.”',
+      initial: 'J',
+      role: 'Director de inmobiliaria',
+      org: 'Casa Verde Inmobiliaria',
     },
   ],
 };
@@ -99,32 +105,32 @@ export const homeQuick = {
   link: 'Preguntarle al asistente →',
   items: [
     {
-      q: '¿Reemplaza a mi equipo comercial?',
-      a: 'No. La conversación sigue siendo de tus asesores; Tinto hace que lleguen con más información.',
+      q: '¿Reemplaza a mi equipo?',
+      a: 'No. Tu equipo sigue al frente; la IA se encarga de lo repetitivo para que atiendan lo importante.',
     },
     {
-      q: '¿Para qué tamaño de agencia es?',
-      a: 'Para agencias que facturan desde USD 25.000 al mes y ya tienen un equipo vendiendo.',
+      q: '¿Tengo que cambiar mis herramientas?',
+      a: 'No. Conectamos la IA a lo que ya usas: WhatsApp, Gmail, Google Calendar, HubSpot, Shopify y más.',
     },
     {
       q: '¿Cómo empezamos?',
-      a: 'Con una conversación para entender tu agencia, tus ramos y cómo vendes hoy.',
+      a: 'Con un diagnóstico gratis de 30 minutos. Sales con un plan claro aunque no trabajes con nosotros.',
     },
   ],
 };
 
 export const homeWork = {
   eyebrow: 'CÓMO TRABAJAMOS',
-  title: 'Cultivamos oportunidades.',
-  accent: 'Tú cosechas clientes.',
+  title: 'Sembramos la IA en tu negocio.',
+  accent: 'Tú cosechas tiempo.',
   items: [
-    { title: 'Atraemos', text: 'Llegan personas que ya buscan lo que ofreces.' },
-    { title: 'Precalificamos', text: 'Sabes qué necesita cada una antes de hablar.' },
-    { title: 'Organizamos', text: 'Cada oportunidad queda en su etapa, lista para ti.' },
+    { title: 'Diagnosticamos', text: 'Vemos qué te quita más tiempo y qué automatizar primero.' },
+    { title: 'Implementamos', text: 'Conectamos la IA a tus canales y la probamos con casos reales.' },
+    { title: 'Acompañamos', text: 'Medimos resultados y la ajustamos cada mes.' },
   ],
   closing: {
-    title: '¿Listo para tu tinto de las cinco?',
-    text: 'Agenda una conversación y llega a cada reunión con contexto.',
+    title: '¿Listo para que tu negocio florezca?',
+    text: 'Agenda tu diagnóstico gratis y sal con un plan claro. Sin compromiso.',
   },
 };
 
@@ -132,9 +138,9 @@ export const homeWork = {
 /** Experimento visual del inicio. Cambiar a 'classic' para volver al hero anterior. */
 export const homeHeroVariant: 'preview' | 'classic' = 'preview';
 export const homeHeroPreview = {
-  category: 'CRM para agencias de seguros',
-  title: ['Atrae, precalifica', 'y organiza tus', 'oportunidades.'],
-  explore: 'Explorar el CRM',
-  team: 'Tu equipo comercial',
-  context: 'Conversaciones con contexto',
+  category: 'Implementación y automatización con IA',
+  title: ['Que la IA trabaje.', 'Tu negocio', 'florece.'],
+  explore: 'Ver servicios',
+  team: 'Tu equipo, con más tiempo',
+  context: 'Respuestas en segundos',
 };

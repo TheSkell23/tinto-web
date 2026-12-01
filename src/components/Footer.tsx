@@ -6,7 +6,7 @@ import { textSize, k, u } from '@/lib/u';
 const socials = [
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/softseguroslatam/',
+    href: '#',
     svg: (
       <>
         <defs>
@@ -33,7 +33,7 @@ const socials = [
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/softseguros/',
+    href: '#',
     svg: (
       <path
         fill="#0a66c2"
@@ -43,7 +43,7 @@ const socials = [
   },
   {
     label: 'YouTube',
-    href: 'https://www.youtube.com/@softseguros8477',
+    href: '#',
     svg: (
       <>
         <rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0000" />
@@ -100,7 +100,7 @@ export function Footer() {
               } as CSSProperties
             }
           >
-            Tu aliado para vender con contexto
+            Tu aliado para automatizar con IA
           </div>
           <Link
             href="/contacto"
@@ -204,14 +204,14 @@ export function Footer() {
         >
           <div
             role="img"
-            aria-label="tinto"
+            aria-label="OLIVA IA"
             style={{
               width: '84%',
               aspectRatio: '793/228',
               margin: '0 auto',
               background: 'linear-gradient(180deg,#e8782a,#8a5a1f 55%,#4a2f1a)',
-              WebkitMask: 'url(/images/tinto-logo.png) center/100% 100% no-repeat',
-              mask: 'url(/images/tinto-logo.png) center/100% 100% no-repeat',
+              WebkitMask: 'url(/images/oliva-logo.png) center/100% 100% no-repeat',
+              mask: 'url(/images/oliva-logo.png) center/100% 100% no-repeat',
             }}
           />
         </div>

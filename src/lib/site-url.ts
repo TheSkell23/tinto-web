@@ -8,7 +8,7 @@ export const siteUrlConfigured = Boolean(configured);
 
 if (!configured && process.env.NODE_ENV === 'production') {
   console.warn(
-    '[tinto] NEXT_PUBLIC_SITE_URL no está definida: se usa http://localhost:3000 y el sitio queda en noindex. Configúrala antes de publicar.',
+    '[oliva] NEXT_PUBLIC_SITE_URL no está definida: se usa http://localhost:3000 y el sitio queda en noindex. Configúrala antes de publicar.',
   );
 }
 

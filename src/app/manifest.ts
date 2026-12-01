@@ -3,10 +3,10 @@ import { absoluteUrl } from '@/lib/site-url';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: absoluteUrl('/'),
-    name: 'Tinto',
-    short_name: 'Tinto',
+    name: 'OLIVA IA',
+    short_name: 'OLIVA IA',
     lang: 'es-CO',
-    description: 'CRM para agencias de seguros.',
+    description: 'Implementación y automatización con IA para tu negocio.',
     start_url: absoluteUrl('/'),
     scope: absoluteUrl('/'),
     display: 'browser',

@@ -1,51 +1,51 @@
 /** Redacción basada en src/content/*.ts; sin cifras ni datos pendientes de confirmar. */
 export const seoPages = {
   '/': {
-    title: 'CRM para agencias de seguros: vende con contexto',
+    title: 'Implementación y automatización con IA para tu negocio',
     description:
-      'Atrae, precalifica y organiza las oportunidades de tu agencia de seguros con Tinto. Reúne tus canales y llega a cada conversación con contexto para tu equipo.',
+      'OLIVA IA pone asistentes de IA a contestar WhatsApp, agendar citas y dar seguimiento a tus clientes, conectados a las herramientas que ya usas. Diagnóstico gratis.',
     label: 'Inicio',
     priority: 1,
   },
   '/producto': {
-    title: 'Captación, precalificación y pipeline',
+    title: 'Atención 24/7, agenda automática y seguimiento con IA',
     description:
-      'Conoce los módulos de Tinto: captación, precalificación, pipeline y reportes. Organiza contactos, citas y próximos pasos para tu equipo de asesores de seguros.',
-    label: 'Producto',
+      'Conoce los servicios de OLIVA IA: atención 24/7 por WhatsApp e Instagram, agenda automática, seguimiento de clientes, cobros y reportes con inteligencia artificial.',
+    label: 'Servicios',
     priority: 0.9,
   },
   '/soluciones': {
-    title: 'CRM para agencias, corredoras y redes',
+    title: 'IA para clínicas, tiendas en línea y negocios de servicios',
     description:
-      'Explora cómo Tinto se adapta a agencias, corredoras y redes comerciales. Reparte oportunidades, organiza el seguimiento y consulta reportes de todo tu equipo.',
+      'Explora cómo OLIVA IA se adapta a clínicas y consultorios, tiendas en línea y negocios de servicios. Automatiza mensajes, citas y seguimiento sin cambiar tus herramientas.',
     label: 'Soluciones',
     priority: 0.8,
   },
   '/nosotros': {
     title: 'Nuestro equipo, valores e historia',
     description:
-      'Conoce al equipo detrás de Tinto y los valores que guían el producto. Trabajamos para convertir conversaciones dispersas en oportunidades claras para tu agencia.',
+      'Conoce al equipo detrás de OLIVA IA y los valores que guían cada implementación. Ponemos la IA a trabajar para que tu negocio tenga más tiempo para crecer.',
     label: 'Nosotros',
     priority: 0.6,
   },
   '/dudas': {
-    title: 'Preguntas frecuentes sobre el CRM',
+    title: 'Preguntas frecuentes sobre la automatización con IA',
     description:
-      'Resuelve tus dudas sobre cómo funciona Tinto, sus módulos y cómo empezar. Lee las preguntas frecuentes o conversa con el equipo sobre tu agencia de seguros.',
+      'Resuelve tus dudas sobre cómo funciona OLIVA IA, qué tareas automatiza y cómo empezar. Lee las preguntas frecuentes o conversa con el equipo sobre tu negocio.',
     label: 'Dudas',
     priority: 0.7,
   },
   '/contacto': {
-    title: 'Conversemos sobre el CRM de tu agencia',
+    title: 'Conversemos sobre la IA para tu negocio',
     description:
-      'Cuéntanos cómo vende tu agencia de seguros y qué necesita tu equipo. Conoce las formas de conversar con Tinto y da el primer paso para organizar oportunidades.',
+      'Cuéntanos qué tarea te quita más tiempo hoy. Conoce las formas de conversar con OLIVA IA y da el primer paso para que la IA trabaje por ti.',
     label: 'Contacto',
     priority: 0.7,
   },
   '/agendar': {
-    title: 'Agenda una demo para tu agencia',
+    title: 'Agenda tu diagnóstico gratis',
     description:
-      '¿Agendamos un tinto? Elige cómo quieres conversar, consulta los horarios y déjanos tus datos para conocer el CRM según la forma de trabajar de tu agencia.',
+      'Agenda tu diagnóstico gratis de 30 minutos: elige día y hora y déjanos tus datos. Te decimos qué conviene automatizar primero en tu negocio, sin compromiso.',
     label: 'Agendar',
     priority: 0.3,
   },
@@ -53,4 +53,4 @@ export const seoPages = {
 export type SeoPath = keyof typeof seoPages;
 export const seoPaths = Object.keys(seoPages) as SeoPath[];
 // Actualizar solo al cambiar contenido público; no usar la fecha de cada visita/build.
-export const seoLastModified = '2026-10-25';
+export const seoLastModified = '2026-11-30';

@@ -32,7 +32,7 @@ type Status = 'idle' | 'sending' | 'done' | 'error';
 
 /** Formulario de Contacto: validación Zod en cliente y servidor (POST /api/contacto), honeypot anti-spam. */
 export function ContactForm() {
-  const [sel, setSel] = useState<string[]>(['Captar leads']);
+  const [sel, setSel] = useState<string[]>(['Responder mensajes']);
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
 
@@ -129,7 +129,7 @@ export function ContactForm() {
             ¡Gracias! Recibimos tu mensaje.
           </div>
           <div style={{ fontSize: textSize(1.1), lineHeight: 1.5, color: '#7a6a58' }}>
-            Un asesor te responde en menos de 24 horas.
+            Te escribimos por WhatsApp en menos de 24 horas.
           </div>
         </div>
       ) : (
@@ -173,7 +173,7 @@ export function ContactForm() {
               inputMode="tel"
               enterKeyHint="next"
               autoComplete="tel"
-              placeholder="+57 300 000 0000"
+              placeholder="+52 55 0000 0000"
               style={input}
             />
           </label>

@@ -77,7 +77,7 @@ export function OfflineSupport() {
               Nos quedamos sin conexión.
             </h1>
             <p className="connection-text">
-              El tinto puede esperar. Revisa tu conexión y vuelve a intentarlo.
+              La IA sigue en lo suyo. Revisa tu conexión y vuelve a intentarlo.
             </p>
             <div className="connection-actions">
               <button

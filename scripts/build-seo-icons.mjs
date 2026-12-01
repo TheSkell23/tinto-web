@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
-// Iconos con la marca "t·" (public/images/tinto-mark.png), centrada sobre fondo crema.
+// Iconos con la flor de OLIVA IA (public/images/oliva-mark.png), centrada sobre fondo crema.
 await fs.mkdir('public/icons', { recursive: true });
 for (const [size, path] of [
   [32, 'src/app/icon.png'],
@@ -9,7 +9,7 @@ for (const [size, path] of [
   [512, 'public/icons/icon-512.png'],
 ]) {
   const width = Math.round(size * 0.68);
-  const logo = await sharp('public/images/tinto-mark.png')
+  const logo = await sharp('public/images/oliva-mark.png')
     .resize({ width, height: width, fit: 'inside' })
     .toBuffer();
   await sharp({ create: { width: size, height: size, channels: 4, background: '#fff4e6' } })

@@ -28,7 +28,7 @@ import {
   problems,
   productoClosing,
   productoHero,
-  whyTinto,
+  whyOliva,
 } from '@/content/producto';
 import { textSize, k, u } from '@/lib/u';
 
@@ -247,8 +247,8 @@ export default function ProductoPage() {
           accent={productoHero.accent}
           titleEnd={productoHero.titleEnd}
           text={productoHero.text}
-          primary={{ label: 'Ver módulos', href: '#catalogo' }}
-          secondary={{ label: 'Hablar con un asesor →', href: '/contacto' }}
+          primary={{ label: 'Ver servicios', href: '#catalogo' }}
+          secondary={{ label: 'Hablar con nosotros →', href: '/contacto' }}
           stats={productoHero.stats}
         >
           <CrmMockup
@@ -290,9 +290,9 @@ export default function ProductoPage() {
         {/* Catálogo */}
         <div id="catalogo" style={{ padding: `${u(1)} 0 ${u(6.5)}` }}>
           <SectionTitle
-            ghost="Módulos"
-            title="Elige tu módulo"
-            sub="Cada módulo funciona solo y mejor en conjunto."
+            ghost="Servicios"
+            title="Elige tu servicio"
+            sub="Cada servicio funciona solo y mejor en conjunto."
           />
           <ProductCatalog />
         </div>
@@ -343,7 +343,7 @@ export default function ProductoPage() {
       </div>
 
       <section
-        aria-label="Funciones y planes de Tinto"
+        aria-label="Funciones y planes de OLIVA IA"
         className="cq"
         style={{
           position: 'relative',
@@ -388,7 +388,7 @@ export default function ProductoPage() {
                       marginBottom: u(1.2),
                     }}
                   >
-                    <span>Oportunidades nuevas</span>
+                    <span>Mensajes atendidos</span>
                     <span className="pill">+38%</span>
                   </div>
                   {[
@@ -452,15 +452,15 @@ export default function ProductoPage() {
               <div style={frame}>
                 <div className="cream soft" style={inner}>
                   <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(1.2) }}>
-                    Configuración lista
+                    Automatización lista
                   </div>
                   <div
                     style={{ display: 'flex', flexWrap: 'wrap', gap: u(0.8), marginBottom: u(1.4) }}
                   >
                     <Pill tone="rgba(246,227,204,.75)">Lead calificado</Pill>
                     <Pill tone="rgba(239,232,219,.75)">Cita agendada</Pill>
-                    <Pill>Propuesta enviada</Pill>
-                    <Pill tone="rgba(233,221,201,.75)">Póliza cerrada</Pill>
+                    <Pill>Cotización enviada</Pill>
+                    <Pill tone="rgba(233,221,201,.75)">Venta cerrada</Pill>
                   </div>
                   <div
                     style={{
@@ -473,7 +473,7 @@ export default function ProductoPage() {
                       fontSize: textSize(1.05),
                     }}
                   >
-                    <span>Recordatorio de llamada</span>
+                    <span>Recordatorio de cita</span>
                     <span
                       style={{
                         width: u(3.4),
@@ -579,7 +579,7 @@ export default function ProductoPage() {
           </div>
         </div>
 
-        {/* Por qué Tinto */}
+        {/* Por qué OLIVA IA */}
         <div
           className="rg cq-pad"
           style={
@@ -595,7 +595,7 @@ export default function ProductoPage() {
             style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: u(1.6) }}
           >
             <GhostTitle size={5.8} top={-3.6} align="left">
-              {whyTinto.ghost}
+              {whyOliva.ghost}
             </GhostTitle>
             <Reveal style={{ display: 'flex', flexDirection: 'column', gap: u(1.6) }}>
               <h2
@@ -612,9 +612,9 @@ export default function ProductoPage() {
                   } as CSSProperties
                 }
               >
-                {whyTinto.title}{' '}
+                {whyOliva.title}{' '}
                 <em style={{ fontStyle: 'normal', fontWeight: 800, color: '#e8782a' }}>
-                  {whyTinto.accent}
+                  {whyOliva.accent}
                 </em>
               </h2>
               <p
@@ -626,7 +626,7 @@ export default function ProductoPage() {
                   maxWidth: u(34),
                 }}
               >
-                {whyTinto.text}
+                {whyOliva.text}
               </p>
               <Button
                 href="#planes"
@@ -634,7 +634,7 @@ export default function ProductoPage() {
                 lift
                 style={{ alignSelf: 'flex-start', fontSize: textSize(1.1), fontWeight: 600 }}
               >
-                {whyTinto.cta}
+                {whyOliva.cta}
               </Button>
             </Reveal>
           </div>
@@ -652,9 +652,9 @@ export default function ProductoPage() {
                 }}
               >
                 <div style={{ fontSize: textSize(1.5), fontWeight: 600, marginBottom: u(0.8) }}>
-                  {whyTinto.boxTitle}
+                  {whyOliva.boxTitle}
                 </div>
-                {whyTinto.checks.map((c) => (
+                {whyOliva.checks.map((c) => (
                   <div
                     key={c}
                     style={{
@@ -775,10 +775,10 @@ export default function ProductoPage() {
                     <div
                       style={{ fontSize: textSize(2), fontWeight: 600, letterSpacing: '-.02em' }}
                     >
-                      Hola, Carlos!
+                      Hola, Daniel!
                     </div>
                     <div style={{ fontSize: textSize(1.05), color: '#5a4a3a' }}>
-                      Revisa cómo van tus oportunidades y tu actividad esta semana
+                      Revisa lo que hizo la IA por tu negocio esta semana
                     </div>
                   </div>
                   <div
@@ -874,7 +874,7 @@ export default function ProductoPage() {
                   />
                   <StatCard
                     icon={<Icon name="pause" size={u(1.5)} stroke={1.7} />}
-                    label="Citas hoy"
+                    label="Mensajes hoy"
                     value="18"
                     extra={spark('#8a5a1f')}
                   />
@@ -882,15 +882,15 @@ export default function ProductoPage() {
                     icon={<Icon name="hand" size={u(1.5)} stroke={1.7} />}
                     bg="#fde6cf"
                     color="#d9692a"
-                    label="Oportunidades nuevas"
-                    value="+38%"
+                    label="Horas ahorradas"
+                    value="18 h"
                     extra={spark('#e8782a')}
                   />
                   <StatCard
                     dark
                     icon={<Icon name="heart" size={u(1.5)} stroke={1.7} />}
-                    label="Conversión"
-                    value="92 pts"
+                    label="Tareas hechas"
+                    value="92"
                     extra={spark('#fff')}
                   />
                 </div>
@@ -916,7 +916,7 @@ export default function ProductoPage() {
                       }}
                     >
                       <span>
-                        Conversión{' '}
+                        Respuestas{' '}
                         <span
                           style={{ fontWeight: 400, color: '#3d6b36', fontSize: textSize(0.9) }}
                         >
@@ -930,7 +930,7 @@ export default function ProductoPage() {
                     <div style={{ display: 'flex', gap: u(1.2), marginBottom: u(0.6) }}>
                       {[
                         ['Citas', '43', '+2.4%', '#e5f0e1', '#3d6b36'],
-                        ['Perdidas', '12%', '−4.7%', '#fbe3dc', '#a2442f'],
+                        ['Sin respuesta', '2%', '−4.7%', '#fbe3dc', '#a2442f'],
                       ].map(([l, v, d, bg, fg]) => (
                         <div
                           key={l}
@@ -1062,13 +1062,13 @@ export default function ProductoPage() {
                         color: '#8a5a1f',
                       }}
                     >
-                      C
+                      D
                     </span>
                     <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginTop: u(0.4) }}>
-                      Carlos Pérez
+                      Daniel Ríos
                     </div>
                     <div style={{ fontSize: textSize(0.85), color: '#7a6a58' }}>
-                      carlos@correo.com
+                      daniel@correo.com
                     </div>
                     <div
                       style={{
@@ -1080,7 +1080,7 @@ export default function ProductoPage() {
                       }}
                     >
                       {[
-                        ['Cierres', 18],
+                        ['Ventas', 18],
                         ['Racha', 12],
                         ['Metas', 5],
                       ].map(([l, v]) => (
@@ -1120,7 +1120,7 @@ export default function ProductoPage() {
                   >
                     <div style={{ maxWidth: u(15) }}>
                       <div style={{ fontSize: textSize(1.5), fontWeight: 600, lineHeight: 1.15 }}>
-                        Tu embudo ideal
+                        Tu asistente ideal
                       </div>
                       <div
                         style={{
@@ -1130,7 +1130,7 @@ export default function ProductoPage() {
                           margin: `${u(0.8)} 0 ${u(1.2)}`,
                         }}
                       >
-                        Etapas, campos y alertas guardados para que cada día empiece ordenado.
+                        Respuestas, horarios y reglas guardados para que la IA atienda como tú.
                       </div>
                       <span
                         style={{
@@ -1182,12 +1182,12 @@ export default function ProductoPage() {
                     <div
                       style={{ fontSize: textSize(1.15), fontWeight: 600, marginBottom: u(0.8) }}
                     >
-                      Tus tareas
+                      Lo que hizo la IA
                     </div>
                     {[
-                      ['Llamar a Marta R.', 'Hoy, 10:30', 'Alta'],
-                      ['Enviar propuesta', 'Hoy, 13:00', 'Media'],
-                      ['Renovación de póliza', 'Hoy, 16:15', 'Baja'],
+                      ['Agendó cita con Pedro', 'Hoy, 10:30', 'Hecho'],
+                      ['Envió una cotización', 'Hoy, 13:00', 'Hecho'],
+                      ['Cobró la factura #0231', 'Hoy, 16:15', 'Hecho'],
                     ].map(([t, w, p]) => (
                       <div
                         key={t}
@@ -1262,7 +1262,7 @@ export default function ProductoPage() {
                       ¡No pierdas el hilo!
                     </div>
                     <div style={{ fontSize: textSize(0.9), color: '#7a6a58', lineHeight: 1.4 }}>
-                      Revisa tus 3 seguimientos pendientes de hoy.
+                      La IA dejó 3 clientes listos para tu llamada.
                     </div>
                     <span
                       style={{
@@ -1372,7 +1372,9 @@ export default function ProductoPage() {
                     >
                       {p.price}
                     </span>
-                    <span style={{ fontSize: textSize(1), color: '#7a6a58' }}> / único pago</span>
+                    {p.price !== 'A cotizar' && (
+                      <span style={{ fontSize: textSize(1), color: '#7a6a58' }}> / mes</span>
+                    )}
                   </div>
                   {p.featured ? (
                     <Button

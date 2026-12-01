@@ -1,120 +1,121 @@
 export const nosHero = {
   ghost: 'Nuestra historia',
-  title: 'Creemos que vender',
-  accent: 'no debería ser desordenado.',
-  text: 'Somos un equipo colombiano de desarrolladores, asesores comerciales y diseñadores que convierte conversaciones dispersas en oportunidades claras.',
+  title: 'Creemos que tu negocio',
+  accent: 'no debería vivir en el chat.',
+  text: 'Somos un equipo de desarrolladores, especialistas en IA y gente de negocio que pone a la IA a hacer el trabajo repetitivo por ti.',
   stats: [
-    ['50K+', 'oportunidades'],
-    ['4.9★', 'en reseñas'],
-    ['2021', 'desde'],
+    ['24/7', 'atención con IA'],
+    ['11', 'herramientas'],
+    ['2024', 'desde'],
   ] as const,
-  alt: 'Equipo de Tinto riendo con un tinto en la mano',
+  alt: 'Equipo riendo alrededor de una mesa de trabajo con tazas en la mano',
   chips: [
-    ['OPORTUNIDADES', '50K+'],
-    ['RESEÑAS', '4.9★'],
+    ['ATENCIÓN', '24/7'],
+    ['HERRAMIENTAS', '11'],
   ],
 };
 
 export const nosValues = {
   ghost: 'Nuestros valores',
   title: 'Cuatro valores, cero discursos',
-  sub: 'Así tomamos cada decisión, de una función nueva a una respuesta por WhatsApp.',
+  sub: 'Así tomamos cada decisión, de una automatización nueva a una respuesta por WhatsApp.',
   items: [
-    [
-      'Contexto primero',
-      'Si una función no te ayuda a llegar mejor a la reunión, no sale al mercado.',
-    ],
-    ['Claridad', 'Precios simples, planes sin letra pequeña y respuestas en menos de 24 horas.'],
-    ['Datos seguros', 'Tu base de clientes es tuya: cifrada, respaldada y siempre exportable.'],
+    ['Resultados primero', 'Si una automatización no te ahorra tiempo, no la lanzamos.'],
+    ['Claridad', 'Precios simples, sin letra chica y respuestas en menos de 24 horas.'],
+    ['Datos seguros', 'Tu información es tuya: protegida, respaldada y siempre exportable.'],
     [
       'Cercanía',
-      'Conversamos con un tinto en la mano. Cada cliente habla con una persona, no con un formulario.',
+      'Hablamos sin tecnicismos. Cada cliente habla con una persona, no con un formulario.',
     ],
   ],
 };
 
 export const nosMilestones = {
-  ghost: 'Desde 2021',
-  title: 'De un chat desordenado a todo el país',
+  ghost: 'Desde 2024',
+  title: 'De un WhatsApp saturado a todo México',
   sub: 'Algunos hitos que nos trajeron hasta aquí.',
   items: [
     [
-      '2021',
-      'Nace Tinto',
-      'Un asesor con cientos de chats en WhatsApp y una pregunta: ¿por qué perder oportunidades por desorden?',
+      '2024',
+      'Nace OLIVA IA',
+      'Un WhatsApp lleno de mensajes sin contestar y una idea: que la IA respondiera. Así nacieron nuestros primeros asistentes.',
     ],
-    ['2022', 'Primera versión', 'Lanzamos captación y pipeline con 40 asesores pioneros.'],
-    ['2024', 'Planes para equipos', 'Llegamos a agencias y corredoras con asignación y reportes.'],
-    ['2026', '50K+ oportunidades', 'Más de 2.000 asesores y presencia en todo el país.'],
+    [
+      '2025',
+      'Agenda y cobros',
+      'Sumamos agenda y cobros automáticos, e integraciones con HubSpot, Shopify y Stripe.',
+    ],
+    ['2026', 'Acompañamiento', 'Medimos y ajustamos cada mes la IA de cada negocio.'],
+    ['Hoy', 'Más negocios', 'Clínicas, tiendas y despachos en México con su IA trabajando 24/7.'],
   ],
 };
 
 export const nosTeams = {
   ghost: 'Nuestro equipo',
-  title: 'Las personas detrás del tinto',
-  sub: 'Tres equipos, un mismo objetivo: que llegues a cada reunión con contexto.',
+  title: 'Las personas detrás de la IA',
+  sub: 'Tres equipos, un mismo objetivo: que la IA trabaje y tu negocio florezca.',
   items: [
     {
       icon: 'code',
       title: 'Equipo de producto',
-      role: 'Diseño y desarrollo',
-      text: 'Construyen Tinto con asesores reales y lo prueban cada semana.',
+      role: 'Producto e IA',
+      text: 'Diseñan y entrenan los asistentes y los prueban con casos reales.',
     },
     {
       icon: 'headset',
-      title: 'Equipo comercial',
-      role: 'Atención y demos',
-      text: 'Te acompañan desde la primera conversación hasta tu primer cierre.',
+      title: 'Equipo de implementación',
+      role: 'Diagnóstico y conexión',
+      text: 'Te acompañan desde el diagnóstico hasta tu primera automatización funcionando.',
     },
     {
       icon: 'heart',
-      title: 'Equipo de éxito',
-      role: 'Implementación y soporte',
-      text: 'Dejan tu CRM configurado y te acompañan durante el primer mes.',
+      title: 'Equipo de acompañamiento',
+      role: 'Resultados y soporte',
+      text: 'Miden resultados, ajustan tu IA cada mes y resuelven tus dudas.',
     },
   ],
 };
 
 export const nosStory = {
   ghost: 'Quiénes somos',
-  title: 'Donde el trabajo duro encuentra su',
-  accent: 'tinto.',
+  title: 'Donde el trabajo duro empieza a',
+  accent: 'florecer.',
   text1: 'Creemos que ',
-  strong: 'tu CRM no debería cobrarte tiempo',
+  strong: 'contestar lo mismo no debería costarte el día',
   text2:
-    ' al final del día. Elegimos cada función para cuidar tu atención, tus oportunidades y tu ritmo.',
-  coffeeTitle: 'Todo se da con un',
-  coffeeAccent: 'cafecito charladito.',
-  coffeeAlt: 'Conversación sobre un café',
+    '. Ponemos a la IA a hacer lo repetitivo para cuidar tu tiempo, tus clientes y tu ritmo.',
+  coffeeTitle: 'Todo empieza con una',
+  coffeeAccent: 'buena conversación.',
+  coffeeAlt: 'Dos personas conversando frente a frente en una mesa de trabajo',
 };
 
 export const nosReviews = {
   ghost: 'Reseñas',
-  title: 'Confiado por equipos de todo el país',
+  title: 'Lo que dicen los negocios que ya la usan',
   items: [
     [
-      '“Dejé de perder leads en el chat desde la primera semana.”',
-      'Sarah M.',
-      'Asesora de seguros',
+      '“Dejamos de perder citas por no contestar a tiempo desde la primera semana.”',
+      'Paula R.',
+      'Dentista',
     ],
     [
-      '“Cambié el caos por un pipeline. Termino sabiendo a quién llamar mañana.”',
+      '“La IA contesta las preguntas de siempre. Termino el día sabiendo qué vender mañana.”',
       'Daniel R.',
-      'Asesor de salud',
+      'Tienda en línea',
     ],
-    ['“La precalificación fue el mejor cambio que hice este año.”', 'Laura P.', 'Corredora'],
-    ['“La configuración quedó lista desde el primer día.”', 'Andrés V.', 'Asesor de pólizas'],
-    ['“Lo probé 14 días y no lo solté. Cumple lo que promete.”', 'Camila T.', 'Asesora comercial'],
+    ['“Los recordatorios de cita fueron el mejor cambio de este año.”', 'Laura P.', 'Consultorio'],
+    ['“La primera automatización quedó lista en una semana.”', 'Andrés V.', 'Inmobiliaria'],
+    ['“El diagnóstico fue gratis y salí con un plan claro. Cumplen.”', 'Camila T.', 'Despacho contable'],
     [
-      '“Pusimos a todo el equipo en Tinto y los cierres subieron enseguida.”',
+      '“Pusimos a la IA a dar seguimiento y las ventas subieron enseguida.”',
       'Mateo G.',
-      'Líder de equipo',
+      'Dueño de tienda en línea',
     ],
   ],
 };
 
 export const nosClosing = {
-  title: 'Pasa por la oficina.',
-  accent: 'Te esperamos con un tinto.',
-  text: 'Cra. 15 #93-60, Bogotá · Lun – Vie 9:00 – 18:00',
+  title: 'Platiquemos por videollamada.',
+  accent: 'Tu diagnóstico es gratis.',
+  text: 'Atendemos en línea en todo México · Lun – Vie 9:00 – 18:00',
 };
