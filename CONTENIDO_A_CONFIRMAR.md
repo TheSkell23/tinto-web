@@ -1,6 +1,6 @@
 # Contenido de ejemplo a confirmar (OLIVA IA)
 
-Rama `olivos`: el sitio de Tinto se usa tal cual como base; solo cambiaron textos, nombre y logo.
+Rama `olivos`: sitio de OLIVA IA, construido sobre una plantilla anterior (Tinto).
 Todo lo de esta lista es **de ejemplo** y hay que confirmarlo o cambiarlo antes de publicar.
 
 ## Datos de la empresa
@@ -50,8 +50,7 @@ Todo lo de esta lista es **de ejemplo** y hay que confirmarlo o cambiarlo antes 
 | --- | --- |
 | `foto-equipo.png` muestra una taza con la palabra **"Tinto"** (se ve en Nosotros y en Soluciones) | `public/images/foto-equipo.png` |
 | Las fotos siguen siendo las de Tinto, generadas con IA; reemplazar por material propio con derechos | `public/images/*.png`, `*.jpg` |
-| Logo provisional: palabra "oliva" en Plus Jakarta Sans y flor de cuatro pétalos | `public/images/oliva-logo.png`, `oliva-mark.png`, `oliva-blanco.png` |
-| El logo animado del header (hoja de sprites de Tinto) quedó **apagado**; se usa el logo fijo y la flor al compactar | `src/components/HeaderLogo.tsx` (`ANIMATE_LOGO`) |
+| Logo provisional: palabra "oliva" en Plus Jakarta Sans y flor de cuatro pétalos | `public/images/oliva-logo.png`, `oliva-mark.png` |
 
 ## Otros
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-const captures = process.env.TEST_ARTIFACT_DIR || path.join(os.tmpdir(), 'tinto-offline-captures');
+const captures = process.env.TEST_ARTIFACT_DIR || path.join(os.tmpdir(), 'oliva-offline-captures');
 await fs.mkdir(captures, { recursive: true });
 const base = process.argv[2] || process.env.TEST_BASE_URL || 'http://localhost:3000';
 const b = await chromium.launch();
@@ -70,7 +70,7 @@ try {
   await context.setOffline(true);
   await p.goto(base + '/producto', { waitUntil: 'load' });
   await p.locator('#retry').waitFor();
-  check('recarga/ruta sin red usa HTML guardado', (await p.title()) === 'Sin conexión | Tinto');
+  check('recarga/ruta sin red usa HTML guardado', (await p.title()) === 'Sin conexión | OLIVA IA');
   await Promise.all([p.waitForEvent('load'), p.locator('#retry').click()]);
   check('reintentar sin red mantiene respaldo', await p.locator('#retry').isVisible());
   check(
@@ -80,7 +80,7 @@ try {
       .evaluate(
         (e) =>
           getComputedStyle(e).fontSize === '30px' &&
-          getComputedStyle(e).fontFamily.includes('TintoOffline'),
+          getComputedStyle(e).fontFamily.includes('OlivaOffline'),
       ),
   );
   const post = await p.evaluate(async () => {
@@ -97,7 +97,7 @@ try {
   });
   check('POST no se simula como éxito offline', post);
   const cached = await p.evaluate(async () => {
-    const cache = await caches.open('tinto-offline-v1');
+    const cache = await caches.open('oliva-offline-v2');
     return (await cache.keys()).map((x) => new URL(x.url).pathname);
   });
   check(

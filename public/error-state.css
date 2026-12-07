@@ -1,5 +1,5 @@
 @font-face {
-  font-family: TintoOffline;
+  font-family: OlivaOffline;
   src: url('/fonts/PlusJakartaSans-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
@@ -15,7 +15,7 @@
   justify-content: center;
   text-align: center;
   color: #2a1d12;
-  font-family: var(--font-jakarta, TintoOffline), sans-serif;
+  font-family: var(--font-jakarta, OlivaOffline), sans-serif;
   background: radial-gradient(ellipse at 50% 20%, #ffe8d2 0, transparent 58%), #fff4e6;
 }
 .connection-content {

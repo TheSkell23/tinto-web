@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 const phase = process.argv[2] || 'before';
 const base = process.env.MOBILE_BASE_URL || 'http://localhost:3137';
-const dir = process.env.MOBILE_EVIDENCE_DIR || 'C:/Users/LENOVO/tinto-mobile-evidence';
+const dir = process.env.MOBILE_EVIDENCE_DIR || 'C:/Users/LENOVO/oliva-mobile-evidence';
 const routes = ['/', '/producto', '/soluciones', '/nosotros', '/dudas', '/contacto', '/agendar'];
 const widths = [320, 360, 375, 390, 412, 430, 768, 820];
 await fs.mkdir(path.join(dir, phase), { recursive: true });

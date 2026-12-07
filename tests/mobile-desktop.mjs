@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const root = process.env.MOBILE_EVIDENCE_DIR || 'C:/Users/LENOVO/tinto-mobile-evidence';
+const root = process.env.MOBILE_EVIDENCE_DIR || 'C:/Users/LENOVO/oliva-mobile-evidence';
 const rows = [];
 for (const route of ['inicio', 'producto', 'agendar']) {
   const a = await sharp(`${root}/before/${route}-1440.png`)

@@ -38,7 +38,7 @@ function validate(node) {
     assert(!(forbidden in node), `Dato pendiente: ${forbidden}`);
   switch (node['@type']) {
     case 'Organization':
-      assert.equal(node.name, 'Tinto');
+      assert.equal(node.name, 'OLIVA IA');
       assert(node.logo);
       assert.deepEqual(node.sameAs, []);
       break;
@@ -269,7 +269,7 @@ try {
         .join(' | ') +
       ' |\n';
   report +=
-    '\nAmbas imágenes sociales: 1200 × 630, PNG. `og:image:alt` y `twitter:image:alt`: Tinto: atrae, precalifica y organiza tus oportunidades.\n\n';
+    '\nAmbas imágenes sociales: 1200 × 630, PNG. `og:image:alt` y `twitter:image:alt`: OLIVA IA: que la IA trabaje, tu negocio florece.\n\n';
   report += '| Recurso | HTTP | Dimensiones |\n|---|---|---|\n';
   for (const i of images) report += `| ${i.path} | ${i.status} | ${i.width} × ${i.height} |\n`;
   report +=

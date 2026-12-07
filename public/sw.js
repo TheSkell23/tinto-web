@@ -1,5 +1,5 @@
 /* Respaldo de navegación. Aumentar la versión cuando cambie cualquier recurso de la lista. */
-const CACHE = 'oliva-offline-v1';
+const CACHE = 'oliva-offline-v2';
 const ASSETS = [
   '/offline.html',
   '/error-state.css',
@@ -24,7 +24,7 @@ self.addEventListener('activate', (event) => {
       .then((names) =>
         Promise.all(
           names
-            .filter((name) => (name.startsWith('oliva-offline-') || name.startsWith('tinto-offline-')) && name !== CACHE)
+            .filter((name) => name.startsWith('oliva-offline-') && name !== CACHE)
             .map((name) => caches.delete(name)),
         ),
       )
