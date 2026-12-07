@@ -80,21 +80,18 @@ export function ContactForm() {
         gap: u(1.3),
       }}
     >
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: u(1),
-        }}
-      >
-        <h2
-          style={{ margin: 0, fontSize: textSize(1.7), fontWeight: 800, letterSpacing: '-.02em' }}
-        >
-          Escríbenos
-        </h2>
-        <span className="tag" style={{ fontSize: textSize(0.8) }}>
-          Respuesta en 24 h
+      <div className="cf-head">
+        <div>
+          <h2
+            style={{ margin: 0, fontSize: textSize(1.7), fontWeight: 800, letterSpacing: '-.02em' }}
+          >
+            Escríbenos
+          </h2>
+          <p className="cf-sub">Cuéntanos de tu negocio y te decimos qué conviene automatizar.</p>
+        </div>
+        <span className="cf-badge">
+          <i aria-hidden="true" />
+          Respondemos en menos de 24 h
         </span>
       </div>
 
@@ -151,38 +148,44 @@ export function ContactForm() {
               style={input}
             />
           </label>
-          <label style={label}>
-            Correo electrónico
-            <input
-              className="field"
-              name="email"
-              type="email"
-              inputMode="email"
-              enterKeyHint="next"
-              autoComplete="email"
-              placeholder="tu@correo.com"
-              style={input}
-            />
-          </label>
-          <label style={label}>
-            Teléfono
-            <input
-              className="field"
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              enterKeyHint="next"
-              autoComplete="tel"
-              placeholder="+52 55 0000 0000"
-              style={input}
-            />
-          </label>
+          <div className="cf-row">
+            <label style={label}>
+              Correo electrónico
+              <input
+                className="field"
+                name="email"
+                type="email"
+                inputMode="email"
+                enterKeyHint="next"
+                autoComplete="email"
+                placeholder="tu@correo.com"
+                style={input}
+              />
+            </label>
+            <label style={label}>
+              <span>
+                Teléfono o WhatsApp <span className="cf-opt">(opcional)</span>
+              </span>
+              <input
+                className="field"
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                enterKeyHint="next"
+                autoComplete="tel"
+                placeholder="+52 55 0000 0000"
+                style={input}
+              />
+            </label>
+          </div>
           <div
             role="group"
             aria-label="¿Qué buscas?"
             style={{ display: 'flex', flexDirection: 'column', gap: u(0.6) }}
           >
-            <div style={{ fontSize: textSize(0.95), fontWeight: 600 }}>¿Qué buscas?</div>
+            <div style={{ fontSize: textSize(0.95), fontWeight: 600 }}>
+              ¿Qué buscas? <span className="cf-opt">Elige una o varias</span>
+            </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: u(0.6) }}>
               {wants.map((w) => {
                 const on = sel.includes(w);
@@ -192,6 +195,7 @@ export function ContactForm() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setSel((s) => (on ? s.filter((x) => x !== w) : [...s, w]))}
+                    className="cf-chip"
                     style={{
                       cursor: 'pointer',
                       padding: u(0.55, 1.2),
@@ -200,11 +204,10 @@ export function ContactForm() {
                       fontWeight: 600,
                       ...(on
                         ? {
-                            background: 'var(--grad-primary)',
+                            background: 'var(--btn-dark)',
                             color: '#fff',
                             border: 0,
-                            boxShadow:
-                              'inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px rgba(255,120,60,.3)',
+                            boxShadow: '0 6px 14px rgba(30,18,8,.3)',
                           }
                         : {
                             background:
@@ -214,6 +217,21 @@ export function ContactForm() {
                           }),
                     }}
                   >
+                    {on && (
+                      <svg
+                        viewBox="0 0 16 16"
+                        width="12"
+                        height="12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 8.5l3.2 3L13 4.5" />
+                      </svg>
+                    )}
                     {w}
                   </button>
                 );
@@ -221,7 +239,9 @@ export function ContactForm() {
             </div>
           </div>
           <label style={label}>
-            Mensaje
+            <span>
+              Mensaje <span className="cf-opt">(opcional)</span>
+            </span>
             <textarea
               className="field"
               name="message"
@@ -255,26 +275,29 @@ export function ContactForm() {
               {error}
             </div>
           )}
-          <button
-            type="submit"
-          aria-busy={status === 'sending'}
-            className="btn btn-lift btn-strong"
-            disabled={status === 'sending'}
-            style={{
-              alignSelf: 'flex-start',
-              gap: u(1),
-              background: 'var(--grad-primary)',
-              color: '#fff',
-              padding: u(1, 2.4),
-              fontSize: textSize(1.1),
-              fontWeight: 700,
-            }}
-          >
-            {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}{' '}
-            <span style={{ fontSize: textSize(1.3) }} aria-hidden="true">
-              →
-            </span>
-          </button>
+          <div className="cf-foot">
+            <button
+              type="submit"
+              aria-busy={status === 'sending'}
+              className="btn btn-lift btn-strong"
+              disabled={status === 'sending'}
+              style={{
+                alignSelf: 'flex-start',
+                gap: u(1),
+                background: 'var(--btn-dark)',
+                color: '#fff',
+                padding: u(1, 2.4),
+                fontSize: textSize(1.1),
+                fontWeight: 700,
+              }}
+            >
+              {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}{' '}
+              <span style={{ fontSize: textSize(1.3) }} aria-hidden="true">
+                →
+              </span>
+            </button>
+            <p className="cf-note">Sin compromiso. Tus datos solo se usan para responderte.</p>
+          </div>
         </form>
       )}
     </div>

@@ -168,25 +168,6 @@
   :root {
     --mobile-input-min: 16px;
     --mobile-form-padding: 18px;
-    --mobile-menu-top: calc(82px + env(safe-area-inset-top, 0px));
-    --mobile-menu-side: max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-    --mobile-menu-height: calc(
-      100dvh - 96px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
-    );
-  }
-  .hdr,
-  .hdr[data-compact='true'] {
-    left: max(12px, env(safe-area-inset-left, 0px));
-    right: max(12px, env(safe-area-inset-right, 0px));
-    width: auto;
-    transform: none;
-    top: calc(10px + env(safe-area-inset-top, 0px));
-  }
-  #mobile-menu [role='dialog'] {
-    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
-  }
-  #mobile-menu a {
-    min-height: 44px;
   }
   .contact-form > div:first-child {
     flex-wrap: wrap;
@@ -246,9 +227,6 @@
   h2,
   h3 {
     text-wrap: balance;
-  }
-  .hdr-burger {
-    color: var(--color-ink);
   }
   .sh .mock-wrap {
     border-radius: 28px !important;
@@ -493,12 +471,7 @@
     padding-inline: var(--content-gutter, 28px);
     padding-top: calc(120px + env(safe-area-inset-top, 0px));
     padding-bottom: 64px;
-    background:
-    radial-gradient(ellipse at 0% 80%, rgba(255, 150, 90, 0.85), transparent 42%),
-    radial-gradient(ellipse at 100% 92%, rgba(255, 120, 130, 0.6), transparent 48%),
-    radial-gradient(ellipse at 88% 8%, rgba(255, 205, 140, 0.9), transparent 45%),
-    radial-gradient(ellipse at 50% 38%, rgba(255, 250, 240, 0.95), transparent 55%),
-    linear-gradient(120deg, #fff4e6, #ffe9d6 55%, #ffd9c2);
+    background: var(--sh-mesh);
   }
 
   .pg .sh h1.fz {
@@ -613,11 +586,6 @@
 
 /* Traslado de los detalles de PC a pantallas tactiles, sin recortar la firma. */
 @media (max-width: 899px) {
-  .hdr .hdr-login {
-    background: rgba(255, 255, 255, .72);
-    border: 1px solid rgba(138, 90, 31, .16);
-  }
-
   .hc .hc-body {
     padding-inline: var(--content-gutter, 24px);
   }

@@ -1,7 +1,42 @@
 export const homeHero = {
   tagline: 'Que la IA trabaje. Tu negocio florece.',
+  eyebrow: 'Implementación y automatización con IA',
+  title: { line1: 'Que la IA trabaje.', line2: 'Tu negocio', accent: 'florece' },
   body: ' Asistentes de IA que contestan, agendan y dan seguimiento a tus clientes, 24/7.',
   cta: 'Agenda tu diagnóstico gratis',
+  secondary: 'Cómo trabajamos',
+  note: '30 minutos · sin compromiso · te decimos qué automatizar primero',
+  announce: { text: 'Estamos abriendo nuestros primeros cupos ·', link: 'Reserva el tuyo' },
+  tools: {
+    label: 'Lo que la IA hace por ti',
+    labelMore: ', en las herramientas que ya usas',
+    items: [
+      { name: 'WhatsApp', logo: 'whatsapp', action: 'responde mensajes 24/7' },
+      { name: 'Instagram', logo: 'instagram', action: 'contesta DMs y comentarios' },
+      { name: 'Gmail', logo: 'gmail', action: 'contesta correos en segundos' },
+      { name: 'Google Calendar', logo: 'googlecalendar', action: 'agenda citas sola' },
+      { name: 'Google Sheets', logo: 'googlesheets', action: 'llena tus reportes' },
+      { name: 'HubSpot', logo: 'hubspot', action: 'guarda y sigue cada lead' },
+      { name: 'Stripe', logo: 'stripe', action: 'cobra y manda facturas' },
+      { name: 'Notion', logo: 'notion', action: 'ordena notas y tareas' },
+      { name: 'n8n', logo: 'n8n', action: 'conecta todos tus flujos' },
+      { name: 'Make', logo: 'make', action: 'automatiza procesos largos' },
+    ],
+  },
+  /** Conversación de ejemplo del chat de WhatsApp (q = cliente, a = asistente). */
+  chat: [
+    { q: 'Hola, ¿siguen abiertos? 🙂', a: '¡Hola! Te atiendo 24/7. ¿En qué te puedo ayudar?' },
+    { q: '¿Tienen lugar el jueves?', a: 'Sí 🙌 Te agendé el jueves a las 10:00. Te llegará un recordatorio.', cita: true },
+    { q: 'Ya hice el pago', a: '¡Recibido! Tu factura ya está en tu correo 🧾' },
+    { q: '¿Me reenvían la cotización?', a: 'Claro, te la acabo de enviar por correo ✉️' },
+    { q: 'Quiero info del plan', a: 'Te mando los detalles. Guardé tus datos para darte seguimiento ✅' },
+  ],
+  toasts: [
+    ['📩', 'Nuevo lead de Instagram', 'Guardado en HubSpot'],
+    ['💳', 'Pago recibido', 'Factura enviada sola'],
+    ['🔔', 'Recordatorio enviado', 'Cita de mañana, 9:30'],
+    ['✉️', 'Correo respondido', 'Cotización enviada al cliente'],
+  ] as [string, string, string][],
   card: {
     label: 'FICHA DE CLIENTE',
     badge: 'Lista para cita',
@@ -132,15 +167,4 @@ export const homeWork = {
     title: '¿Listo para que tu negocio florezca?',
     text: 'Agenda tu diagnóstico gratis y sal con un plan claro. Sin compromiso.',
   },
-};
-
-
-/** Experimento visual del inicio. Cambiar a 'classic' para volver al hero anterior. */
-export const homeHeroVariant: 'preview' | 'classic' = 'preview';
-export const homeHeroPreview = {
-  category: 'Implementación y automatización con IA',
-  title: ['Que la IA trabaje.', 'Tu negocio', 'florece.'],
-  explore: 'Ver servicios',
-  team: 'Tu equipo, con más tiempo',
-  context: 'Respuestas en segundos',
 };

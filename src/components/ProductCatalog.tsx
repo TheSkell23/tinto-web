@@ -183,10 +183,10 @@ export function ProductCatalog() {
                 borderRadius: 99,
                 fontSize: textSize(1.05),
                 fontWeight: 700,
-                border: `1px solid ${on ? '#ff8a3d' : 'rgba(138,90,31,.2)'}`,
-                background: on ? 'var(--grad-primary)' : 'rgba(255,255,255,.8)',
+                border: `1px solid ${on ? 'var(--btn-dark)' : 'rgba(138,90,31,.2)'}`,
+                background: on ? 'var(--btn-dark)' : 'rgba(255,255,255,.8)',
                 color: on ? '#fff' : '#2a1d12',
-                boxShadow: on ? '0 6px 14px rgba(232,120,42,.35)' : 'none',
+                boxShadow: on ? '0 6px 14px rgba(30,18,8,.3)' : 'none',
                 transition: 'all .25s ease',
               }}
             >
@@ -321,8 +321,8 @@ export function ProductCatalog() {
                       color: '#fff',
                       padding: u(0.6, 1.3),
                       borderRadius: 99,
-                      background: 'var(--grad-primary)',
-                      boxShadow: '0 4px 10px rgba(232,120,42,.3)',
+                      background: 'var(--btn-dark)',
+                      boxShadow: '0 4px 10px rgba(30,18,8,.3)',
                     }}
                   >
                     Diagnóstico gratis

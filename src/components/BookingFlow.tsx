@@ -6,7 +6,10 @@ import { bookingChannels, bookingWants, months, timeSlots, weekdays } from '@/co
 import { bookingSchema, formatDay } from '@/lib/schemas';
 import { textSize, fieldSize, u } from '@/lib/u';
 
-const SEL = 'rgba(255,255,255,.95)';
+const SEL = 'rgba(255,255,255,.98)';
+/* opción elegida: borde marrón (el color de los botones) con un halo suave */
+const BD_ON = 'var(--btn-dark)';
+const RING_ON = '0 0 0 3px rgba(79,61,39,.12)';
 const OFF = 'rgba(255,255,255,.55)';
 const BD_OFF = 'rgba(138,90,31,.15)';
 const EMAIL = /.+@.+/;
@@ -16,14 +19,34 @@ const stepNum: CSSProperties = {
   width: u(2.8),
   height: u(2.8),
   borderRadius: '50%',
-  background: 'var(--grad-primary)',
+  background: 'var(--btn-dark)',
   color: '#fff',
   display: 'grid',
   placeItems: 'center',
-  fontSize: textSize(1.2),
+  fontSize: textSize(1.1),
   fontWeight: 800,
-  boxShadow: 'inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px rgba(255,120,60,.3)',
+  transition: 'background .25s ease',
 };
+const CHECK = (size: number) => (
+  <svg
+    viewBox="0 0 16 16"
+    width={size}
+    height={size}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 8.5l3.2 3L13 4.5" />
+  </svg>
+);
+const INCLUDES = [
+  'Revisamos cómo atiendes hoy a tus clientes',
+  'Te decimos qué automatizar primero',
+  'Plan y costo claros, sin letra pequeña',
+];
 const stepTitle: CSSProperties = {
   margin: 0,
   fontSize: textSize(1.7),
@@ -59,7 +82,19 @@ const sumRow: CSSProperties = {
   fontSize: textSize(1.1),
 };
 
-function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+function Step({
+  n,
+  title,
+  hint,
+  complete,
+  children,
+}: {
+  n: number;
+  title: string;
+  hint: string;
+  complete: boolean;
+  children: ReactNode;
+}) {
   return (
     <section
       aria-labelledby={`booking-step-${n}`}
@@ -71,10 +106,15 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: u(1.1) }}>
-        <span style={stepNum}>{n}</span>
-        <h2 id={`booking-step-${n}`} style={stepTitle}>
-          {title}
-        </h2>
+        <span style={{ ...stepNum, background: complete ? '#2f9e5f' : stepNum.background }}>
+          {complete ? CHECK(14) : n}
+        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <h2 id={`booking-step-${n}`} style={stepTitle}>
+            {title}
+          </h2>
+          <span className="bk-hint">{hint}</span>
+        </div>
       </div>
       {children}
     </section>
@@ -259,12 +299,11 @@ export function BookingFlow() {
           '--c': 'minmax(0,1.6fr) minmax(0,1fr)',
           gap: u(2),
           alignItems: 'start',
-          paddingBottom: u(6.5),
         } as CSSProperties
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: u(1.6) }}>
-        <Step n={1} title="¿Cómo quieres conversar?">
+        <Step n={1} title="¿Cómo quieres conversar?" hint="Todas las opciones son gratis" complete>
           <div
             className="rg"
             role="group"
@@ -293,8 +332,9 @@ export function BookingFlow() {
                   borderRadius: u(1.6),
                   textAlign: 'left',
                   cursor: 'pointer',
-                  border: `2px solid ${ch === i ? '#ff8a3d' : BD_OFF}`,
+                  border: `2px solid ${ch === i ? BD_ON : BD_OFF}`,
                   background: ch === i ? SEL : OFF,
+                  boxShadow: ch === i ? RING_ON : 'none',
                 }}
               >
                 <span className="tag" style={{ alignSelf: 'flex-start' }}>
@@ -313,7 +353,7 @@ export function BookingFlow() {
           </div>
         </Step>
 
-        <Step n={2} title="Elige día y hora">
+        <Step n={2} title="Elige día y hora" hint="De lunes a sábado" complete={slot >= 0}>
           <div
             className="rg bk-days"
             role="group"
@@ -339,8 +379,9 @@ export function BookingFlow() {
                   padding: u(1, 0.4),
                   borderRadius: u(1.4),
                   cursor: 'pointer',
-                  border: `2px solid ${day === i ? '#ff8a3d' : BD_OFF}`,
+                  border: `2px solid ${day === i ? BD_ON : BD_OFF}`,
                   background: day === i ? SEL : OFF,
+                  boxShadow: day === i ? RING_ON : 'none',
                 }}
               >
                 <span
@@ -386,8 +427,8 @@ export function BookingFlow() {
                     padding: u(0.9, 0),
                     borderRadius: 99,
                     cursor: off ? 'not-allowed' : 'pointer',
-                    border: `2px solid ${on ? '#ff8a3d' : BD_OFF}`,
-                    background: on ? 'var(--grad-primary)' : OFF,
+                    border: `2px solid ${on ? 'var(--btn-dark)' : BD_OFF}`,
+                    background: on ? 'var(--btn-dark)' : OFF,
                     color: on ? '#fff' : off ? 'rgba(122,106,88,.5)' : '#2a1d12',
                     fontSize: textSize(1.1),
                     fontWeight: 700,
@@ -401,7 +442,12 @@ export function BookingFlow() {
           </div>
         </Step>
 
-        <Step n={3} title="Tus datos">
+        <Step
+          n={3}
+          title="Tus datos"
+          hint="Solo para enviarte la confirmación"
+          complete={name.trim().length > 0 && EMAIL.test(mail)}
+        >
           <div className="rg" style={{ '--c': '1fr 1fr', gap: u(1.2) } as CSSProperties}>
             <label style={fieldLabel}>
               Nombre completo
@@ -434,7 +480,9 @@ export function BookingFlow() {
               />
             </label>
             <label style={fieldLabel}>
-              Teléfono
+              <span>
+                Teléfono o WhatsApp <span className="cf-opt">(opcional)</span>
+              </span>
               <input
                 className="field"
                 type="tel"
@@ -449,7 +497,9 @@ export function BookingFlow() {
               />
             </label>
             <div role="group" aria-label="¿Qué buscas?" style={fieldLabel}>
-              ¿Qué buscas?
+              <span>
+                ¿Qué buscas? <span className="cf-opt">(opcional)</span>
+              </span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: u(0.6), marginTop: u(0.5) }}>
                 {bookingWants.map((w) => {
                   const on = what.includes(w);
@@ -464,13 +514,17 @@ export function BookingFlow() {
                         cursor: 'pointer',
                         padding: u(0.7, 1.2),
                         borderRadius: 99,
-                        border: `2px solid ${on ? '#ff8a3d' : BD_OFF}`,
-                        background: on ? SEL : OFF,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        border: `2px solid ${on ? BD_ON : BD_OFF}`,
+                        background: on ? 'var(--btn-dark)' : OFF,
                         fontSize: textSize(1),
                         fontWeight: 700,
-                        color: '#2a1d12',
+                        color: on ? '#fff' : '#2a1d12',
                       }}
                     >
+                      {on && CHECK(12)}
                       {w}
                     </button>
                   );
@@ -514,7 +568,7 @@ export function BookingFlow() {
             fontWeight: 700,
             letterSpacing: '.14em',
             textTransform: 'uppercase',
-            color: '#e8782a',
+            color: '#8a5a1f',
           }}
         >
           Tu cita
@@ -580,7 +634,20 @@ export function BookingFlow() {
         >
           {ok
             ? 'Sin costo y sin compromiso de compra.'
-            : 'Completa horario, nombre y correo para confirmar.'}
+            : slot < 0
+              ? 'Elige un horario para continuar.'
+              : 'Escribe tu nombre y correo para confirmar.'}
+        </div>
+        <div className="bk-inc">
+          <b>Qué incluye</b>
+          <ul>
+            {INCLUDES.map((t) => (
+              <li key={t}>
+                <span aria-hidden="true">{CHECK(11)}</span>
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </aside>
     </div>

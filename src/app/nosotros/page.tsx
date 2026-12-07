@@ -2,12 +2,13 @@ import { JsonLd } from '@/components/JsonLd';
 import { pageStructuredData } from '@/lib/structured-data';
 import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
-import type { CSSProperties } from 'react';
+import Link from 'next/link';
+import { CountUp } from '@/components/CountUp';
+import { HomeMotion } from '@/components/HomeMotion';
 import { Icon } from '@/components/Icons';
 import { PageHero } from '@/components/PageHero';
 import { TeamVisual } from '@/components/TeamVisual';
 import { ScrollToGo } from '@/components/ScrollToGo';
-import { Button, ClosingBand, CreamCard, GhostTitle, Reveal, SectionTitle } from '@/components/ui';
 import {
   nosClosing,
   nosHero,
@@ -17,12 +18,87 @@ import {
   nosTeams,
   nosValues,
 } from '@/content/nosotros';
-import { textSize, k, u } from '@/lib/u';
-
-const accentEm: CSSProperties = { fontWeight: 800, fontStyle: 'normal', color: '#e8782a' };
-const band = (extra: CSSProperties): CSSProperties => ({ position: 'relative', ...extra });
+import { NosotrosMotion } from './NosotrosMotion';
+import '@/components/HomeSections.css';
+import './nosotros.css';
 
 export const metadata = pageMetadata('/nosotros');
+
+/* ---------- Tablero de valores: valores, fotos y cifras en columnas tipo Pinterest ---------- */
+type Tone = 'orange' | 'cream' | 'mesh';
+type Pin =
+  | { kind: 'value'; i: number; tone: Tone; h: 'm' | 'l'; tilt?: 'l' | 'r' }
+  | { kind: 'photo'; src: string; alt: string; ratio: string; tag: string; tilt?: 'l' | 'r' }
+  | { kind: 'stat'; i: number; count?: boolean };
+
+const valueCols: Pin[][] = [
+  [
+    { kind: 'value', i: 0, tone: 'orange', h: 'l' },
+    { kind: 'stat', i: 0, count: true },
+  ],
+  [
+    { kind: 'photo', src: '/images/foto-soporte.png', alt: 'Persona del equipo atendiendo a un cliente', ratio: '1/1.12', tag: 'Cercanía', tilt: 'l' },
+    { kind: 'value', i: 1, tone: 'cream', h: 'm' },
+  ],
+  [
+    { kind: 'value', i: 2, tone: 'mesh', h: 'l' },
+    { kind: 'photo', src: '/images/hero-inicio.jpg', alt: 'Persona trabajando con la IA desde su escritorio', ratio: '1/1', tag: 'Claridad' },
+  ],
+  [
+    { kind: 'stat', i: 1, count: true },
+    { kind: 'value', i: 3, tone: 'cream', h: 'l', tilt: 'r' },
+    { kind: 'stat', i: 2 },
+  ],
+];
+
+function ValuePin({ pin }: { pin: Pin }) {
+  if (pin.kind === 'photo') {
+    return (
+      <figure className={`hs-pin hs-photo${pin.tilt ? ` tilt-${pin.tilt}` : ''}`} data-g="pin" style={{ aspectRatio: pin.ratio }}>
+        <Image src={pin.src} alt={pin.alt} fill sizes="(max-width: 899px) 50vw, 25vw" />
+        <figcaption>{pin.tag}</figcaption>
+      </figure>
+    );
+  }
+  if (pin.kind === 'stat') {
+    const [n, l] = nosHero.stats[pin.i];
+    return (
+      <div className={`hs-pin hs-stat${pin.count ? '' : ' nos-stat-pre'}`} data-g="pin">
+        <span className="hs-stat-n">{pin.count ? <CountUp value={n} /> : n}</span>
+        <span className="hs-stat-l">{l}</span>
+      </div>
+    );
+  }
+  const [t, d] = nosValues.items[pin.i];
+  return (
+    <article className={`hs-pin hs-service nos-val t-${pin.tone} h-${pin.h}${pin.tilt ? ` tilt-${pin.tilt}` : ''}`} data-g="pin">
+      <span className="nos-val-big" aria-hidden="true">
+        {pin.i + 1}
+      </span>
+      <span className="hs-service-n">VALOR 0{pin.i + 1}</span>
+      <h3 className="hs-service-t">{t}</h3>
+      <p className="hs-service-d">{d}</p>
+    </article>
+  );
+}
+
+/* ---------- Equipo: tres equipos mezclados con fotos ---------- */
+const teamTones = ['orange', 'cream', 'cream'] as const;
+const teamTilt = ['', '', ' tilt-r'] as const;
+const teamCols: Array<Array<{ kind: 'team'; i: number } | { kind: 'photo'; src: string; alt: string; ratio: string; tag: string; tilt?: boolean }>> = [
+  [
+    { kind: 'team', i: 0 },
+    { kind: 'photo', src: '/images/foto-equipo.png', alt: 'Equipo de OLIVA IA riendo en una mesa de trabajo', ratio: '4/4.6', tag: 'Producto e IA', tilt: true },
+  ],
+  [
+    { kind: 'photo', src: '/images/hero-inicio.jpg', alt: 'Integrante del equipo de implementación conectando la IA desde su escritorio', ratio: '4/3.4', tag: 'Implementación' },
+    { kind: 'team', i: 1 },
+  ],
+  [
+    { kind: 'team', i: 2 },
+    { kind: 'photo', src: '/images/foto-oficina.png', alt: 'Oficina revisando resultados de la IA', ratio: '3/3.4', tag: 'Acompañamiento' },
+  ],
+];
 
 export default function NosotrosPage() {
   return (
@@ -41,272 +117,229 @@ export default function NosotrosPage() {
         >
           <TeamVisual alt={nosHero.alt} chips={nosHero.chips} since={nosHero.stats[2]} />
         </PageHero>
-
-        {/* Valores */}
-        <div id="valores" style={{ padding: `${u(1)} 0 ${u(6.5)}` }}>
-          <SectionTitle ghost={nosValues.ghost} title={nosValues.title} sub={nosValues.sub} />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(4,1fr)', '--m': 1, gap: u(1.6) } as CSSProperties}
-          >
-            {nosValues.items.map(([t, d], i) => (
-              <CreamCard key={t} soft delay={i * 70}>
-                <span className="num">{i + 1}</span>
-                <div style={{ fontSize: textSize(1.45), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {t}
-                </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {d}
-                </div>
-              </CreamCard>
-            ))}
-          </div>
-        </div>
-
-        {/* Hitos */}
-        <div style={{ paddingBottom: u(6.5) }}>
-          <SectionTitle
-            ghost={nosMilestones.ghost}
-            title={nosMilestones.title}
-            sub={nosMilestones.sub}
-          />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(4,1fr)', '--m': 1, gap: u(1.6) } as CSSProperties}
-          >
-            {nosMilestones.items.map(([y, t, d], i) => (
-              <CreamCard key={y} soft delay={i * 70}>
-                <div
-                  className="fz"
-                  style={
-                    {
-                      ...k(2.6),
-                      fontWeight: 800,
-                      letterSpacing: '-.03em',
-                      color: '#e8782a',
-                      lineHeight: 1,
-                    } as CSSProperties
-                  }
-                >
-                  {y}
-                </div>
-                <div style={{ fontSize: textSize(1.35), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {t}
-                </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {d}
-                </div>
-              </CreamCard>
-            ))}
-          </div>
-        </div>
-
-        {/* Equipo */}
-        <div style={{ paddingBottom: u(6.5) }}>
-          <SectionTitle ghost={nosTeams.ghost} title={nosTeams.title} sub={nosTeams.sub} />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(3,1fr)', gap: u(1.6) } as CSSProperties}
-          >
-            {nosTeams.items.map((t, i) => (
-              <CreamCard key={t.title} soft lift delay={i * 80}>
-                <span className="ico" style={{ width: u(4.4), height: u(4.4) }}>
-                  <Icon name={t.icon} size={u(2)} stroke={1.8} style={{ color: '#fff' }} />
-                </span>
-                <div style={{ fontSize: textSize(1.6), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {t.title}
-                </div>
-                <div style={{ fontSize: textSize(0.95), fontWeight: 700, color: '#e8782a' }}>
-                  {t.role}
-                </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {t.text}
-                </div>
-              </CreamCard>
-            ))}
-          </div>
-        </div>
       </div>
 
-      <section
-        aria-label="Nuestra forma de trabajar"
-        className="cq sheet"
-        style={{
-          marginTop: u(-4),
-          fontFamily: 'inherit',
-          padding: `${u(6)} 0 0`,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: u(4),
-        }}
-      >
-        <div
-          className="cq-pad"
-          style={band({
-            padding: `${u(5)} ${u(10)} ${u(4)}`,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: u(2.2),
-            textAlign: 'center',
-            background:
-              'linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 45%),radial-gradient(40% 70% at 12% 20%,rgba(249,201,160,.5),transparent 70%),radial-gradient(40% 70% at 90% 20%,rgba(233,180,138,.4),transparent 70%)',
-          })}
-        >
-          <GhostTitle size={9} top={-2.1}>
-            {nosStory.ghost}
-          </GhostTitle>
-          <Reveal
-            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(2.2) }}
-          >
-            <h2
-              className="fz"
-              style={
-                {
-                  ...k(5.4),
-                  margin: 0,
-                  maxWidth: u(60),
-                  lineHeight: 1.04,
-                  fontWeight: 600,
-                  letterSpacing: '-.03em',
-                  color: '#2a1d12',
-                  textWrap: 'balance',
-                  position: 'relative',
-                  zIndex: 1,
-                } as CSSProperties
-              }
-            >
-              {nosStory.title} <em style={accentEm}>{nosStory.accent}</em>
-            </h2>
-            <p
-              style={{
-                margin: 0,
-                maxWidth: u(46),
-                fontSize: textSize(1.3),
-                lineHeight: 1.55,
-                color: '#7a6a58',
-                position: 'relative',
-                zIndex: 1,
-              }}
-            >
-              {nosStory.text1}
-              <strong style={{ color: '#2a1d12', fontWeight: 600 }}>{nosStory.strong}</strong>
-              {nosStory.text2}
-            </p>
-            <div style={{ display: 'flex', gap: u(1), flexWrap: 'wrap', justifyContent: 'center' }}>
-              <Button href="/producto#planes" variant="dark" lift>
-                Ver planes
-              </Button>
-              <Button href="/contacto" variant="glass" lift>
-                Hablar con nosotros
-              </Button>
+      <div className="hs nos" data-home-sections>
+        <HomeMotion />
+        <NosotrosMotion />
+
+        {/* ---------- 1. Valores: tablero ---------- */}
+        <section id="valores" className="hs-board-wrap nos-values" aria-labelledby="nos-val-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head">
+            <div>
+              <span className="hs-eyebrow">{nosValues.ghost}</span>
+              <h2 id="nos-val-t" className="hs-h2" data-g="split">
+                {nosValues.title}
+              </h2>
             </div>
-          </Reveal>
-        </div>
-
-        <div
-          className="cq-pad"
-          style={{
-            padding: `${u(5)} ${u(2)} 0`,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: u(3),
-            textAlign: 'center',
-          }}
-        >
-          <Reveal>
-            <h2
-              className="fz"
-              style={
-                {
-                  ...k(5.4),
-                  margin: '0 auto',
-                  lineHeight: 1.05,
-                  letterSpacing: '-.03em',
-                  fontWeight: 600,
-                  maxWidth: u(64),
-                  textWrap: 'balance',
-                  color: '#2a1d12',
-                } as CSSProperties
-              }
-            >
-              {nosStory.coffeeTitle} <em style={accentEm}>{nosStory.coffeeAccent}</em>
-            </h2>
-          </Reveal>
-          <Image
-            src="/images/cafecito-conversacion.jpg"
-            alt={nosStory.coffeeAlt}
-            width={2750}
-            height={1536}
-            sizes="92vw"
-            style={{
-              width: u(92),
-              maxWidth: '100%',
-              height: 'auto',
-              display: 'block',
-              mixBlendMode: 'multiply',
-            }}
-          />
-        </div>
-
-        <div
-          className="sheet cq-pad"
-          style={{
-            zIndex: 3,
-            marginTop: u(4),
-            padding: `${u(8)} ${u(10)} ${u(6)}`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(4),
-            background: 'linear-gradient(180deg,#fff 0,#f6efe5 18%,#f6efe5 82%,#fff 100%)',
-          }}
-        >
-          <SectionTitle variant="b" ghost={nosReviews.ghost} title={nosReviews.title} />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(3,1fr)', '--m': 1, gap: u(1.4) } as CSSProperties}
-          >
-            {nosReviews.items.map(([q, n, r], i) => (
-              <CreamCard
-                key={n}
-                soft
-                delay={(i % 3) * 80}
-                style={{ padding: u(1.8), borderRadius: u(1.8), gap: u(1.2) }}
-              >
-                <span
-                  style={{ color: '#e8782a', letterSpacing: '.1em', fontSize: textSize(1.05) }}
-                  aria-label="5 de 5 estrellas"
-                >
-                  ★★★★★
-                </span>
-                <div style={{ fontSize: textSize(1.15), lineHeight: 1.5 }}>{q}</div>
-                <div
-                  style={{ display: 'flex', alignItems: 'center', gap: u(0.9), marginTop: 'auto' }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      flex: 'none',
-                      width: u(3),
-                      height: u(3),
-                      borderRadius: '50%',
-                      background: '#c9a27a',
-                      boxShadow: `inset ${u(0.3)} ${u(0.3)} ${u(0.6)} rgba(90,50,10,.35),inset ${u(-0.3)} ${u(-0.3)} ${u(0.6)} rgba(255,255,255,.55),0 0 0 ${u(0.35)} #f6efe5,${u(0.5)} ${u(0.6)} ${u(1)} rgba(140,95,50,.3)`,
-                    }}
-                  />
-                  <div style={{ lineHeight: 1.3 }}>
-                    <div style={{ fontSize: textSize(1), fontWeight: 600 }}>{n}</div>
-                    <div style={{ fontSize: textSize(0.9), color: '#7a6a58' }}>{r}</div>
-                  </div>
-                </div>
-              </CreamCard>
+            <p className="hs-lead">{nosValues.sub}</p>
+          </header>
+          <div className="hs-board" data-g="board">
+            {valueCols.map((col, c) => (
+              <div className="hs-col" data-g="col" key={c}>
+                {col.map((pin, i) => (
+                  <ValuePin key={i} pin={pin} />
+                ))}
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <ClosingBand title={nosClosing.title} accent={nosClosing.accent} text={nosClosing.text} />
+        {/* ---------- 2. Quiénes somos: banda de malla ---------- */}
+        <section className="hs-for nos-story" aria-labelledby="nos-story-t" data-g="for">
+          <div className="hs-for-photo" data-g="for-photo">
+            <Image
+              src="/images/foto-corredora.png"
+              alt="Integrante de OLIVA IA trabajando con la IA"
+              fill
+              sizes="(max-width: 899px) 100vw, 45vw"
+              style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
+            />
+            <span className="hs-sticker">
+              {nosHero.stats[2][1]} <b>{nosHero.stats[2][0]}</b>
+            </span>
+          </div>
+          <div className="hs-for-copy">
+            <span className="hs-eyebrow">{nosStory.ghost}</span>
+            <h2 id="nos-story-t" className="hs-h2 nos-story-h" data-g="split">
+              {nosStory.title} <em>{nosStory.accent}</em>
+            </h2>
+            <p className="hs-lead nos-story-lead">
+              {nosStory.text1}
+              <strong>{nosStory.strong}</strong>
+              {nosStory.text2}
+            </p>
+            <div className="hs-actions">
+              <Link href="/producto#planes" className="hs-btn">
+                Ver planes <Icon name="arrow" size={18} stroke={2.2} />
+              </Link>
+              <Link href="/contacto" className="hs-link">
+                Hablar con nosotros →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- 3. Hitos: línea de tiempo + paisaje ---------- */}
+        <section className="nos-time" aria-labelledby="nos-time-t" data-n="time">
+          <header className="hs-board-head nos-time-head">
+            <div>
+              <span className="hs-eyebrow">{nosMilestones.ghost}</span>
+              <h2 id="nos-time-t" className="hs-h2" data-g="split">
+                {nosMilestones.title}
+              </h2>
+            </div>
+            <p className="hs-lead">{nosMilestones.sub}</p>
+          </header>
+          <div className="nos-tl-wrap">
+          <span className="nos-tl-line" aria-hidden="true">
+            <i data-n="tl-line" />
+          </span>
+          <ol className="nos-tl">
+            {nosMilestones.items.map(([y, t, d], i) => (
+              <li key={y} className={`nos-tl-item${i === nosMilestones.items.length - 1 ? ' now' : ''}`} data-n="tl-item">
+                <span className="nos-tl-dot" aria-hidden="true" />
+                <span className="nos-tl-year">{y}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ol>
+          </div>
+          <div className="nos-land" aria-hidden="true">
+            <div className="nos-land-img" data-n="land">
+              <Image
+                src="/images/jinetes-desierto.jpg"
+                alt=""
+                fill
+                sizes="(max-width: 899px) 180vw, 110vw"
+                style={{ objectFit: 'cover', objectPosition: '50% 100%' }}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- 4. Equipo: banda de malla con tablero ---------- */}
+        <section className="nos-team" aria-labelledby="nos-team-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head">
+            <div>
+              <span className="hs-eyebrow">{nosTeams.ghost}</span>
+              <h2 id="nos-team-t" className="hs-h2" data-g="split">
+                {nosTeams.title}
+              </h2>
+            </div>
+            <p className="hs-lead">{nosTeams.sub}</p>
+          </header>
+          <div className="nos-team-board">
+            {teamCols.map((col, c) => (
+              <div className="nos-team-col" key={c}>
+                {col.map((p, i) => {
+                  if (p.kind === 'photo')
+                    return (
+                      <figure key={i} className={`hs-pin hs-photo${p.tilt ? ' tilt-l' : ''}`} data-g="pin" style={{ aspectRatio: p.ratio }}>
+                        <Image src={p.src} alt={p.alt} fill sizes="(max-width: 899px) 50vw, 30vw" />
+                        <figcaption>{p.tag}</figcaption>
+                      </figure>
+                    );
+                  const t = nosTeams.items[p.i];
+                  return (
+                    <article key={i} className={`hs-pin hs-service nos-tm t-${teamTones[p.i]}${teamTilt[p.i]}`} data-g="pin">
+                      <span className="nos-val-big" aria-hidden="true">
+                        0{p.i + 1}
+                      </span>
+                      <span className="hs-service-ico">
+                        <Icon name={t.icon} size={22} stroke={1.8} />
+                      </span>
+                      <span className="hs-service-n">{t.role.toUpperCase()}</span>
+                      <h3 className="hs-service-t">{t.title}</h3>
+                      <p className="hs-service-d">{t.text}</p>
+                    </article>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- 5. Una buena conversación ---------- */}
+        <section className="nos-coffee" aria-labelledby="nos-coffee-t" data-n="coffee">
+          <h2 id="nos-coffee-t" className="hs-display" data-g="split">
+            {nosStory.coffeeTitle} <em>{nosStory.coffeeAccent}</em>
+          </h2>
+          <div className="nos-coffee-img" data-n="coffee-img">
+            <Image
+              src="/images/cafecito-conversacion.jpg"
+              alt={nosStory.coffeeAlt}
+              fill
+              sizes="(max-width: 899px) 100vw, 80vw"
+              style={{ objectFit: 'contain' }}
+            />
+          </div>
+        </section>
+
+        {/* ---------- 6. Reseñas: muro ---------- */}
+        <section className="hs-wall-wrap nos-reviews" aria-labelledby="nos-rev-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head">
+            <div>
+              <span className="hs-eyebrow">{nosReviews.ghost}</span>
+              <h2 id="nos-rev-t" className="hs-h2" data-g="split">
+                {nosReviews.title}
+              </h2>
+            </div>
+            <Link href="/agendar" className="hs-link">
+              Diagnóstico gratis →
+            </Link>
+          </header>
+          <div className="hs-wall">
+            {nosReviews.items.map(([q, n, r], i) => (
+              <blockquote key={n} className={`hs-pin hs-quote q${i}`} data-g="pin">
+                <span className="hs-stars" aria-label="5 de 5 estrellas">
+                  ★★★★★
+                </span>
+                <p>{q}</p>
+                <footer>
+                  <span className="hs-avatar">{n.charAt(0)}</span>
+                  <span>
+                    <b>{n}</b>
+                    {r}
+                  </span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- 7. Cierre ---------- */}
+        <section className="hs-close" aria-labelledby="nos-close-t">
+          <div className="hs-marquee" aria-hidden="true">
+            <span data-g="marquee-a">
+              {nosClosing.title} {nosClosing.title} {nosClosing.title}
+            </span>
+            <span data-g="marquee-b">
+              {nosClosing.accent} {nosClosing.accent} {nosClosing.accent}
+            </span>
+          </div>
+          <div className="hs-cta" data-g="cta">
+            <span className="hs-eyebrow">Hablemos</span>
+            <h2 id="nos-close-t" className="hs-display">
+              {nosClosing.title} <em>{nosClosing.accent}</em>
+            </h2>
+            <p>{nosClosing.text}</p>
+            <Link href="/agendar" className="hs-btn big">
+              Agenda tu diagnóstico gratis <Icon name="arrow" size={20} stroke={2.2} />
+            </Link>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

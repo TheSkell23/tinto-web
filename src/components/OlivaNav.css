@@ -1,0 +1,487 @@
+/* Navegación de la web original de OLIVA IA (Desktop/OLVIOS SISTEM/index.html):
+   barra de vidrio arriba + dock de iconos al bajar. */
+
+.onav {
+  --deep: #2a1d12;
+  --accent: #ffb27a;
+  --roof: #e8782a;
+  --gl-bg: rgba(42, 29, 18, 0.32);
+  --gl-ink: #fff;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+/* Sobre fondos claros (páginas interiores): vidrio caramelo cálido, más oscuro que el fondo durazno
+   (no gris), con letra café; así el cristal se separa del fondo sin perder el color. */
+.onav.is-light {
+  --gl-bg: linear-gradient(160deg, rgba(255, 186, 140, 0.55), rgba(255, 150, 105, 0.5));
+  --gl-ink: #2a1d12;
+}
+
+.on-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: clamp(10px, 1.6vw, 18px) clamp(12px, 3vw, 32px);
+  pointer-events: none;
+}
+.on-inner {
+  position: relative;
+  max-width: 1240px;
+  height: 64px;
+  margin: 0 auto;
+}
+.on-bar {
+  position: relative;
+  z-index: 3;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.on-bar > *,
+.on-morph {
+  pointer-events: auto;
+}
+
+.on-gl {
+  position: relative;
+  background: var(--gl-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--gl-ink);
+  box-shadow: 0 18px 40px -18px rgba(30, 18, 8, 0.75);
+  transition:
+    background 0.45s,
+    color 0.45s;
+}
+.onav.is-light .on-gl {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 18px 40px -18px rgba(232, 120, 42, 0.4);
+}
+
+.on-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--deep);
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* Marca */
+.on-brand {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 0 8px;
+  border-radius: 22px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.on-brand .on-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+.on-mark {
+  width: 28px;
+  height: 28px;
+}
+.on-mark .petal {
+  fill: var(--accent);
+}
+.on-mark .core {
+  fill: var(--roof);
+}
+
+/* Derecha: Diagnóstico gratis */
+.on-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 64px;
+  padding: 8px;
+  border-radius: 22px;
+}
+.on-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 18px 0 8px;
+  border-radius: 14px;
+  background: #4f3d27;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px -12px rgba(30, 18, 8, 0.7);
+  transition: background 0.2s;
+}
+.on-cta:hover {
+  background: #5f4a2f;
+}
+.on-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+}
+.on-ic svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Píldora central con burbuja blanca que se desliza */
+.on-morph {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 22px;
+}
+.on-links {
+  position: relative;
+  display: flex;
+  gap: 2px;
+}
+.on-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45);
+}
+.on-links a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 14px;
+  transition: color 0.25s;
+}
+.on-links a .on-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.on-links a svg,
+.on-tile svg {
+  width: 19px;
+  height: 19px;
+}
+.on-links a.hl {
+  color: var(--deep);
+}
+.on-links a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.on-links a.on::after {
+  opacity: 1;
+}
+.onav.is-light .on-links a::after {
+  background: var(--roof);
+}
+
+/* Borde de luz que sigue al mouse / recorre el borde */
+.on-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: radial-gradient(
+    150px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 178, 122, 1),
+    rgba(255, 255, 255, 0.28) 40%,
+    rgba(255, 255, 255, 0.16) 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.on-spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--so, 0);
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 190, 140, 0.2),
+    transparent 70%
+  );
+}
+
+/* ---------- Dock ---------- */
+.on-dock {
+  position: fixed;
+  left: clamp(12px, 1.6vw, 24px);
+  top: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 76px;
+  padding: 12px 10px;
+  border-radius: 24px;
+  /* vidrio caramelo cálido, más oscuro que el fondo durazno para que el dock resalte */
+  background: linear-gradient(160deg, rgba(255, 186, 140, 0.55), rgba(255, 150, 105, 0.5));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 18px 40px -16px rgba(232, 120, 42, 0.45);
+  visibility: hidden;
+}
+.on-dk {
+  position: relative;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--deep);
+  transform-origin: 0% 50%;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+  text-decoration: none;
+}
+.on-dk svg {
+  width: 24px;
+  height: 24px;
+}
+.on-dk.cta {
+  background: #4f3d27;
+  color: #fff;
+}
+.on-tip {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #0b0f17;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.on-dk.tip-on .on-tip,
+.on-dk:focus-visible .on-tip {
+  opacity: 1;
+}
+.on-dk::after {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--roof);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.on-dk.on::after {
+  opacity: 1;
+}
+.on-sep {
+  height: 1px;
+  width: 40px;
+  align-self: center;
+  background: rgba(255, 255, 255, 0.5);
+  flex: none;
+}
+
+/* ---------- Responsive (igual que la web original) ---------- */
+@media (max-width: 1280px) {
+  .on-links a .on-tile {
+    display: none;
+  }
+  .on-links a {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 1000px) {
+  .on-lbl {
+    display: none;
+  }
+  .on-cta {
+    padding: 0 8px;
+  }
+  .on-links a {
+    padding: 0 6px;
+  }
+  .on-links a .on-tile {
+    display: grid;
+  }
+  .on-links .on-txt {
+    display: none;
+  }
+  .on-links a::after {
+    bottom: -5px;
+  }
+}
+@media (max-width: 640px) {
+  .on-name {
+    display: none;
+  }
+  .on-brand {
+    padding: 0 8px;
+  }
+  .on-dock {
+    left: 50%;
+    top: auto;
+    bottom: 12px;
+    flex-direction: row;
+    align-items: flex-end;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    height: 64px;
+    gap: 5px;
+    padding: 8px 9px;
+    border-radius: 20px;
+  }
+  body {
+    padding-bottom: 84px;
+  }
+  .on-dk {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    transform-origin: 50% 100%;
+  }
+  .on-dk svg {
+    width: 21px;
+    height: 21px;
+  }
+  .on-tip {
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 12px);
+    transform: translateX(-50%);
+  }
+  .on-dk::after {
+    left: 50%;
+    top: auto;
+    bottom: -7px;
+    margin: 0 0 0 -2px;
+  }
+  .on-sep {
+    width: 1px;
+    height: 36px;
+  }
+}
+@media (max-width: 480px) {
+  .on-links a[data-k='dudas'] {
+    display: none;
+  }
+  .on-morph {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 400px) {
+  .on-dk {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .on-dk svg {
+    width: 18px;
+    height: 18px;
+  }
+  .on-dock {
+    gap: 4px;
+    padding: 8px 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .on-gl,
+  .on-links a,
+  .on-tip {
+    transition: none;
+  }
+}
+
+/* mobile.css da `display:inline-flex` a todos los enlaces en móvil (a[href]:not(.cream));
+   estas reglas tienen más prioridad para que la barra y el dock se vean como en la web original. */
+.onav a.on-dk {
+  display: grid;
+}
+@media (max-width: 1280px) {
+  .onav .on-links a .on-tile {
+    display: none;
+  }
+  .onav .on-links a {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 1000px) {
+  .onav .on-links a .on-tile {
+    display: grid;
+  }
+  .onav .on-links a {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 480px) {
+  .onav .on-links a[data-k='dudas'] {
+    display: none;
+  }
+}

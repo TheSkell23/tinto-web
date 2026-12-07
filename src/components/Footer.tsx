@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import { footerCols, site } from '@/content/site';
-import { textSize, k, u } from '@/lib/u';
+import { V2Arrow } from './ui';
+import './V2Pages.css';
 
 const socials = [
   {
@@ -53,118 +53,59 @@ const socials = [
   },
 ];
 
-const colTitle: CSSProperties = { fontSize: textSize(1.5), fontWeight: 500, color: '#2a1d12' };
-const linkSt: CSSProperties = { fontSize: textSize(0.95), color: '#7a5c3a' };
+const cols = [footerCols.producto, footerCols.explorar] as const;
 
-/** Pie común: logo en máscara, columnas de enlaces y CTA "Contactar". */
+/** Pie V2: tarjeta de malla durazno con "oliva" gigante de fondo, CTA, columnas de enlaces en vidrio y redes. */
 export function Footer() {
   return (
-    <footer
-      className="cq cq-pad"
-      style={{
-        background: '#fff',
-        padding: `${u(2)} ${u(4)} ${u(2)}`,
-        position: 'relative',
-        zIndex: 3,
-      }}
-    >
-      <div
-        className="foot-card rv"
-        style={{
-          position: 'relative',
-          overflow: 'hidden',
-          borderRadius: u(3.4),
-          background:
-            'radial-gradient(45% 50% at 12% 20%,rgba(249,201,160,.55),transparent 70%),radial-gradient(45% 50% at 92% 30%,rgba(233,180,138,.45),transparent 70%),linear-gradient(180deg,#fcf3e6,#f6e3cc)',
-          padding: `${u(4.4)} ${u(5.4)} 0`,
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            gap: u(4),
-          }}
-        >
-          <div
-            className="fz"
-            style={
-              {
-                ...k(2.3),
-                lineHeight: 1.05,
-                fontWeight: 500,
-                letterSpacing: '-.02em',
-                color: '#2a1d12',
-                maxWidth: u(22),
-              } as CSSProperties
-            }
-          >
-            Tu aliado para automatizar con IA
+    <footer className="v2f">
+      <div className="v2f-card rv">
+        <span className="v2f-mark" aria-hidden="true">
+          oliva
+        </span>
+        <div className="v2f-top">
+          <div className="v2f-head">
+            <span className="v2-eyebrow">OLIVA IA</span>
+            <p className="v2f-title">
+              Tu aliado para <span className="v2-acc">automatizar con IA</span>
+            </p>
           </div>
-          <Link
-            href="/contacto"
-            className="btn btn-lift btn-strong fz"
-            style={
-              {
-                ...k(2.4),
-                padding: `${u(1.2)} ${u(3.4)}`,
-                background: 'linear-gradient(135deg,#ff8a3d,#ff9d86)',
-                fontWeight: 500,
-                letterSpacing: '-.02em',
-                color: '#fff',
-                lineHeight: 1,
-              } as CSSProperties
-            }
-          >
-            Contactar
-          </Link>
+          <div className="v2f-cta">
+            <Link href="/contacto" className="v2-btn v2-btn-big">
+              Contactar
+              <V2Arrow />
+            </Link>
+            <Link href="/agendar" className="v2-btn v2-btn-w v2-btn-big">
+              Diagnóstico gratis
+            </Link>
+          </div>
         </div>
 
-        <div
-          className="rg"
-          style={
-            {
-              '--c': '1fr 1fr 1.6fr',
-              '--m': 2,
-              gap: u(3),
-              marginTop: u(3.6),
-              alignItems: 'start',
-            } as CSSProperties
-          }
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: u(1.1) }}>
-            <Link href={footerCols.producto.href} style={colTitle}>
-              {footerCols.producto.title}
-            </Link>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: u(0.7) }}>
-              {footerCols.producto.links.map((l) => (
-                <Link key={l.label} href={l.href} style={linkSt}>
-                  {l.label}
-                </Link>
-              ))}
+        <nav className="v2f-cols" aria-label="Pie de página">
+          {cols.map((c) => (
+            <div key={c.title} className="v2f-col">
+              <Link href={c.href} className="v2f-col-t">
+                {c.title}
+              </Link>
+              <ul>
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: u(1.1) }}>
-            <Link href={footerCols.explorar.href} style={colTitle}>
-              {footerCols.explorar.title}
-            </Link>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: u(0.7) }}>
-              {footerCols.explorar.links.map((l) => (
-                <Link key={l.label} href={l.href} style={linkSt}>
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div
-            style={{ display: 'flex', flexDirection: 'column', gap: u(1.1) }}
-            className="foot-social"
-          >
-            <Link href={footerCols.conocenos.href} style={colTitle}>
+          ))}
+          <div className="v2f-col v2f-social">
+            <Link href={footerCols.conocenos.href} className="v2f-col-t">
               {footerCols.conocenos.title}
             </Link>
-            <div style={{ display: 'flex', gap: u(0.8), flexWrap: 'wrap' }}>
+            <p>
+              {site.email}
+              <br />
+              {site.hours}
+            </p>
+            <div className="v2f-socs">
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -173,69 +114,22 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   className="foot-soc"
-                  style={{
-                    width: u(3.4),
-                    height: u(3.4),
-                    borderRadius: '50%',
-                    display: 'grid',
-                    placeItems: 'center',
-                    background:
-                      'linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,244,230,.7))',
-                    border: '1px solid rgba(255,255,255,.95)',
-                    boxShadow: `inset 0 1px 0 #fff,0 ${u(0.4)} ${u(1.2)} rgba(140,90,40,.18)`,
-                  }}
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    style={{ width: u(1.7), height: u(1.7), display: 'block' }}
-                  >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
                     {s.svg}
                   </svg>
                 </a>
               ))}
             </div>
           </div>
-        </div>
+        </nav>
 
-        <div
-          className="foot-logo"
-          style={{ height: u(13.5), marginTop: u(2.6), overflow: 'hidden' }}
-        >
-          <div
-            role="img"
-            aria-label="OLIVA IA"
-            style={{
-              width: '84%',
-              aspectRatio: '793/228',
-              margin: '0 auto',
-              background: 'linear-gradient(180deg,#e8782a,#8a5a1f 55%,#4a2f1a)',
-              WebkitMask: 'url(/images/oliva-logo.png) center/100% 100% no-repeat',
-              mask: 'url(/images/oliva-logo.png) center/100% 100% no-repeat',
-            }}
-          />
-        </div>
-      </div>
-      <div
-        className="foot-legal"
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          padding: `${u(1.2)} ${u(2)} 0`,
-          fontSize: textSize(0.85),
-          color: '#8a6a48',
-          gap: u(2),
-          flexWrap: 'wrap',
-        }}
-      >
-        <span>{site.copyright}</span>
-        <div style={{ display: 'flex', gap: u(2) }}>
-          <a href="#" style={{ textDecoration: 'underline' }}>
-            Términos del servicio
-          </a>
-          <a href="#" style={{ textDecoration: 'underline' }}>
-            Política de privacidad
-          </a>
+        <div className="v2f-legal">
+          <span>{site.copyright}</span>
+          <div>
+            <a href="#">Términos del servicio</a>
+            <a href="#">Política de privacidad</a>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Button } from '@/components/ui';
+import Link from 'next/link';
+import { V2Arrow } from '@/components/ui';
 import { StatusPage } from '@/components/StatusPage';
 import { notFoundPage } from '@/content/estado';
 
@@ -17,10 +18,13 @@ export default function NotFound() {
       accent={notFoundPage.accent}
       text={notFoundPage.text}
     >
-      <Button href={notFoundPage.primary.href}>{notFoundPage.primary.label}</Button>
-      <Button href={notFoundPage.secondary.href} variant="link">
-        {notFoundPage.secondary.label}
-      </Button>
+      <Link href={notFoundPage.primary.href} className="v2-btn">
+        {notFoundPage.primary.label}
+        <V2Arrow />
+      </Link>
+      <Link href={notFoundPage.secondary.href} className="v2-btn v2-btn-w">
+        {notFoundPage.secondary.label.replace(/\s*→\s*$/, '')}
+      </Link>
     </StatusPage>
   );
 }

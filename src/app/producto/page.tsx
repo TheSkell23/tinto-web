@@ -1,22 +1,14 @@
-import { MobileScroll } from '@/components/MobileScroll';
-import { JsonLd } from '@/components/JsonLd';
-import { pageStructuredData } from '@/lib/structured-data';
-import { pageMetadata } from '@/lib/metadata';
-import type { CSSProperties } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import type { CSSProperties, ReactNode } from 'react';
 import { CrmMockup } from '@/components/CrmMockup';
+import { HomeMotion } from '@/components/HomeMotion';
 import { Icon } from '@/components/Icons';
+import { JsonLd } from '@/components/JsonLd';
+import { MobileScroll } from '@/components/MobileScroll';
 import { PageHero } from '@/components/PageHero';
 import { ProductCatalog } from '@/components/ProductCatalog';
 import { ScrollToGo } from '@/components/ScrollToGo';
-import {
-  Accent,
-  Button,
-  ClosingBand,
-  CreamCard,
-  GhostTitle,
-  Reveal,
-  SectionTitle,
-} from '@/components/ui';
 import {
   compare,
   connections,
@@ -30,210 +22,207 @@ import {
   productoHero,
   whyOliva,
 } from '@/content/producto';
-import { textSize, k, u } from '@/lib/u';
+import { pageMetadata } from '@/lib/metadata';
+import { pageStructuredData } from '@/lib/structured-data';
+import { ProductoMotion } from './ProductoMotion';
+import '@/components/HomeSections.css';
+import './producto.css';
 
-const checkRow: CSSProperties = {
-  display: 'flex',
-  gap: u(1.2),
-  alignItems: 'center',
-  padding: `${u(1.1)} 0`,
-  borderBottom: '1px solid rgba(42,29,18,.08)',
-  fontSize: textSize(1.2),
-};
-const tick = (
-  size: number,
-  bg = 'linear-gradient(180deg,#ffb48a,#ff8a5c)',
-  radius: string | number = u(0.5),
-): CSSProperties => ({
-  flex: 'none',
-  width: u(size),
-  height: u(size),
-  borderRadius: radius,
-  background: bg,
-  color: '#fff',
-  display: 'grid',
-  placeItems: 'center',
-});
-const frame: CSSProperties = {
-  padding: u(2.4),
-  borderRadius: u(2),
-  background:
-    'linear-gradient(145deg,rgba(255,236,214,.85),rgba(240,200,160,.55) 55%,rgba(255,226,196,.8))',
-  border: '1px solid rgba(255,255,255,.85)',
-  boxShadow: `inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),0 ${u(1.4)} ${u(3.4)} rgba(190,120,60,.22)`,
-  WebkitBackdropFilter: 'blur(8px)',
-  backdropFilter: 'blur(8px)',
-};
-const inner: CSSProperties = {
-  borderRadius: u(1.6),
-  padding: u(1.8),
-  minHeight: u(16),
-  boxSizing: 'border-box',
-  gap: 0,
-};
-const small: CSSProperties = {
-  borderRadius: u(1.6),
-  padding: u(1.4, 1.6),
-  boxSizing: 'border-box',
-  gap: 0,
-};
+export const metadata = pageMetadata('/producto');
 
-function Pill({ tone = 'rgba(253,230,207,.75)', children }: { tone?: string; children: string }) {
-  return (
-    <span
-      className="pill"
-      style={{ background: `linear-gradient(180deg,rgba(255,255,255,.8),${tone})` }}
-    >
-      {children}
-    </span>
-  );
-}
-
-function FeatureText({ f, order }: { f: (typeof features.rows)[number]; order?: number }) {
-  return (
-    <Reveal style={{ order, display: 'flex', flexDirection: 'column', gap: u(1.4) }}>
-      <Pill>{f.tag}</Pill>
-      <h3
-        className="fz"
-        style={
-          {
-            ...k(2.8),
-            margin: 0,
-            lineHeight: 1.08,
-            letterSpacing: '-.03em',
-            fontWeight: 600,
-          } as CSSProperties
-        }
-      >
-        {f.title}
-      </h3>
-      <p style={{ margin: 0, fontSize: textSize(1.2), lineHeight: 1.5, color: '#7a6a58' }}>
-        {f.text}
-      </p>
-      <div>
-        {f.checks.map((c) => (
-          <div key={c} style={checkRow}>
-            <span style={tick(1.9)}>
-              <Icon name="check" size="60%" stroke={3} />
-            </span>
-            {c}
-          </div>
-        ))}
+/* ---------- Funciones: mini visuales de cada panel ---------- */
+const featureVisuals: ReactNode[] = [
+  <div key="v0" className="pp-viz">
+    <div className="pp-viz-head">
+      <b>Mensajes atendidos</b>
+      <span className="pp-pill">+38%</span>
+    </div>
+    {(
+      [
+        ['Lun', 80],
+        ['Mié', 62],
+        ['Vie', 44],
+      ] as const
+    ).map(([d, w]) => (
+      <div key={d} className="pp-hbar">
+        <span>{d}</span>
+        <i>
+          <em data-pg="bar-x" style={{ width: `${w}%` }} />
+        </i>
       </div>
-    </Reveal>
+    ))}
+  </div>,
+  <div key="v1" className="pp-viz">
+    <div className="pp-viz-head">
+      <b>Automatización lista</b>
+    </div>
+    <div className="pp-tags">
+      {['Lead calificado', 'Cita agendada', 'Cotización enviada', 'Venta cerrada'].map((t) => (
+        <span key={t} className="pp-pill" data-pg="pop">
+          {t}
+        </span>
+      ))}
+    </div>
+    <div className="pp-toggle">
+      <span>Recordatorio de cita</span>
+      <i aria-hidden="true" />
+    </div>
+  </div>,
+  <div key="v2" className="pp-viz">
+    <div className="pp-viz-head">
+      <b>Citas</b>
+      <span className="pp-muted">por semana</span>
+    </div>
+    <div className="pp-vbars">
+      {(
+        [
+          ['S1', 40],
+          ['S2', 52],
+          ['S3', 66],
+          ['S4', 84],
+        ] as const
+      ).map(([s, h]) => (
+        <div key={s}>
+          <i
+            data-pg="bar-y"
+            className={s === 'S4' ? 'on' : undefined}
+            style={{ height: `${h}%` }}
+          />
+          <span>{s}</span>
+        </div>
+      ))}
+    </div>
+    <div className="pp-float tilt-r">
+      <b>+12 citas</b>
+      <span>vs. inicio</span>
+    </div>
+  </div>,
+];
+const featureTones = ['cream', 'orange', 'mesh'] as const;
+
+/* ---------- Tablero: ideas + conexiones + fotos, tipo Pinterest ---------- */
+type Pin =
+  | { kind: 'idea'; i: number; tone: 'cream' | 'ink' | 'orange'; h: 's' | 'm' | 'l' }
+  | { kind: 'conn'; i: number }
+  | { kind: 'connHead' }
+  | { kind: 'photo'; src: string; alt: string; ratio: string; tag: string };
+
+/* Cuatro columnas fijas: cada una lleva una pieza "elástica" (foto o tarjeta tinta) que absorbe
+   la diferencia de alto, así todas terminan a la misma altura sin huecos. */
+const boardCols: Pin[][] = [
+  [
+    { kind: 'idea', i: 0, tone: 'orange', h: 'l' },
+    { kind: 'conn', i: 0 },
+    {
+      kind: 'photo',
+      src: '/images/foto-oficina.png',
+      alt: 'Oficina trabajando con la IA',
+      ratio: '3/4',
+      tag: 'Sin tecnicismos',
+    },
+  ],
+  [
+    {
+      kind: 'photo',
+      src: '/images/foto-equipo.png',
+      alt: 'Equipo de un negocio revisando su asistente de IA',
+      ratio: '3/4',
+      tag: 'Tu equipo',
+    },
+    { kind: 'idea', i: 1, tone: 'cream', h: 'm' },
+    { kind: 'conn', i: 1 },
+  ],
+  [{ kind: 'connHead' }, { kind: 'conn', i: 2 }, { kind: 'idea', i: 2, tone: 'ink', h: 'm' }],
+  [
+    { kind: 'idea', i: 3, tone: 'cream', h: 'l' },
+    {
+      kind: 'photo',
+      src: '/images/cafecito-conversacion.jpg',
+      alt: 'Conversación con un cliente',
+      ratio: '4/3',
+      tag: 'Tu forma de atender',
+    },
+    { kind: 'conn', i: 3 },
+  ],
+];
+
+function BoardPin({ pin }: { pin: Pin }) {
+  if (pin.kind === 'photo')
+    return (
+      <figure className="hs-pin hs-photo" data-g="pin" style={{ aspectRatio: pin.ratio }}>
+        <Image src={pin.src} alt={pin.alt} fill sizes="(max-width: 899px) 50vw, 25vw" />
+        <figcaption>{pin.tag}</figcaption>
+      </figure>
+    );
+  if (pin.kind === 'connHead')
+    return (
+      <div className="hs-pin pp-connhead" data-g="pin">
+        <span className="pp-connhead-k">{connections.ghost}</span>
+        <h3>{connections.title}</h3>
+        <p>{connections.sub}</p>
+      </div>
+    );
+  if (pin.kind === 'conn') {
+    const c = connections.items[pin.i];
+    return (
+      <div className="hs-pin pp-conn" data-g="pin">
+        <span className="pp-conn-ico">
+          <Icon name={c.icon} size={20} stroke={1.8} />
+        </span>
+        <h4>{c.title}</h4>
+        <p>{c.text}</p>
+      </div>
+    );
+  }
+  const [t, d] = principles.items[pin.i];
+  return (
+    <div className={`hs-pin hs-service t-${pin.tone} h-${pin.h}`} data-g="pin">
+      <span className="hs-service-n">IDEA 0{pin.i + 1}</span>
+      <h3 className="hs-service-t">{t}</h3>
+      <span className="hs-service-d">{d}</span>
+    </div>
   );
 }
 
-const featureGrid = { '--c': '1fr 1.1fr', gap: u(5), alignItems: 'center' } as CSSProperties;
-
-const sideIcon = (children: React.ReactNode) => (
-  <span
-    style={{
-      width: u(3.4),
-      height: u(3.4),
-      borderRadius: '50%',
-      display: 'grid',
-      placeItems: 'center',
-      color: '#7a6a58',
-    }}
-  >
-    {children}
-  </span>
-);
-const ico = (name: string, size = 1.6) => <Icon name={name} size={u(size)} stroke={1.7} />;
-
-const spark = (stroke: string) => (
-  <svg viewBox="0 0 60 30" aria-hidden="true" style={{ width: u(3.4), height: u(2), flex: 'none' }}>
+/* ---------- Panel: mosaico de fichas ---------- */
+const spark = (
+  <svg viewBox="0 0 60 30" aria-hidden="true" className="pp-spark">
     <path
       d="M0 22 C10 22 12 6 22 12 S34 26 44 14 S54 6 60 8"
       fill="none"
-      className="draw"
       pathLength={1}
-      stroke={stroke}
-      strokeWidth="2"
+      data-pg="draw"
+      stroke="currentColor"
+      strokeWidth="2.4"
       strokeLinecap="round"
     />
   </svg>
 );
 
-function StatCard({
+function DashStat({
   icon,
-  bg,
-  color,
   label,
   value,
+  tone = 'cream',
   extra,
-  dark,
 }: {
-  icon: React.ReactNode;
-  bg?: string;
-  color?: string;
+  icon: string;
   label: string;
   value: string;
-  extra?: React.ReactNode;
-  dark?: boolean;
+  tone?: 'cream' | 'orange' | 'peach' | 'soft';
+  extra?: ReactNode;
 }) {
   return (
-    <div
-      className="cream soft"
-      style={{
-        ...small,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: u(0.7),
-        padding: u(1, 1),
-        ...(dark
-          ? {
-              background: 'linear-gradient(135deg,#b88a5a,#8a5a1f)',
-              color: '#fff',
-              justifyContent: 'space-between',
-              padding: u(1.2, 1.4),
-            }
-          : {}),
-      }}
-    >
-      <span
-        style={{
-          flex: 'none',
-          width: u(2.4),
-          height: u(2.4),
-          borderRadius: '50%',
-          background: dark ? 'rgba(255,255,255,.22)' : (bg ?? '#efe3d0'),
-          color: dark ? '#fff' : (color ?? '#8a5a1f'),
-          display: 'grid',
-          placeItems: 'center',
-          marginRight: dark ? u(0.5) : 0,
-        }}
-      >
-        {icon}
+    <div className={`hs-pin pp-tile pp-stat t-${tone}`} data-g="pin">
+      <span className="pp-tile-ico">
+        <Icon name={icon} size={18} stroke={1.8} />
       </span>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div
-          style={{
-            fontSize: textSize(0.8),
-            color: dark ? undefined : '#7a6a58',
-            opacity: dark ? 0.85 : 1,
-          }}
-        >
-          {label}
-        </div>
-        <div
-          style={{
-            fontSize: textSize(1.5),
-            fontWeight: 600,
-            letterSpacing: '-.02em',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {value}
-        </div>
-      </div>
+      <span className="pp-stat-l">{label}</span>
+      <span className="pp-stat-v">{value}</span>
       {extra}
     </div>
   );
 }
-
-export const metadata = pageMetadata('/producto');
 
 export default function ProductoPage() {
   return (
@@ -258,1305 +247,476 @@ export default function ProductoPage() {
             card={crmBoard.card}
           />
         </PageHero>
-
-        {/* El punto de partida */}
-        <div style={{ paddingBottom: u(6.5) }}>
-          <SectionTitle
-            ghost={problems.ghost}
-            title={
-              <>
-                {problems.title} <Accent>{problems.accent}</Accent>
-              </>
-            }
-          />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(3,1fr)', gap: u(1.6) } as CSSProperties}
-          >
-            {problems.items.map(([t, d], i) => (
-              <CreamCard key={t} soft delay={i * 80}>
-                <span className="num">{i + 1}</span>
-                <div style={{ fontSize: textSize(1.45), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {t}
-                </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {d}
-                </div>
-              </CreamCard>
-            ))}
-          </div>
-        </div>
-
-        {/* Catálogo */}
-        <div id="catalogo" style={{ padding: `${u(1)} 0 ${u(6.5)}` }}>
-          <SectionTitle
-            ghost="Servicios"
-            title="Elige tu servicio"
-            sub="Cada servicio funciona solo y mejor en conjunto."
-          />
-          <ProductCatalog />
-        </div>
-
-        {/* Cuatro ideas */}
-        <div style={{ paddingBottom: u(6.5) }}>
-          <SectionTitle ghost={principles.ghost} title={principles.title} sub={principles.sub} />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(4,1fr)', '--m': 1, gap: u(1.6) } as CSSProperties}
-          >
-            {principles.items.map(([t, d], i) => (
-              <CreamCard key={t} soft delay={i * 70}>
-                <span className="num">{i + 1}</span>
-                <div style={{ fontSize: textSize(1.45), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {t}
-                </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {d}
-                </div>
-              </CreamCard>
-            ))}
-          </div>
-        </div>
-
-        {/* Conexiones */}
-        <div style={{ paddingBottom: u(6.5) }}>
-          <SectionTitle ghost={connections.ghost} title={connections.title} sub={connections.sub} />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(4,1fr)', '--m': 1, gap: u(1.6) } as CSSProperties}
-          >
-            {connections.items.map((c, i) => (
-              <CreamCard key={c.title} soft delay={i * 70}>
-                <span className="ico" style={{ width: u(4.4), height: u(4.4) }}>
-                  <Icon name={c.icon} size={u(2)} stroke={1.8} style={{ color: '#fff' }} />
-                </span>
-                <div style={{ fontSize: textSize(1.4), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {c.title}
-                </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {c.text}
-                </div>
-              </CreamCard>
-            ))}
-          </div>
-        </div>
       </div>
 
-      <section
-        aria-label="Funciones y planes de OLIVA IA"
-        className="cq"
-        style={{
-          position: 'relative',
-          zIndex: 2,
-          background: '#fff',
-          padding: `${u(6)} 0 0`,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: u(4),
-        }}
-      >
-        {/* Funciones */}
-        <div
-          className="sheet cq-pad"
-          style={{
-            marginTop: u(-6),
-            padding: `${u(6)} ${u(10)} ${u(6.5)}`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(5),
-          }}
-        >
-          <SectionTitle
-            variant="b"
-            ghost={features.ghost}
-            title={features.title}
-            sub={features.sub}
-          />
+      <div className="hs pp" data-home-sections>
+        <HomeMotion />
+        <ProductoMotion />
 
-          <div className="rg" style={featureGrid}>
-            <FeatureText f={features.rows[0]} order={1} />
-            <Reveal style={{ order: 2 }}>
-              <div style={frame}>
-                <div className="cream soft" style={inner}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      fontSize: textSize(1.2),
-                      fontWeight: 600,
-                      marginBottom: u(1.2),
-                    }}
-                  >
-                    <span>Mensajes atendidos</span>
-                    <span className="pill">+38%</span>
-                  </div>
-                  {[
-                    ['Lun', 80],
-                    ['Mié', 62],
-                    ['Vie', 44],
-                  ].map(([d, w]) => (
-                    <div
-                      key={d}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: u(1),
-                        marginBottom: u(1.6),
-                        fontSize: textSize(1),
-                        color: '#7a6a58',
-                      }}
-                    >
-                      <span style={{ width: u(3) }}>{d}</span>
-                      <div
-                        style={{
-                          flex: 1,
-                          height: u(1.3),
-                          borderRadius: `0 ${u(0.9)} ${u(0.9)} 0`,
-                          background: '#f4ece0',
-                        }}
-                      >
-                        <div
-                          className="bar-x"
-                          style={{
-                            position: 'relative',
-                            width: `${w}%`,
-                            height: '100%',
-                            background: 'linear-gradient(90deg,#ff8a3d,#ff9d86)',
-                            borderRadius: `${u(0.3)} ${u(0.9)} 0 ${u(0.3)}`,
-                          }}
-                        >
-                          <span
-                            style={{
-                              position: 'absolute',
-                              right: 0,
-                              top: '100%',
-                              width: u(1.2),
-                              height: u(0.9),
-                              background: '#ffa088',
-                              borderRadius: `0 0 ${u(0.45)} 0`,
-                            }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="rg" style={featureGrid}>
-            <FeatureText f={features.rows[1]} order={2} />
-            <Reveal style={{ order: 1 }}>
-              <div style={frame}>
-                <div className="cream soft" style={inner}>
-                  <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(1.2) }}>
-                    Automatización lista
-                  </div>
-                  <div
-                    style={{ display: 'flex', flexWrap: 'wrap', gap: u(0.8), marginBottom: u(1.4) }}
-                  >
-                    <Pill tone="rgba(246,227,204,.75)">Lead calificado</Pill>
-                    <Pill tone="rgba(239,232,219,.75)">Cita agendada</Pill>
-                    <Pill>Cotización enviada</Pill>
-                    <Pill tone="rgba(233,221,201,.75)">Venta cerrada</Pill>
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      padding: u(1),
-                      borderRadius: u(0.9),
-                      background: '#f7f3ec',
-                      fontSize: textSize(1.05),
-                    }}
-                  >
-                    <span>Recordatorio de cita</span>
-                    <span
-                      style={{
-                        width: u(3.4),
-                        height: u(1.8),
-                        borderRadius: 99,
-                        background: 'linear-gradient(90deg,#ff8a5c,#ffb48a)',
-                        position: 'relative',
-                      }}
-                    >
-                      <span
-                        style={{
-                          position: 'absolute',
-                          right: u(0.2),
-                          top: u(0.2),
-                          width: u(1.4),
-                          height: u(1.4),
-                          borderRadius: '50%',
-                          background: '#ffeedd',
-                          boxShadow: '0 1px 3px rgba(150,60,0,.3)',
-                        }}
-                      />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="rg" style={featureGrid}>
-            <FeatureText f={features.rows[2]} />
-            <Reveal>
-              <div style={frame}>
-                <div className="cream soft" style={{ ...inner, position: 'relative' }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      fontSize: textSize(1.2),
-                      fontWeight: 600,
-                      marginBottom: u(1),
-                    }}
-                  >
-                    <span>Citas</span>
-                    <span style={{ color: '#7a6a58', fontWeight: 400 }}>por semana</span>
-                  </div>
-                  <div
-                    style={{ display: 'flex', gap: u(1.4), height: u(10), alignItems: 'flex-end' }}
-                  >
-                    {[
-                      ['S1', 40],
-                      ['S2', 52],
-                      ['S3', 66],
-                      ['S4', 84],
-                    ].map(([s, h]) => (
-                      <div
-                        key={s}
-                        style={{
-                          flex: 1,
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          justifyContent: 'flex-end',
-                          gap: u(0.7),
-                          height: '100%',
-                        }}
-                      >
-                        <div
-                          className="bar-y"
-                          style={{
-                            width: '100%',
-                            height: `${h}%`,
-                            borderRadius: u(0.5),
-                            background:
-                              s === 'S4'
-                                ? 'linear-gradient(180deg,#ffb48a,#ff8a5c)'
-                                : 'linear-gradient(180deg,#ffe9cf,#ffd8b0)',
-                          }}
-                        />
-                        <span style={{ fontSize: textSize(0.9), color: '#7a6a58' }}>{s}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div
-                    style={{
-                      position: 'absolute',
-                      right: u(2),
-                      top: u(4.6),
-                      background: '#fff',
-                      padding: u(0.8, 1.2),
-                      borderRadius: u(1),
-                      boxShadow: `0 ${u(1)} ${u(2.4)} rgba(60,40,20,.18)`,
-                      fontSize: textSize(1),
-                      lineHeight: 1.4,
-                    }}
-                  >
-                    <b>+12 citas</b>
-                    <br />
-                    <span style={{ color: '#7a6a58' }}>vs. inicio</span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-
-        {/* Por qué OLIVA IA */}
-        <div
-          className="rg cq-pad"
-          style={
-            {
-              '--c': '1fr 1.1fr',
-              padding: `${u(4)} ${u(10)}`,
-              gap: u(5),
-              alignItems: 'center',
-            } as CSSProperties
-          }
-        >
-          <div
-            style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: u(1.6) }}
-          >
-            <GhostTitle size={5.8} top={-3.6} align="left">
-              {whyOliva.ghost}
-            </GhostTitle>
-            <Reveal style={{ display: 'flex', flexDirection: 'column', gap: u(1.6) }}>
-              <h2
-                className="fz"
-                style={
-                  {
-                    ...k(3.4),
-                    margin: 0,
-                    lineHeight: 1.06,
-                    letterSpacing: '-.025em',
-                    fontWeight: 600,
-                    position: 'relative',
-                    zIndex: 1,
-                  } as CSSProperties
-                }
-              >
-                {whyOliva.title}{' '}
-                <em style={{ fontStyle: 'normal', fontWeight: 800, color: '#e8782a' }}>
-                  {whyOliva.accent}
-                </em>
+        {/* ---------- 1. El punto de partida: bloque tinta con dolores numerados ---------- */}
+        <section className="pp-pain" aria-labelledby="pp-pain-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head pp-pain-head">
+            <div>
+              <span className="hs-eyebrow">{problems.ghost}</span>
+              <h2 id="pp-pain-t" className="hs-h2" data-g="split">
+                {problems.title} <em>{problems.accent}</em>
               </h2>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: textSize(1.2),
-                  lineHeight: 1.55,
-                  color: '#7a6a58',
-                  maxWidth: u(34),
-                }}
-              >
-                {whyOliva.text}
-              </p>
-              <Button
-                href="#planes"
-                strong
-                lift
-                style={{ alignSelf: 'flex-start', fontSize: textSize(1.1), fontWeight: 600 }}
-              >
-                {whyOliva.cta}
-              </Button>
-            </Reveal>
-          </div>
-          <Reveal>
-            <div style={{ ...frame, padding: u(2.2), borderRadius: u(2.4) }}>
-              <div
-                style={{
-                  background: 'linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,248,238,.62))',
-                  border: '1px solid rgba(255,255,255,.95)',
-                  borderRadius: u(1.8),
-                  padding: u(2.4),
-                  boxShadow: `inset 0 1px 0 #fff,0 ${u(1.2)} ${u(3)} rgba(120,80,40,.14)`,
-                  backdropFilter: 'blur(9px)',
-                  WebkitBackdropFilter: 'blur(9px)',
-                }}
-              >
-                <div style={{ fontSize: textSize(1.5), fontWeight: 600, marginBottom: u(0.8) }}>
-                  {whyOliva.boxTitle}
-                </div>
-                {whyOliva.checks.map((c) => (
-                  <div
-                    key={c}
-                    style={{
-                      display: 'flex',
-                      gap: u(1),
-                      alignItems: 'center',
-                      padding: `${u(1.1)} 0`,
-                      borderBottom: '1px solid rgba(42,29,18,.08)',
-                      fontSize: textSize(1.25),
-                      fontWeight: 500,
-                    }}
-                  >
-                    <span
-                      style={{
-                        ...tick(1.9, 'var(--grad-primary)', '50%'),
-                        border: '1px solid rgba(255,255,255,.7)',
-                        boxShadow:
-                          'inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(232,120,42,.35)',
-                      }}
-                    >
-                      <Icon name="check" size="58%" stroke={3} />
-                    </span>
-                    {c}
+            </div>
+          </header>
+          <div className="pp-pain-grid">
+            <figure className="pp-pain-photo" data-pg="reveal">
+              <Image
+                src="/images/foto-soporte.png"
+                alt="Persona atendiendo mensajes de clientes"
+                fill
+                sizes="(max-width: 899px) 100vw, 40vw"
+                style={{ objectFit: 'cover', objectPosition: '50% 30%' }}
+              />
+            </figure>
+            <ol className="pp-pain-list">
+              {problems.items.map(([t, d], i) => (
+                <li key={t} data-pg="pain">
+                  <span className="pp-pain-n" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
                   </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ---------- 2. Catálogo de servicios sobre bloque oliva ---------- */}
+        <section id="catalogo" className="pp-catalog" aria-labelledby="pp-catalog-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head pp-catalog-head">
+            <div>
+              <span className="hs-eyebrow">Servicios</span>
+              <h2 id="pp-catalog-t" className="hs-h2" data-g="split">
+                Elige tu servicio
+              </h2>
+            </div>
+            <p className="hs-lead">Cada servicio funciona solo y mejor en conjunto.</p>
+          </header>
+          <div className="pp-catalog-body">
+            <ProductCatalog />
+          </div>
+        </section>
+
+        {/* ---------- 3. Tablero: cuatro ideas + conexiones + fotos ---------- */}
+        <section className="hs-board-wrap pp-board" aria-labelledby="pp-board-t">
+          <header className="hs-board-head">
+            <div>
+              <span className="hs-eyebrow">{principles.ghost}</span>
+              <h2 id="pp-board-t" className="hs-h2" data-g="split">
+                {principles.title}
+              </h2>
+            </div>
+            <p className="hs-lead">{principles.sub}</p>
+          </header>
+          <div className="hs-board" data-g="board">
+            {boardCols.map((col, c) => (
+              <div className="hs-col" data-g="col" key={c}>
+                {col.map((pin, i) => (
+                  <BoardPin key={i} pin={pin} />
                 ))}
               </div>
-            </div>
-          </Reveal>
-        </div>
+            ))}
+          </div>
+        </section>
 
-        {/* Tu panel */}
-        <div
-          className="cq-pad"
-          style={{
-            padding: `${u(4)} ${u(10)} ${u(6)}`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(3.4),
-            background: 'linear-gradient(180deg,#fff 0,#fbf5ec 22%,#fbf5ec 78%,#fff 100%)',
-          }}
-        >
-          <SectionTitle
-            variant="b"
-            ghost={dashboard.ghost}
-            title={dashboard.title}
-            sub={dashboard.sub}
-          />
-          <Reveal>
-            <div
-              className="dash rg"
-              style={
-                {
-                  '--c': `${u(5.6)} minmax(0,1fr)`,
-                  background: '#efe7da',
-                  borderRadius: u(3),
-                  padding: u(2.4),
-                  gap: u(2),
-                } as CSSProperties
-              }
-            >
-              <div
-                className="dash-side"
-                style={{
-                  background: '#fff',
-                  borderRadius: u(3),
-                  padding: u(1.2, 0.8),
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: u(0.8),
-                }}
+        {/* ---------- 4. Funciones: paneles que se apilan al hacer scroll ---------- */}
+        <section className="pp-feat" aria-labelledby="pp-feat-t">
+          <header className="pp-feat-head">
+            <span className="hs-eyebrow">{features.ghost}</span>
+            <h2 id="pp-feat-t" className="hs-h2" data-g="split">
+              {features.title}
+            </h2>
+            <p className="hs-lead">{features.sub}</p>
+          </header>
+          <div className="pp-stack">
+            {features.rows.map((f, i) => (
+              <article
+                key={f.title}
+                className={`pp-panel t-${featureTones[i]}`}
+                data-pg="panel"
+                style={{ '--i': i } as CSSProperties}
               >
-                <span
-                  style={{
-                    width: u(3.4),
-                    height: u(3.4),
-                    borderRadius: '50%',
-                    background: '#2a1d12',
-                    display: 'grid',
-                    placeItems: 'center',
-                  }}
-                >
-                  <span style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: u(0.25) }}>
-                    {[0, 1, 2, 3].map((i) => (
+                <div className="pp-panel-copy">
+                  <span className="pp-panel-tag">
+                    <b>0{i + 1}</b> {f.tag}
+                  </span>
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                  <ul>
+                    {f.checks.map((c) => (
+                      <li key={c}>
+                        <span aria-hidden="true">
+                          <Icon name="check" size={12} stroke={3} />
+                        </span>
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="pp-panel-viz" aria-hidden="true">
+                  {featureVisuals[i]}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- 5. Por qué OLIVA IA: banda de malla con tarjeta de vidrio ---------- */}
+        <section className="pp-why" aria-labelledby="pp-why-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <span className="pp-why-blob a" aria-hidden="true" />
+          <span className="pp-why-blob b" aria-hidden="true" />
+          <div className="pp-why-copy">
+            <span className="hs-eyebrow">{whyOliva.ghost}</span>
+            <h2 id="pp-why-t" className="hs-h2" data-g="split">
+              {whyOliva.title} <em>{whyOliva.accent}</em>
+            </h2>
+            <p className="hs-lead">{whyOliva.text}</p>
+            <a href="#planes" className="hs-btn">
+              {whyOliva.cta} <Icon name="arrow" size={18} stroke={2.2} />
+            </a>
+          </div>
+          <div className="pp-why-box" data-g="pin">
+            <b>{whyOliva.boxTitle}</b>
+            <ul>
+              {whyOliva.checks.map((c) => (
+                <li key={c}>
+                  <span aria-hidden="true">
+                    <Icon name="check" size={13} stroke={3} />
+                  </span>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ---------- 6. Tu panel: mosaico de fichas ---------- */}
+        <section className="pp-dash" aria-labelledby="pp-dash-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head">
+            <div>
+              <span className="hs-eyebrow">{dashboard.ghost}</span>
+              <h2 id="pp-dash-t" className="hs-h2" data-g="split">
+                {dashboard.title}
+              </h2>
+            </div>
+            <p className="hs-lead">{dashboard.sub}</p>
+          </header>
+
+          <div className="pp-dash-bar" data-pg="rise">
+            <span className="pp-dash-logo" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <div className="pp-dash-hi">
+              <b>Hola, Daniel!</b>
+              <span>Revisa lo que hizo la IA por tu negocio esta semana</span>
+            </div>
+            <div className="pp-dash-tools" aria-hidden="true">
+              <span className="pp-dash-search">
+                Buscar...
+                <i>
+                  <Icon name="search" size={14} stroke={1.8} />
+                </i>
+              </span>
+              <span className="pp-dash-bell">
+                <Icon name="bell" size={16} stroke={1.8} />
+              </span>
+            </div>
+          </div>
+
+          <div className="pp-mosaic">
+            <div className="pp-mcol">
+              <DashStat
+                icon="clock"
+                label="Citas"
+                value="32"
+                extra={
+                  <span className="pp-minibars" aria-hidden="true">
+                    {[40, 70, 55, 85, 60, 95].map((h, i) => (
                       <i
                         key={i}
-                        style={{
-                          width: u(0.5),
-                          height: u(0.5),
-                          background: '#fff',
-                          borderRadius: u(0.15),
-                        }}
+                        className={i === 5 ? 'on' : undefined}
+                        style={{ height: `${h}%` }}
                       />
                     ))}
                   </span>
-                </span>
-                {sideIcon(ico('bars'))}
-                {sideIcon(ico('calendar'))}
-                {sideIcon(<Icon name="user" size={u(1.6)} stroke={1.7} />)}
-                {sideIcon(<Icon name="folder" size={u(1.6)} stroke={1.7} />)}
-                <span style={{ flex: 1, minHeight: u(6) }} />
-                {sideIcon(<Icon name="sun" size={u(1.6)} stroke={1.7} />)}
-                <span
-                  style={{ width: u(3), height: u(3), borderRadius: '50%', background: '#5a4230' }}
-                />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: u(1.4), minWidth: 0 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: u(1),
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{ fontSize: textSize(2), fontWeight: 600, letterSpacing: '-.02em' }}
-                    >
-                      Hola, Daniel!
-                    </div>
-                    <div style={{ fontSize: textSize(1.05), color: '#5a4a3a' }}>
-                      Revisa lo que hizo la IA por tu negocio esta semana
-                    </div>
-                  </div>
-                  <div
-                    className="dash-search"
-                    style={{ display: 'flex', alignItems: 'center', gap: u(1) }}
-                  >
-                    <span
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        width: u(16),
-                        padding: u(0.5, 0.5, 0.5, 1.4),
-                        borderRadius: 99,
-                        background: '#fff',
-                        fontSize: textSize(1.05),
-                        color: '#8b7b68',
-                      }}
-                    >
-                      Buscar...
-                      <span
-                        style={{
-                          width: u(2.8),
-                          height: u(2.8),
-                          borderRadius: '50%',
-                          background: '#2a1d12',
-                          display: 'grid',
-                          placeItems: 'center',
-                          color: '#fff',
-                        }}
-                      >
-                        <Icon name="search" size={u(1.3)} stroke={1.7} />
-                      </span>
-                    </span>
-                    <span
-                      style={{
-                        position: 'relative',
-                        width: u(3.2),
-                        height: u(3.2),
-                        borderRadius: '50%',
-                        background: '#fff',
-                        display: 'grid',
-                        placeItems: 'center',
-                      }}
-                    >
-                      <Icon name="bell" size={u(1.5)} stroke={1.7} />
-                      <i
-                        style={{
-                          position: 'absolute',
-                          top: u(0.7),
-                          right: u(0.8),
-                          width: u(0.7),
-                          height: u(0.7),
-                          borderRadius: '50%',
-                          background: '#e8782a',
-                          border: '2px solid #fff',
-                        }}
-                      />
-                    </span>
-                  </div>
-                </div>
+                }
+              />
 
-                <div
-                  className="rg tablet-cards"
-                  style={{ '--c': 'repeat(4,minmax(0,1fr))', '--m': 2, gap: u(1) } as CSSProperties}
-                >
-                  <StatCard
-                    icon={<Icon name="clock" size={u(1.5)} stroke={1.7} />}
-                    label="Citas"
-                    value="32"
-                    extra={
-                      <div
-                        style={{
-                          display: 'flex',
-                          gap: u(0.35),
-                          alignItems: 'flex-end',
-                          height: u(2.2),
-                        }}
-                      >
-                        {[40, 70, 55, 85, 60, 95].map((h, i) => (
-                          <span
-                            key={i}
-                            style={{
-                              width: u(0.45),
-                              height: `${h}%`,
-                              borderRadius: 99,
-                              background: i === 5 ? '#8a5a1f' : '#b9a88f',
-                            }}
-                          />
-                        ))}
-                      </div>
-                    }
-                  />
-                  <StatCard
-                    icon={<Icon name="pause" size={u(1.5)} stroke={1.7} />}
-                    label="Mensajes hoy"
-                    value="18"
-                    extra={spark('#8a5a1f')}
-                  />
-                  <StatCard
-                    icon={<Icon name="hand" size={u(1.5)} stroke={1.7} />}
-                    bg="#fde6cf"
-                    color="#d9692a"
-                    label="Horas ahorradas"
-                    value="18 h"
-                    extra={spark('#e8782a')}
-                  />
-                  <StatCard
-                    dark
-                    icon={<Icon name="heart" size={u(1.5)} stroke={1.7} />}
-                    label="Tareas hechas"
-                    value="92"
-                    extra={spark('#fff')}
-                  />
+              <div className="hs-pin pp-tile pp-chart" data-g="pin">
+                <div className="pp-tile-head">
+                  <b>
+                    Respuestas <span className="pp-ok">● En meta</span>
+                  </b>
+                  <span className="pp-muted">Semanal ⌄</span>
                 </div>
-
-                <div
-                  className="rg"
-                  style={
-                    {
-                      '--c': 'minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)',
-                      '--m': 1,
-                      gap: u(1.2),
-                    } as CSSProperties
-                  }
-                >
-                  <div className="cream soft" style={small}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        fontSize: textSize(1.15),
-                        fontWeight: 600,
-                        marginBottom: u(1),
-                      }}
-                    >
-                      <span>
-                        Respuestas{' '}
-                        <span
-                          style={{ fontWeight: 400, color: '#3d6b36', fontSize: textSize(0.9) }}
-                        >
-                          ● En meta
-                        </span>
-                      </span>
-                      <span style={{ fontWeight: 400, color: '#7a6a58', fontSize: textSize(0.9) }}>
-                        Semanal ⌄
-                      </span>
-                    </div>
-                    <div style={{ display: 'flex', gap: u(1.2), marginBottom: u(0.6) }}>
-                      {[
-                        ['Citas', '43', '+2.4%', '#e5f0e1', '#3d6b36'],
-                        ['Sin respuesta', '2%', '−4.7%', '#fbe3dc', '#a2442f'],
-                      ].map(([l, v, d, bg, fg]) => (
-                        <div
-                          key={l}
-                          style={{
-                            padding: u(0.6, 1),
-                            borderRadius: u(0.8),
-                            boxShadow: `0 ${u(0.6)} ${u(1.6)} rgba(60,40,20,.1)`,
-                            fontSize: textSize(0.85),
-                            color: '#7a6a58',
-                          }}
-                        >
-                          {l}
-                          <div
-                            style={{ fontSize: textSize(1.4), fontWeight: 600, color: '#2a1d12' }}
-                          >
-                            {v}{' '}
-                            <span
-                              style={{
-                                fontSize: textSize(0.75),
-                                padding: u(0.15, 0.5),
-                                borderRadius: 99,
-                                background: bg,
-                                color: fg,
-                              }}
-                            >
-                              {d}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <svg
-                      viewBox="0 0 240 70"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                      style={{ width: '100%', height: u(9), display: 'block' }}
-                    >
-                      <defs>
-                        <linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0" stopColor="#8a5a1f" stopOpacity=".22" />
-                          <stop offset="1" stopColor="#8a5a1f" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M0 52 C18 50 24 40 38 44 S58 18 72 36 S96 62 112 40 S134 8 150 30 S182 56 200 38 S228 28 240 34 L240 70 L0 70 Z"
-                        fill="url(#dg1)"
-                      />
-                      <path
-                        d="M0 52 C18 50 24 40 38 44 S58 18 72 36 S96 62 112 40 S134 8 150 30 S182 56 200 38 S228 28 240 34"
-                        fill="none"
-                        className="draw"
-                        pathLength={1}
-                        stroke="#8a5a1f"
-                        strokeWidth="1.6"
-                      />
-                    </svg>
-                  </div>
-                  <div
-                    className="cream soft"
-                    style={{ ...small, alignItems: 'center', textAlign: 'center', gap: u(0.6) }}
-                  >
-                    <div
-                      style={{ alignSelf: 'flex-start', fontSize: textSize(1.15), fontWeight: 600 }}
-                    >
-                      Meta semanal
-                    </div>
-                    <div style={{ fontSize: textSize(0.9), color: '#7a6a58' }}>Citas</div>
-                    <div style={{ fontSize: textSize(1.7), fontWeight: 600, color: '#8a5a1f' }}>
-                      32 / 40
-                    </div>
-                    <div
-                      style={{
-                        position: 'relative',
-                        width: u(11),
-                        height: u(5.5),
-                        marginTop: u(0.6),
-                        overflow: 'hidden',
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: u(11),
-                          height: u(11),
-                          borderRadius: '50%',
-                          background:
-                            'conic-gradient(from -90deg at 50% 50%,#8a5a1f 0 144deg,#efe5d6 144deg 180deg,transparent 180deg)',
-                        }}
-                      />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: u(2.2),
-                          top: u(2.2),
-                          width: u(6.6),
-                          height: u(6.6),
-                          borderRadius: '50%',
-                          background: '#fff',
-                        }}
-                      />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          textAlign: 'center',
-                          fontSize: textSize(1.5),
-                          fontWeight: 600,
-                        }}
-                      >
-                        80%
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    className="cream soft"
-                    style={{ ...small, alignItems: 'center', textAlign: 'center', gap: u(0.4) }}
-                  >
-                    <span
-                      style={{
-                        width: u(4.2),
-                        height: u(4.2),
-                        borderRadius: '50%',
-                        background: '#f3d6b8',
-                        display: 'grid',
-                        placeItems: 'center',
-                        fontWeight: 600,
-                        fontSize: textSize(1.5),
-                        color: '#8a5a1f',
-                      }}
-                    >
-                      D
-                    </span>
-                    <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginTop: u(0.4) }}>
-                      Daniel Ríos
-                    </div>
-                    <div style={{ fontSize: textSize(0.85), color: '#7a6a58' }}>
-                      daniel@correo.com
-                    </div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        gap: u(1.4),
-                        marginTop: u(0.8),
-                        fontSize: textSize(0.8),
-                        color: '#7a6a58',
-                      }}
-                    >
-                      {[
-                        ['Ventas', 18],
-                        ['Racha', 12],
-                        ['Metas', 5],
-                      ].map(([l, v]) => (
-                        <div key={l}>
-                          {l}
-                          <div
-                            style={{ fontSize: textSize(1.3), fontWeight: 600, color: '#2a1d12' }}
-                          >
-                            {v}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  className="rg"
-                  style={
-                    {
-                      '--c': 'minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)',
-                      '--m': 1,
-                      gap: u(1.2),
-                    } as CSSProperties
-                  }
-                >
-                  <div
-                    className="cream soft"
-                    style={{
-                      ...small,
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: u(1.4),
-                      padding: u(1.6, 2),
-                    }}
-                  >
-                    <div style={{ maxWidth: u(15) }}>
-                      <div style={{ fontSize: textSize(1.5), fontWeight: 600, lineHeight: 1.15 }}>
-                        Tu asistente ideal
-                      </div>
-                      <div
-                        style={{
-                          fontSize: textSize(0.9),
-                          lineHeight: 1.5,
-                          color: '#7a6a58',
-                          margin: `${u(0.8)} 0 ${u(1.2)}`,
-                        }}
-                      >
-                        Respuestas, horarios y reglas guardados para que la IA atienda como tú.
-                      </div>
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          padding: u(0.7, 1.4),
-                          borderRadius: u(0.8),
-                          background: 'linear-gradient(180deg,#d1a572,#8a5a1f)',
-                          boxShadow:
-                            'inset 0 1px 0 rgba(255,255,255,.45),0 6px 14px rgba(138,90,31,.3)',
-                          color: '#fff',
-                          fontSize: textSize(0.95),
-                          fontWeight: 500,
-                        }}
-                      >
-                        Ajustar +
-                      </span>
-                    </div>
-                    <div
-                      style={{
-                        position: 'relative',
-                        flex: 1,
-                        height: u(11),
-                        borderRadius: u(1.4),
-                        background: '#f3ecdf',
-                      }}
-                    >
-                      {[
-                        ['12%', '14%', 'linear-gradient(135deg,#f3d6b8,#e8b98a)'],
-                        ['18%', '34%', 'linear-gradient(135deg,#c9955f,#8a5a1f)'],
-                        ['24%', '54%', 'linear-gradient(135deg,#5a4230,#2a1d12)'],
-                      ].map(([l, t, bg]) => (
-                        <span
-                          key={t}
-                          style={{
-                            position: 'absolute',
-                            left: l,
-                            top: t,
-                            width: '62%',
-                            height: '30%',
-                            borderRadius: u(1),
-                            background: bg,
-                            transform: 'skewX(-8deg)',
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="cream soft" style={small}>
-                    <div
-                      style={{ fontSize: textSize(1.15), fontWeight: 600, marginBottom: u(0.8) }}
-                    >
-                      Lo que hizo la IA
-                    </div>
-                    {[
-                      ['Agendó cita con Pedro', 'Hoy, 10:30', 'Hecho'],
-                      ['Envió una cotización', 'Hoy, 13:00', 'Hecho'],
-                      ['Cobró la factura #0231', 'Hoy, 16:15', 'Hecho'],
-                    ].map(([t, w, p]) => (
-                      <div
-                        key={t}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: u(1),
-                          padding: u(0.5, 0),
-                        }}
-                      >
-                        <span
-                          style={{
-                            width: u(0.25),
-                            height: u(2.6),
-                            background: '#8a5a1f',
-                            borderRadius: 99,
-                          }}
-                        />
-                        <div style={{ flex: 1, lineHeight: 1.3 }}>
-                          <div style={{ fontSize: textSize(1.05), fontWeight: 600 }}>{t}</div>
-                          <div style={{ fontSize: textSize(0.85), color: '#7a6a58' }}>{w}</div>
-                        </div>
-                        <span
-                          style={{
-                            fontSize: textSize(0.85),
-                            padding: u(0.25, 0.7),
-                            borderRadius: 99,
-                            background: '#e5f0e1',
-                            color: '#3d6b36',
-                          }}
-                        >
-                          {p}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div
-                    className="cream soft"
-                    style={{
-                      ...small,
-                      alignItems: 'center',
-                      textAlign: 'center',
-                      justifyContent: 'center',
-                      gap: u(0.7),
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: u(5),
-                        height: u(5),
-                        borderRadius: '50%',
-                        border: '2px solid #8a5a1f',
-                        display: 'grid',
-                        placeItems: 'center',
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: u(3),
-                          height: u(3),
-                          borderRadius: '50%',
-                          border: '2px solid #e8782a',
-                          display: 'grid',
-                          placeItems: 'center',
-                          color: '#8a5a1f',
-                        }}
-                      >
-                        <Icon name="hand" size={u(1.5)} stroke={1.7} />
-                      </span>
-                    </span>
-                    <div style={{ fontSize: textSize(1.35), fontWeight: 600 }}>
-                      ¡No pierdas el hilo!
-                    </div>
-                    <div style={{ fontSize: textSize(0.9), color: '#7a6a58', lineHeight: 1.4 }}>
-                      La IA dejó 3 clientes listos para tu llamada.
-                    </div>
-                    <span
-                      style={{
-                        marginTop: u(0.4),
-                        padding: u(0.7, 1.4),
-                        borderRadius: u(0.8),
-                        background: 'linear-gradient(180deg,#d1a572,#8a5a1f)',
-                        boxShadow:
-                          'inset 0 1px 0 rgba(255,255,255,.45),0 6px 14px rgba(138,90,31,.3)',
-                        color: '#fff',
-                        fontSize: textSize(0.95),
-                        fontWeight: 500,
-                      }}
-                    >
-                      Ver tareas
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Precios */}
-        <div
-          id="planes"
-          className="cq-pad"
-          style={{
-            padding: `${u(6)} ${u(10)} ${u(4)}`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(2.6),
-            background:
-              'linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 22%),radial-gradient(45% 60% at 50% 12%,rgba(249,201,160,.5),transparent 70%)',
-          }}
-        >
-          <SectionTitle variant="b" ghost={plans.ghost} title={plans.title} sub={plans.sub} />
-          <div
-            style={{
-              alignSelf: 'center',
-              display: 'flex',
-              alignItems: 'center',
-              gap: u(0.4),
-              padding: u(0.4),
-              borderRadius: 99,
-              background: '#fff',
-              border: '1px solid rgba(42,29,18,.1)',
-              fontSize: textSize(1.05),
-              fontWeight: 500,
-            }}
-          >
-            <span
-              style={{
-                padding: u(0.6, 1.6),
-                borderRadius: 99,
-                background: 'var(--grad-primary)',
-                color: '#fff',
-              }}
-            >
-              Mensual
-            </span>
-            <span style={{ padding: u(0.6, 1.2) }}>Anual</span>
-            <span className="pill">Ahorra 20%</span>
-          </div>
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(3,1fr)', gap: u(1.6) } as CSSProperties}
-          >
-            {plans.items.map((p, i) => (
-              <Reveal key={p.name} fill delay={i * 80}>
-                <div
-                  className={p.featured ? '' : 'cream soft'}
-                  style={
-                    p.featured
-                      ? {
-                          padding: u(2.4),
-                          borderRadius: u(1.8),
-                          background: 'linear-gradient(170deg,#fff,#fbe9d3)',
-                          border: '1.5px solid #e8782a',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: u(1.2),
-                          boxShadow: `0 ${u(1.6)} ${u(4)} rgba(232,120,42,.18)`,
-                        }
-                      : { padding: u(2.4), borderRadius: u(1.8), gap: u(1.2) }
-                  }
-                >
-                  <div
-                    style={{
-                      fontSize: textSize(1.4),
-                      fontWeight: 600,
-                      display: 'flex',
-                      gap: u(0.8),
-                      alignItems: 'center',
-                    }}
-                  >
-                    {p.name}
-                    {p.featured && <span className="pill">Popular</span>}
-                  </div>
-                  <div style={{ fontSize: textSize(1.05), color: '#7a6a58' }}>{p.desc}</div>
-                  <div>
-                    <span
-                      className="fz"
-                      style={
-                        { ...k(3.4), fontWeight: 600, letterSpacing: '-.03em' } as CSSProperties
-                      }
-                    >
-                      {p.price}
-                    </span>
-                    {p.price !== 'A cotizar' && (
-                      <span style={{ fontSize: textSize(1), color: '#7a6a58' }}> / mes</span>
-                    )}
-                  </div>
-                  {p.featured ? (
-                    <Button
-                      href="/agendar"
-                      strong
-                      lift
-                      style={{ padding: u(1), fontSize: textSize(1.1), fontWeight: 600 }}
-                    >
-                      Elegir plan
-                    </Button>
-                  ) : (
-                    <Button
-                      href="/agendar"
-                      variant="glass"
-                      lift
-                      style={{ padding: u(1), fontSize: textSize(1.1) }}
-                    >
-                      Elegir plan
-                    </Button>
-                  )}
-                  <div
-                    style={{
-                      fontSize: textSize(1),
-                      fontWeight: 600,
-                      marginTop: u(0.6),
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: u(1),
-                    }}
-                  >
-                    Incluye
-                    <span style={{ flex: 1, height: 1, background: 'rgba(42,29,18,.12)' }} />
-                  </div>
-                  {p.includes.map((x) => (
-                    <div
-                      key={x}
-                      style={{
-                        display: 'flex',
-                        gap: u(0.9),
-                        fontSize: textSize(1.05),
-                        marginBottom: u(0.9),
-                        alignItems: 'center',
-                      }}
-                    >
-                      <span style={{ ...tick(1.5, '#e8782a', '50%') }}>
-                        <Icon name="check" size="60%" stroke={3} />
-                      </span>
-                      {x}
+                <div className="pp-kpis">
+                  {[
+                    ['Citas', '43', '+2.4%', 'up'],
+                    ['Sin respuesta', '2%', '−4.7%', 'down'],
+                  ].map(([l, v, d, c]) => (
+                    <div key={l}>
+                      {l}
+                      <b>
+                        {v} <span className={c}>{d}</span>
+                      </b>
                     </div>
                   ))}
                 </div>
-              </Reveal>
+                <svg viewBox="0 0 240 70" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="pp-dg1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#e8782a" stopOpacity=".28" />
+                      <stop offset="1" stopColor="#e8782a" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 52 C18 50 24 40 38 44 S58 18 72 36 S96 62 112 40 S134 8 150 30 S182 56 200 38 S228 28 240 34 L240 70 L0 70 Z"
+                    fill="url(#pp-dg1)"
+                  />
+                  <path
+                    d="M0 52 C18 50 24 40 38 44 S58 18 72 36 S96 62 112 40 S134 8 150 30 S182 56 200 38 S228 28 240 34"
+                    fill="none"
+                    pathLength={1}
+                    data-pg="draw"
+                    stroke="#e8782a"
+                    strokeWidth="2"
+                  />
+                </svg>
+                <span className="pp-days" aria-hidden="true">
+                  {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
+                    <i key={i}>{d}</i>
+                  ))}
+                </span>
+              </div>
+            </div>
+            <div className="pp-mcol">
+              <DashStat icon="pause" label="Mensajes hoy" value="18" tone="soft" extra={spark} />
+
+              <div className="hs-pin pp-tile pp-gauge" data-g="pin">
+                <b>Meta semanal</b>
+                <span className="pp-muted">Citas</span>
+                <span className="pp-gauge-v">32 / 40</span>
+                <span className="pp-gauge-arc" aria-hidden="true">
+                  <i />
+                  <em>80%</em>
+                </span>
+              </div>
+
+              <DashStat
+                icon="hand"
+                label="Horas ahorradas"
+                value="18 h"
+                tone="orange"
+                extra={spark}
+              />
+            </div>
+            <div className="pp-mcol">
+              <div className="hs-pin pp-tile pp-feed" data-g="pin">
+                <b>Lo que hizo la IA</b>
+                {[
+                  ['Agendó cita con Pedro', 'Hoy, 10:30', 'Hecho'],
+                  ['Envió una cotización', 'Hoy, 13:00', 'Hecho'],
+                  ['Cobró la factura #0231', 'Hoy, 16:15', 'Hecho'],
+                ].map(([t, w, p]) => (
+                  <div key={t} className="pp-feed-row">
+                    <i aria-hidden="true" />
+                    <span>
+                      <b>{t}</b>
+                      {w}
+                    </span>
+                    <em>{p}</em>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hs-pin pp-tile pp-assist" data-g="pin">
+                <b>Tu asistente ideal</b>
+                <p>Respuestas, horarios y reglas guardados para que la IA atienda como tú.</p>
+                <span className="pp-layers" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="pp-fake-btn">Ajustar +</span>
+              </div>
+            </div>
+            <div className="pp-mcol">
+              <DashStat icon="heart" label="Tareas hechas" value="92" tone="peach" extra={spark} />
+
+              <div className="hs-pin pp-tile pp-profile" data-g="pin">
+                <span className="pp-avatar">D</span>
+                <b>Daniel Ríos</b>
+                <span className="pp-muted">daniel@correo.com</span>
+                <span className="pp-profile-nums">
+                  {(
+                    [
+                      ['Ventas', 18],
+                      ['Racha', 12],
+                      ['Metas', 5],
+                    ] as const
+                  ).map(([l, v]) => (
+                    <span key={l}>
+                      {l}
+                      <b>{v}</b>
+                    </span>
+                  ))}
+                </span>
+              </div>
+
+              <div className="hs-pin pp-tile pp-nudge" data-g="pin">
+                <span className="pp-nudge-ico" aria-hidden="true">
+                  <Icon name="hand" size={20} stroke={1.8} />
+                </span>
+                <b>¡No pierdas el hilo!</b>
+                <p>La IA dejó 3 clientes listos para tu llamada.</p>
+                <span className="pp-fake-btn">Ver tareas</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- 7. Precios + comparación ---------- */}
+        <section id="planes" className="pp-plans" aria-labelledby="pp-plans-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="pp-plans-head">
+            <div>
+              <span className="hs-eyebrow">{plans.ghost}</span>
+              <h2 id="pp-plans-t" className="hs-h2" data-g="split">
+                {plans.title}
+              </h2>
+              <p className="hs-lead">{plans.sub}</p>
+            </div>
+            <div className="pp-period" aria-hidden="true">
+              <span className="on">Mensual</span>
+              <span>Anual</span>
+              <span className="pp-pill">Ahorra 20%</span>
+            </div>
+          </header>
+
+          <div className="pp-plan-grid">
+            {plans.items.map((p, i) => (
+              <article
+                key={p.name}
+                className={`pp-plan ${p.featured ? 't-orange' : i === 2 ? 't-mesh' : 't-cream'}`}
+                data-pg="plan"
+              >
+                <div className="pp-plan-top">
+                  <h3>{p.name}</h3>
+                  {p.featured && <span className="pp-pill">Popular</span>}
+                </div>
+                <p className="pp-plan-desc">{p.desc}</p>
+                <div className="pp-plan-price">
+                  <b>{p.price}</b>
+                  {p.price !== 'A cotizar' && <span> / mes</span>}
+                </div>
+                <Link href="/agendar" className={p.featured ? 'pp-plan-btn light' : 'pp-plan-btn'}>
+                  Elegir plan <Icon name="arrow" size={16} stroke={2.2} />
+                </Link>
+                <span className="pp-plan-inc">Incluye</span>
+                <ul>
+                  {p.includes.map((x) => (
+                    <li key={x}>
+                      <span aria-hidden="true">
+                        <Icon name="check" size={11} stroke={3} />
+                      </span>
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
           </div>
 
-        </div>
-
-        {/* Comparar planes */}
-        <div
-          className="sheet cq-pad"
-          style={{
-            padding: `${u(6)} ${u(10)} ${u(8)}`,
-            // Sin foto intermedia: cancela solo el gap exterior, sin invadir los planes.
-            marginTop: u(-4),
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(5),
-          }}
-        >
-          <SectionTitle
-            variant="b"
-            ghost={compare.ghost}
-            title={compare.title}
-            sub={compare.sub}
-            ghostSize={7}
-            ghostTop={-6.4}
-          />
-          <Reveal>
+          <div className="pp-cmp-wrap">
+            <div className="pp-cmp-head">
+              <span className="hs-eyebrow">{compare.ghost}</span>
+              <h2 className="pp-h3">{compare.title}</h2>
+              <p className="hs-lead">{compare.sub}</p>
+            </div>
             <MobileScroll label="Comparación de planes. Desliza horizontalmente para ver todas las columnas.">
-              <div
-                className="cream soft cmp"
-                style={{
-                  padding: 0,
-                  gap: 0,
-                  borderRadius: u(1.6),
-                  overflow: 'hidden',
-                  display: 'grid',
-                  gridTemplateColumns: '1.6fr 1fr 1fr 1fr',
-                }}
-              >
-                <div
-                  style={{ padding: u(1.6), background: 'linear-gradient(180deg,#fbf3e8,#fff)' }}
-                >
-                  <div style={{ fontSize: textSize(1.2), fontWeight: 600 }}>Características</div>
-                  <div
-                    style={{
-                      fontSize: textSize(0.95),
-                      color: '#7a6a58',
-                      marginTop: u(0.4),
-                      lineHeight: 1.4,
-                    }}
-                  >
-                    Elige el plan ideal para tu ritmo.
+              <div className="pp-cmp" role="table" aria-label="Comparación de planes">
+                <div className="pp-cmp-row pp-cmp-th" role="row">
+                  <div role="columnheader">
+                    <b>Características</b>
+                    <span>Elige el plan ideal para tu ritmo.</span>
                   </div>
+                  {compare.head.map((h, i) => (
+                    <div key={h} role="columnheader" className={i === 1 ? 'hot' : undefined}>
+                      <b>{h}</b>
+                      <span className="pp-cmp-price">{compare.prices[i]}</span>
+                    </div>
+                  ))}
                 </div>
-                {compare.head.map((h, i) => (
-                  <div
-                    key={h}
-                    style={{
-                      padding: u(1.6),
-                      borderLeft: '1px solid rgba(42,29,18,.08)',
-                      textAlign: 'center',
-                      background: 'linear-gradient(180deg,#fbf3e8,#fff)',
-                    }}
-                  >
-                    <div style={{ fontSize: textSize(1.1), fontWeight: 600 }}>{h}</div>
-                    <div
-                      style={{ fontSize: textSize(1.9), fontWeight: 600, letterSpacing: '-.02em' }}
-                    >
-                      {compare.prices[i]}
-                    </div>
-                  </div>
-                ))}
                 {compare.rows.map(([label, a, b, c]) => (
-                  <div key={label} style={{ display: 'contents' }}>
-                    <div
-                      style={{
-                        padding: u(1.4),
-                        display: 'flex',
-                        alignItems: 'center',
-                        borderTop: '1px solid rgba(42,29,18,.08)',
-                        fontSize: textSize(1.05),
-                      }}
-                    >
-                      {label}
-                    </div>
+                  <div key={label} className="pp-cmp-row" role="row">
+                    <div role="rowheader">{label}</div>
                     {[a, b, c].map((on, j) => (
-                      <div
-                        key={j}
-                        style={{
-                          padding: u(1.4),
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          borderTop: '1px solid rgba(42,29,18,.08)',
-                          borderLeft: '1px solid rgba(42,29,18,.08)',
-                        }}
-                      >
-                        <span
-                          style={{
-                            width: u(1.8),
-                            height: u(1.8),
-                            borderRadius: '50%',
-                            background: on ? '#e8782a' : '#e8e1d4',
-                            color: '#fff',
-                            display: 'grid',
-                            placeItems: 'center',
-                          }}
-                        >
-                          {on ? (
-                            <Icon name="check" size="60%" stroke={3} />
-                          ) : (
-                            <span style={{ fontSize: textSize(1) }} aria-label="No incluido">
-                              –
-                            </span>
-                          )}
-                        </span>
+                      <div key={j} role="cell" className={j === 1 ? 'hot' : undefined}>
+                        {on ? (
+                          <span className="pp-yes" aria-label="Incluido">
+                            <Icon name="check" size={12} stroke={3} />
+                          </span>
+                        ) : (
+                          <span className="pp-no" aria-label="No incluido">
+                            –
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>
                 ))}
               </div>
             </MobileScroll>
-          </Reveal>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      <ClosingBand
-        title={productoClosing.title}
-        accent={productoClosing.accent}
-        text={productoClosing.text}
-      />
+        {/* ---------- 8. Cierre ---------- */}
+        <section className="hs-close" aria-labelledby="pp-close-t">
+          <div className="hs-marquee" aria-hidden="true">
+            <span data-g="marquee-a">
+              Atiende · Agenda · Da seguimiento · Atiende · Agenda · Da seguimiento ·
+            </span>
+            <span data-g="marquee-b">
+              Cobra · Mide · Crece · Cobra · Mide · Crece · Cobra · Mide · Crece ·
+            </span>
+          </div>
+          <div className="hs-cta" data-g="cta">
+            <span className="hs-eyebrow">Diagnóstico gratis</span>
+            <h2 id="pp-close-t" className="hs-display">
+              {productoClosing.title} <em>{productoClosing.accent}</em>
+            </h2>
+            <p>{productoClosing.text}</p>
+            <Link href="/agendar" className="hs-btn big">
+              Agenda tu diagnóstico gratis <Icon name="arrow" size={20} stroke={2.2} />
+            </Link>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

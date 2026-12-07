@@ -13,3 +13,7 @@ playwright-report
 .env.*
 !.env.example
 /hero-check.cjs
+
+# Salidas de pruebas y capturas
+/reports
+/screenshots

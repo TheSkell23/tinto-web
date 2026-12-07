@@ -1,0 +1,573 @@
+/* /nosotros: secciones sobre el sistema de la portada (HomeSections.css), estética naranja vidrio:
+   malla durazno, tarjetas de vidrio blanco, acento naranja y texto en degradado. Solo añadidos y ajustes. */
+
+.nos {
+  overflow-x: clip;
+}
+/* inclinación más suave dentro de los tableros */
+.nos .hs-pin.tilt-l {
+  rotate: -2deg;
+}
+.nos .hs-pin.tilt-r {
+  rotate: 1.6deg;
+}
+
+/* Tarjetas: vidrio blanco, malla durazno o naranja */
+.nos .hs-service.t-cream {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+.nos .hs-service.t-mesh {
+  background: var(--mesh);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Número grande de fondo, casi transparente */
+.nos-val-big {
+  position: absolute;
+  z-index: -1;
+  right: -0.04em;
+  top: -0.12em;
+  font-size: clamp(150px, 13vw, 220px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: #fff;
+  opacity: 0.16;
+  pointer-events: none;
+}
+.nos-val:not(.t-orange) .nos-val-big,
+.nos-tm:not(.t-orange) .nos-val-big {
+  color: #f6c9a4;
+  opacity: 0.4;
+}
+.nos-val:not(.t-orange) .hs-service-n,
+.nos-tm:not(.t-orange) .hs-service-n {
+  color: var(--orange);
+  opacity: 1;
+}
+.nos-val:not(.t-orange) .hs-service-d,
+.nos-tm:not(.t-orange) .hs-service-d {
+  color: var(--body);
+  opacity: 1;
+}
+.nos .hs-service.t-orange .hs-service-n {
+  opacity: 0.75;
+}
+.nos .hs-service.t-orange .hs-service-d {
+  opacity: 0.92;
+}
+
+/* ================= 1. Valores ================= */
+.nos-values {
+  padding-top: clamp(48px, 5vw, 90px);
+}
+.nos-val {
+  isolation: isolate;
+  overflow: hidden;
+}
+.nos-val .hs-service-n {
+  margin-top: auto;
+}
+.nos-val .hs-service-t,
+.nos-val .hs-service-d {
+  margin: 0;
+}
+
+/* ================= 2. Quiénes somos ================= */
+.nos-story .hs-sticker::first-letter {
+  text-transform: uppercase;
+}
+.hs .nos-story-h {
+  font-size: clamp(38px, 5vw, 80px);
+}
+.nos-story-lead {
+  max-width: 40ch;
+  font-size: clamp(17px, 1.4vw, 22px);
+}
+.nos-story-lead strong {
+  color: var(--ink);
+  font-weight: 700;
+  background: linear-gradient(transparent 72%, rgba(255, 138, 61, 0.22) 72%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ================= 3. Hitos ================= */
+.nos-time {
+  position: relative;
+  padding: clamp(90px, 11vw, 170px) var(--gut) 0;
+  background: #fff;
+}
+.nos-tl-wrap {
+  position: relative;
+}
+.nos-tl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nos-tl-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 3px;
+  border-radius: 3px;
+  background: #f4e9de;
+  overflow: hidden;
+}
+.nos-tl-line i {
+  display: block;
+  width: 84%;
+  height: 100%;
+  background: linear-gradient(90deg, #e8782a, #ff8a3d 60%, #ff6f61);
+  transform-origin: 0 50%;
+}
+.nos-tl-item {
+  position: relative;
+  padding-top: 44px;
+}
+.nos-tl-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--orange);
+  box-shadow: 0 0 0 6px #fff;
+}
+.nos-tl-item.now .nos-tl-dot {
+  left: -8px;
+  top: -8px;
+  width: 37px;
+  height: 37px;
+  border: 0;
+  background: radial-gradient(circle, #ff7a5a 0 6px, #fff 7px 11px, #ffd2bd 12px);
+  box-shadow:
+    0 0 0 4px #fff,
+    0 8px 20px rgba(255, 111, 97, 0.35);
+}
+.nos-tl-year {
+  display: block;
+  font-size: clamp(56px, 6.4vw, 108px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px #f2b48a;
+}
+.nos-tl-item.now .nos-tl-year {
+  -webkit-text-stroke: 0;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hs .nos-tl-item h3 {
+  margin: 22px 0 0;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.nos-tl-item p {
+  margin: 12px 0 0;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.55;
+  color: var(--body);
+}
+.nos-land {
+  position: relative;
+  margin: clamp(20px, 2vw, 30px) calc(var(--gut) * -1) 0;
+  aspect-ratio: 3132 / 1100;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%);
+  mask-image: linear-gradient(180deg, transparent, #000 16%);
+}
+.nos-land-img {
+  position: absolute;
+  inset: 0 -6%;
+  mix-blend-mode: multiply;
+}
+/* el desierto se funde con la malla del equipo */
+.nos-land::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(0deg, #fff6ee, rgba(255, 246, 238, 0));
+}
+
+/* ================= 4. Equipo: banda de malla ================= */
+.nos-team {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(70px, 8vw, 130px) var(--gut) clamp(90px, 10vw, 160px);
+  background:
+    linear-gradient(180deg, #fff6ee, rgba(255, 246, 238, 0) 18%),
+    var(--mesh);
+}
+.nos-team > :not(.hs-mark) {
+  position: relative;
+  z-index: 1;
+}
+.nos-team .hs-photo {
+  border: 5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 30px 50px -30px rgba(190, 110, 50, 0.55);
+}
+.nos-team-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 22px);
+  align-items: start;
+}
+.nos-team-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vw, 22px);
+}
+.nos-team-col:nth-child(2) {
+  margin-top: clamp(40px, 6vw, 86px);
+}
+.nos-team-col:nth-child(3) {
+  margin-top: clamp(16px, 2.2vw, 32px);
+}
+.nos-tm {
+  min-height: clamp(280px, 24vw, 380px);
+  isolation: isolate;
+  overflow: hidden;
+}
+.nos-team-col:nth-child(2) .nos-tm {
+  min-height: clamp(420px, 52vw, 760px);
+}
+.nos-tm .hs-service-t,
+.nos-tm .hs-service-d {
+  margin: 0;
+}
+
+/* ================= 5. Conversación ================= */
+.nos-coffee {
+  position: relative;
+  padding: clamp(90px, 11vw, 170px) var(--gut) clamp(40px, 5vw, 80px);
+  text-align: center;
+  background: #fff;
+}
+.hs .nos-coffee .hs-display {
+  max-width: 16ch;
+  margin: 0 auto;
+  font-size: clamp(40px, 6vw, 96px);
+}
+.nos-coffee-img {
+  position: relative;
+  max-width: 1200px;
+  margin: clamp(30px, 4vw, 60px) auto 0;
+  aspect-ratio: 2750 / 1536;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, #000 78%, transparent);
+}
+
+/* ================= 6. Reseñas ================= */
+.nos-reviews {
+  margin: clamp(30px, 4vw, 70px) clamp(10px, 1.5vw, 24px) 0;
+  border-radius: calc(var(--r) * 2);
+}
+.nos-reviews .hs-quote footer span:last-child {
+  color: var(--body);
+}
+.nos-reviews .hs-quote.q1 footer span:last-child {
+  color: #fff;
+}
+.nos-reviews .hs-quote.q4 p {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nos-reviews .hs-quote.q0 p,
+.nos-reviews .hs-quote.q4 p {
+  font-size: clamp(24px, 2.3vw, 34px);
+}
+
+/* cifra con la etiqueta delante ("Desde 2024") */
+.nos-stat-pre .hs-stat-l {
+  order: -1;
+}
+.nos-stat-pre .hs-stat-l::first-letter {
+  text-transform: uppercase;
+}
+
+/* ================= Móvil / tablet ================= */
+@media (max-width: 899px) {
+  .nos-values {
+    padding-top: 56px;
+  }
+  .nos-val-big {
+    font-size: 130px;
+  }
+  .nos-time {
+    padding: 72px 20px 0;
+  }
+  .nos-tl {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-left: 34px;
+  }
+  .nos-tl-line {
+    left: 9px;
+    right: auto;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    height: auto;
+  }
+  .nos-tl-line i {
+    width: 100%;
+    height: 84%;
+    background: linear-gradient(180deg, #e8782a, #ff8a3d 60%, #ff6f61);
+    transform-origin: 50% 0;
+  }
+  .nos-tl-item {
+    padding-top: 0;
+  }
+  .nos-tl-dot {
+    left: -34px;
+    top: 8px;
+  }
+  .nos-tl-item.now .nos-tl-dot {
+    left: -42px;
+    top: 0;
+  }
+  .nos-tl-year {
+    font-size: 56px;
+    -webkit-text-stroke-width: 1.5px;
+  }
+  .hs .nos-tl-item h3 {
+    margin-top: 14px;
+  }
+  .nos-land {
+    margin: 24px -20px 0;
+    aspect-ratio: 4 / 3;
+  }
+  .nos-land-img {
+    inset: 0 -40%;
+  }
+  .nos-team {
+    padding: 64px 16px 56px;
+  }
+  .nos-team .hs-board-head {
+    padding: 0 4px;
+  }
+  .nos-team-board {
+    display: block;
+    columns: 2;
+    column-gap: 12px;
+  }
+  .nos-team-col {
+    display: contents;
+  }
+  .nos-team-board .hs-pin {
+    margin-bottom: 12px;
+  }
+  .nos-tm,
+  .nos-team-col:nth-child(2) .nos-tm {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+  .hs .nos-tm .hs-service-t {
+    font-size: clamp(15px, 4.2vw, 20px);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .nos-tm .hs-service-d {
+    font-size: 14px;
+  }
+  .nos-coffee {
+    padding: 72px 20px 24px;
+  }
+  .nos-reviews {
+    margin: 24px 10px 0;
+  }
+}
+@media (max-width: 380px) {
+  .nos-team-board {
+    columns: 1;
+  }
+}
+
+/* en el tablero de valores (fondo blanco) la marca no se ve, como en la portada */
+.nos-values .hs-mark {
+  display: none;
+}
+
+/* ================= Proporciones =================
+   Ritmo vertical de la portada, tableros con columnas del mismo alto y bandas contenidas.
+   Ancho del contenido: var(--gut) de HomeSections. */
+
+/* 1. Valores: sin alturas mínimas; en escritorio las columnas se estiran y una pieza por columna rellena */
+.nos-values {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+.nos .nos-val.h-m,
+.nos .nos-val.h-l {
+  min-height: clamp(230px, 18vw, 280px);
+}
+.nos .nos-val .nos-val-big {
+  font-size: clamp(130px, 11vw, 180px);
+}
+@media (min-width: 900px) {
+  .nos-values .hs-board {
+    align-items: stretch;
+  }
+  .nos-values .hs-col > .nos-val,
+  .nos-values .hs-col:nth-child(3) > .hs-photo {
+    flex: 1 1 auto;
+  }
+}
+
+/* 3. Hitos: menos aire arriba y entre título y línea; desierto con alto contenido */
+.nos-time {
+  padding-top: clamp(64px, 7vw, 112px);
+}
+.nos-time .nos-time-head {
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+.nos-tl-item {
+  padding-top: 36px;
+}
+.hs .nos-tl-item h3 {
+  margin-top: 16px;
+}
+.nos-land {
+  aspect-ratio: auto;
+  height: clamp(260px, calc(100vw * 1100 / 3132), 62vh);
+}
+
+/* 4. Equipo: columnas del mismo alto, las fotos rellenan; sin tarjetas altas vacías */
+.nos-team {
+  padding-top: clamp(40px, 4vw, 64px);
+  padding-bottom: clamp(56px, 6vw, 96px);
+}
+.nos-tm,
+.nos-team-col:nth-child(2) .nos-tm {
+  min-height: clamp(240px, 19vw, 290px);
+}
+.nos-tm .nos-val-big {
+  font-size: clamp(120px, 10vw, 170px);
+}
+@media (min-width: 900px) {
+  .nos-team-board {
+    align-items: stretch;
+  }
+  .nos-team-col > .hs-photo {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+/* 5. Conversación: foto completa (sin recortar cabezas) y como mucho ~66vh de alto */
+.nos-coffee {
+  padding-top: clamp(64px, 7vw, 112px);
+  padding-bottom: clamp(16px, 2vw, 32px);
+}
+.nos-coffee-img {
+  width: min(100%, 1100px, calc(66vh * 2750 / 1536));
+  max-width: none;
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+/* 6. Reseñas */
+.nos-reviews {
+  margin-top: clamp(16px, 2vw, 32px);
+}
+
+@media (max-width: 899px) {
+  .nos-values {
+    padding-top: 48px;
+  }
+  .nos .nos-val.h-m,
+  .nos .nos-val.h-l {
+    min-height: 0;
+  }
+  .nos-time {
+    padding-top: 56px;
+  }
+  .nos-land {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 60vh;
+  }
+  .nos-team {
+    padding: 40px 16px 44px;
+  }
+  .nos-tm,
+  .nos-team-col:nth-child(2) .nos-tm {
+    min-height: 0;
+  }
+  .nos-coffee {
+    padding: 56px 20px 16px;
+  }
+  .nos-coffee-img {
+    width: 100%;
+  }
+  .nos-reviews {
+    margin-top: 16px;
+  }
+}
+
+/* Móvil: tableros en rejilla de 2 con filas del mismo alto (las columnas sueltas dejaban huecos abajo) */
+@media (max-width: 899px) {
+  .nos-values .hs-board,
+  .nos-team-board {
+    display: grid;
+    columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+  .nos-values .hs-board .hs-pin,
+  .nos-team-board .hs-pin {
+    margin: 0;
+  }
+  .nos-values .hs-photo,
+  .nos-team-board .hs-photo {
+    aspect-ratio: auto !important;
+    min-height: 200px;
+  }
+  .nos-values .hs-stat {
+    justify-content: flex-end;
+  }
+  /* valores: naranja + foto, dos cifras, dos valores, foto + valor, cifra final a lo ancho */
+  .nos-values .hs-col:nth-child(1) > :nth-child(1) { order: 1; }
+  .nos-values .hs-col:nth-child(2) > :nth-child(1) { order: 2; }
+  .nos-values .hs-col:nth-child(1) > :nth-child(2) { order: 3; }
+  .nos-values .hs-col:nth-child(4) > :nth-child(1) { order: 4; }
+  .nos-values .hs-col:nth-child(2) > :nth-child(2) { order: 5; }
+  .nos-values .hs-col:nth-child(3) > :nth-child(1) { order: 6; }
+  .nos-values .hs-col:nth-child(3) > :nth-child(2) { order: 7; }
+  .nos-values .hs-col:nth-child(4) > :nth-child(2) { order: 8; }
+  .nos-values .hs-col:nth-child(4) > :nth-child(3) {
+    order: 9;
+    grid-column: span 2;
+  }
+  /* equipo: los tres equipos y sus fotos en pares */
+  .nos-team-col:nth-child(1) > :nth-child(1) { order: 1; }
+  .nos-team-col:nth-child(2) > :nth-child(2) { order: 2; }
+  .nos-team-col:nth-child(1) > :nth-child(2) { order: 3; }
+  .nos-team-col:nth-child(2) > :nth-child(1) { order: 4; }
+  .nos-team-col:nth-child(3) > :nth-child(1) { order: 5; }
+  .nos-team-col:nth-child(3) > :nth-child(2) { order: 6; }
+}

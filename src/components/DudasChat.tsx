@@ -18,12 +18,44 @@ const TYPING_MS = 700;
 const dot: CSSProperties = {
   flex: 'none',
   borderRadius: '50%',
-  background: 'var(--grad-primary)',
+  background: '#fff4e6',
+  border: '1px solid rgba(232,120,42,.25)',
   display: 'grid',
   placeItems: 'center',
-  color: '#fff',
-  fontWeight: 800,
 };
+
+/** Avatar del asistente: la flor de OLIVA (misma marca que la barra de navegación). */
+function BotMark({ size }: { size: string }) {
+  return (
+    <span aria-hidden="true" style={{ ...dot, width: size, height: size }}>
+      <svg viewBox="0 0 32 32" width="62%" height="62%">
+        <g transform="translate(16 16)" fill="#ff8a3d">
+          <ellipse rx="5" ry="9" transform="translate(0 -7)" />
+          <ellipse rx="5" ry="9" transform="rotate(90) translate(0 -7)" />
+          <ellipse rx="5" ry="9" transform="rotate(180) translate(0 -7)" />
+          <ellipse rx="5" ry="9" transform="rotate(270) translate(0 -7)" />
+          <circle r="4.5" fill="#ffd36e" />
+        </g>
+      </svg>
+    </span>
+  );
+}
+
+const ARROW = (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
 
 /** Chat del asistente + ideas de preguntas. `children` = tarjeta de contacto humano (columna derecha). */
 export function DudasChat({ children }: { children: ReactNode }) {
@@ -35,7 +67,8 @@ export function DudasChat({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const el = scroller.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    // al abrir no se baja: así se lee el saludo y las ideas para empezar
+    if (el && (chat.length > 1 || typing)) el.scrollTop = el.scrollHeight;
   }, [chat, typing]);
 
   async function ask(q: string) {
@@ -64,17 +97,16 @@ export function DudasChat({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className="rg"
+      className="rg dudas-grid"
       style={
         {
           '--c': 'minmax(0,1.7fr) minmax(0,1fr)',
           gap: u(2),
           alignItems: 'start',
-          paddingBottom: u(6.5),
         } as CSSProperties
       }
     >
-      <div className="cream chat" style={{ padding: 0, gap: 0, overflow: 'hidden', height: u(44) }}>
+      <div id="asistente" className="cream chat" style={{ padding: 0, gap: 0, overflow: 'hidden' }}>
         <div
           className="chat-heading"
           style={{
@@ -85,17 +117,7 @@ export function DudasChat({ children }: { children: ReactNode }) {
             borderBottom: '1px solid rgba(42,29,18,.08)',
           }}
         >
-          <span
-            style={{
-              ...dot,
-              width: u(2.8),
-              height: u(2.8),
-              fontSize: textSize(1.2),
-              boxShadow: '0 4px 10px rgba(255,120,60,.3)',
-            }}
-          >
-            o
-          </span>
+          <BotMark size={u(3)} />
           <div style={{ lineHeight: 1.25 }}>
             <div style={{ fontSize: textSize(1.25), fontWeight: 800 }}>Asistente de OLIVA IA</div>
             <div
@@ -155,25 +177,18 @@ export function DudasChat({ children }: { children: ReactNode }) {
                   justifyContent: me ? 'flex-end' : 'flex-start',
                 }}
               >
-                {!me && (
-                  <span
-                    aria-hidden="true"
-                    style={{ ...dot, width: u(2.4), height: u(2.4), fontSize: textSize(1) }}
-                  >
-                    o
-                  </span>
-                )}
+                {!me && <BotMark size={u(2.4)} />}
                 <div
                   style={{
                     maxWidth: 'var(--mobile-message-width, 70%)',
                     padding: u(1.1, 1.5),
                     borderRadius: me ? u(1.6, 1.6, 0.4, 1.6) : u(1.6, 1.6, 1.6, 0.4),
-                    background: me ? 'var(--grad-primary)' : '#fff',
+                    background: me ? 'var(--btn-dark)' : '#fff',
                     color: me ? '#fff' : '#2a1d12',
                     fontSize: textSize(1.1),
                     lineHeight: 1.5,
                     boxShadow: me
-                      ? '0 6px 14px rgba(232,120,42,.3)'
+                      ? '0 6px 14px rgba(30,18,8,.22)'
                       : '0 3px 10px rgba(80,50,20,.08)',
                     whiteSpace: 'pre-line',
                   }}
@@ -183,6 +198,19 @@ export function DudasChat({ children }: { children: ReactNode }) {
               </div>
             );
           })}
+          {chat.length === 1 && !typing && (
+            <div className="chat-starters" aria-label="Ideas para empezar">
+              <span>Prueba con una de estas</span>
+              <div>
+                {ideaQuestions.map((q) => (
+                  <button key={q} type="button" className="idea" onClick={() => void ask(q)}>
+                    {q}
+                    {ARROW}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {typing && (
             <div
               data-testid="typing"
@@ -190,12 +218,7 @@ export function DudasChat({ children }: { children: ReactNode }) {
               aria-label="El asistente está escribiendo"
               style={{ display: 'flex', alignItems: 'center', gap: u(0.9) }}
             >
-              <span
-                aria-hidden="true"
-                style={{ ...dot, width: u(2.4), height: u(2.4), fontSize: textSize(1) }}
-              >
-                o
-              </span>
+              <BotMark size={u(2.4)} />
               <div
                 style={{
                   padding: u(1.1, 1.5),
@@ -291,39 +314,7 @@ export function DudasChat({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: u(1.6) }}>
-        <div className="cream" style={{ padding: u(2) }}>
-          <div
-            style={{
-              fontSize: textSize(0.9),
-              fontWeight: 700,
-              letterSpacing: '.12em',
-              color: '#8a5a1f',
-            }}
-          >
-            PRUEBA PREGUNTANDO
-          </div>
-          {ideaQuestions.map((q) => (
-            <button
-              key={q}
-              type="button"
-              className="idea"
-              onClick={() => void ask(q)}
-              style={{
-                textAlign: 'left',
-                cursor: 'pointer',
-                padding: u(1, 1.2),
-                borderRadius: u(1.2),
-                background: 'rgba(255,255,255,.85)',
-                border: '1px solid rgba(240,222,200,.95)',
-                fontSize: textSize(1.05),
-                fontWeight: 600,
-              }}
-            >
-              {q}
-            </button>
-          ))}
-        </div>
+      <div className="dudas-side" style={{ display: 'flex', flexDirection: 'column', gap: u(1.6) }}>
         {children}
       </div>
     </div>

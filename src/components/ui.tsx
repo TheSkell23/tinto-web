@@ -62,17 +62,13 @@ export function GhostTitle({
   );
 }
 
-/* ---------- Título de sección con fantasma ---------- */
+/* ---------- Título de sección V2: eyebrow en pastilla + título grande con palabra en degradado ---------- */
 export function SectionTitle({
   ghost,
   title,
   sub,
-  variant = 'a',
-  ghostSize,
-  ghostTop,
   align = 'center',
   as: As = 'h2',
-  maxWidth,
   style,
 }: {
   ghost: string;
@@ -86,68 +82,36 @@ export function SectionTitle({
   maxWidth?: number;
   style?: CSSProperties;
 }) {
-  const a = variant === 'a';
-  const center = align === 'center';
   return (
-    <Reveal
-      style={{
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: u(a ? 0.8 : 1.4),
-        alignItems: center ? 'center' : 'flex-start',
-        textAlign: center ? 'center' : 'left',
-        ...(a && center ? { margin: `0 auto ${u(3.8)}`, maxWidth: u(48) } : {}),
-        ...(a && !center ? { marginBottom: u(3) } : {}),
-        ...style,
-      }}
-    >
-      <GhostTitle
-        size={ghostSize ?? (a ? 5.4 : 9)}
-        top={ghostTop ?? (a ? -3.6 : -6.3)}
-        align={align}
-      >
-        {ghost}
-      </GhostTitle>
-      <As
-        className="fz"
-        style={
-          {
-            ...k(a ? 3.4 : 3.6),
-            position: 'relative',
-            zIndex: 1,
-            margin: 0,
-            lineHeight: 1.06,
-            fontWeight: a ? 800 : 600,
-            letterSpacing: a ? '-.035em' : '-.025em',
-            textWrap: 'balance',
-            maxWidth: maxWidth ? u(maxWidth) : a ? undefined : u(54),
-          } as CSSProperties
-        }
-      >
-        {title}
-      </As>
-      {sub && (
-        <p
-          style={{
-            margin: 0,
-            fontSize: textSize(1.2),
-            lineHeight: 1.5,
-            color: '#7a6a58',
-            maxWidth: a ? undefined : u(42),
-            position: 'relative',
-            zIndex: 1,
-          }}
-        >
-          {sub}
-        </p>
-      )}
+    <Reveal className={`v2-head${align === 'left' ? ' v2-head-l' : ''}`} style={style}>
+      <span className="v2-eyebrow">{ghost}</span>
+      <As className="v2-h2">{title}</As>
+      {sub && <p className="v2-lead">{sub}</p>}
     </Reveal>
   );
 }
 
+/** Palabra destacada en texto degradado naranja-coral (V2). */
 export const Accent = ({ children }: { children: ReactNode }) => (
-  <span style={{ color: '#e8782a' }}>{children}</span>
+  <span className="v2-acc">{children}</span>
+);
+
+/** Flecha de los botones V2. */
+export const V2Arrow = () => (
+  <svg
+    className="v2-arrow"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
 );
 
 /* ---------- Tarjeta crema ---------- */
@@ -263,7 +227,7 @@ export function GlassChip({
   );
 }
 
-/* ---------- Tarjeta de cierre ---------- */
+/* ---------- Tarjeta de cierre V2: malla durazno, "oliva" gigante y botón naranja ---------- */
 export function ClosingCard({
   title,
   accent,
@@ -271,6 +235,7 @@ export function ClosingCard({
   cta = 'Agenda tu diagnóstico gratis',
   href = '/agendar',
   rows,
+  eyebrow = 'Diagnóstico gratis',
 }: {
   title: ReactNode;
   accent?: ReactNode;
@@ -278,58 +243,22 @@ export function ClosingCard({
   cta?: string;
   href?: string;
   rows?: boolean;
+  eyebrow?: string;
 }) {
   return (
-    <Reveal
-      style={{
-        position: 'relative',
-        overflow: 'hidden',
-        borderRadius: u(3),
-        padding: u(4.4),
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: u(1.4),
-        textAlign: 'center',
-        marginBottom: rows ? 0 : u(8),
-        background:
-          'radial-gradient(55% 90% at 8% 15%,rgba(249,201,160,.75),transparent 70%),radial-gradient(45% 80% at 95% 90%,rgba(255,157,134,.5),transparent 70%),linear-gradient(135deg,#fff4e6,#ffe8d2)',
-        border: '1px solid rgba(255,255,255,.9)',
-        boxShadow: `0 ${u(1.4)} ${u(3.4)} rgba(240,150,80,.22),inset 0 1px 0 #fff`,
-      }}
-    >
-      <h2
-        className="fz"
-        style={
-          {
-            ...k(3.4),
-            margin: 0,
-            lineHeight: 1.06,
-            fontWeight: 800,
-            letterSpacing: '-.035em',
-            maxWidth: u(40),
-            textWrap: 'balance',
-          } as CSSProperties
-        }
-      >
+    <Reveal className={`v2-close${rows ? ' v2-close-rows' : ''}`}>
+      <span className="v2-mark" aria-hidden="true">
+        oliva
+      </span>
+      <span className="v2-eyebrow">{eyebrow}</span>
+      <h2 className="v2-h2">
         {title} {accent && <Accent>{accent}</Accent>}
       </h2>
-      {text && (
-        <p
-          style={{
-            margin: 0,
-            fontSize: textSize(1.2),
-            color: '#7a6a58',
-            maxWidth: u(34),
-            lineHeight: 1.5,
-          }}
-        >
-          {text}
-        </p>
-      )}
-      <Button href={href} style={{ marginTop: u(0.6) }}>
+      {text && <p className="v2-lead">{text}</p>}
+      <Link href={href} className="v2-btn v2-btn-big">
         {cta}
-      </Button>
+        <V2Arrow />
+      </Link>
     </Reveal>
   );
 }

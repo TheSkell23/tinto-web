@@ -1,11 +1,10 @@
 import { HomeHero } from '@/components/HomeHero';
+import { CountUp } from '@/components/CountUp';
+import { HomeMotion } from '@/components/HomeMotion';
+import { Icon } from '@/components/Icons';
 import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
-import { CountUp } from '@/components/CountUp';
-import { Icon } from '@/components/Icons';
-import { Accent, Button, CreamCard, GhostTitle, Reveal, SectionTitle } from '@/components/ui';
 import {
   homeBanner,
   homeFor,
@@ -16,829 +15,385 @@ import {
   homeSteps,
   homeWork,
 } from '@/content/home';
-import { textSize, k, u } from '@/lib/u';
+import '@/components/HomeSections.css';
 
-const mini: CSSProperties = {
-  width: '100%',
-  marginTop: u(1),
-  textAlign: 'left',
-  minHeight: u(15),
-  boxSizing: 'border-box',
-  borderRadius: u(1.6),
-  padding: u(1.6),
-  gap: 0,
-};
-const row: CSSProperties = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  padding: `${u(0.8)} 0`,
-  borderBottom: '1px solid rgba(42,29,18,.07)',
-  fontSize: textSize(1.05),
-};
-const chipOff: CSSProperties = {
-  padding: u(0.6, 1.2),
-  borderRadius: 99,
-  fontSize: textSize(0.95),
-  fontWeight: 700,
-  border: '1px solid rgba(138,90,31,.22)',
-  background: 'rgba(255,255,255,.85)',
-  color: '#5a4a3a',
-};
+export const metadata = pageMetadata('/');
 
-function Check() {
+const steps = [
+  {
+    n: '01',
+    t: 'Diagnóstico gratis',
+    d: 'Llamada de 30 min: te decimos qué automatizar primero.',
+    mock: (
+      <>
+        <b>Tu diagnóstico</b>
+        <span className="hs-field">Llamada de 30 min</span>
+        <span className="hs-field muted">Gratis y sin compromiso</span>
+        <span className="hs-fake-btn">Agendar</span>
+      </>
+    ),
+  },
+  {
+    n: '02',
+    t: 'Implementación',
+    d: 'Conectamos la IA a tu WhatsApp, correo y calendario.',
+    mock: (
+      <>
+        <b>Pregunta de la IA</b>
+        <span className="hs-chips">
+          <i className="on">Hoy</i>
+          <i>Mañana</i>
+          <i>Esta semana</i>
+        </span>
+        <span className="hs-line">
+          ¿Qué día te queda mejor? <em>Activa</em>
+        </span>
+        <span className="hs-line">
+          Lead calificado <em>84 / 100</em>
+        </span>
+      </>
+    ),
+  },
+  {
+    n: '03',
+    t: 'Acompañamiento',
+    d: 'Medimos resultados y la ajustamos cada mes.',
+    mock: (
+      <>
+        <b>Tu panel</b>
+        <span className="hs-line">
+          Respondió a Laura <em>✓</em>
+        </span>
+        <span className="hs-line">
+          Agendó cita con Pedro <em>✓</em>
+        </span>
+        <span className="hs-line">
+          Horas ahorradas <em>18 h</em>
+        </span>
+        <span className="hs-meter">
+          <i data-g="meter" />
+        </span>
+      </>
+    ),
+  },
+];
+
+/* Tablero de servicios: servicios, fotos y cifras mezclados en columnas tipo Pinterest. */
+type Pin =
+  | { kind: 'service'; i: number; tone: 'cream' | 'ink' | 'orange' | 'olive'; h: 's' | 'm' | 'l' }
+  | { kind: 'photo'; src: string; alt: string; ratio: string; tag: string }
+  | { kind: 'stat'; i: number };
+
+const board: Pin[] = [
+  { kind: 'service', i: 0, tone: 'orange', h: 'l' },
+  {
+    kind: 'photo',
+    src: '/images/foto-soporte.png',
+    alt: 'Persona atendiendo clientes',
+    ratio: '3/4',
+    tag: 'Atención',
+  },
+  { kind: 'stat', i: 0 },
+  {
+    kind: 'photo',
+    src: '/images/cafecito-conversacion.jpg',
+    alt: 'Conversación con un cliente',
+    ratio: '4/3',
+    tag: 'Conversaciones',
+  },
+  { kind: 'service', i: 1, tone: 'cream', h: 'm' },
+  { kind: 'stat', i: 1 },
+  { kind: 'service', i: 2, tone: 'olive', h: 'm' },
+  {
+    kind: 'photo',
+    src: '/images/foto-oficina.png',
+    alt: 'Oficina trabajando con la IA',
+    ratio: '3/4.4',
+    tag: 'Equipo',
+  },
+  { kind: 'stat', i: 2 },
+  {
+    kind: 'photo',
+    src: '/images/hero-inicio.jpg',
+    alt: 'Escritorio de un negocio trabajando con la IA',
+    ratio: '1/1',
+    tag: 'Resultados',
+  },
+  { kind: 'service', i: 3, tone: 'ink', h: 'l' },
+  { kind: 'stat', i: 3 },
+];
+
+function PinCard({ pin }: { pin: Pin }) {
+  if (pin.kind === 'photo') {
+    return (
+      <figure className="hs-pin hs-photo" data-g="pin" style={{ aspectRatio: pin.ratio }}>
+        <Image src={pin.src} alt={pin.alt} fill sizes="(max-width: 899px) 50vw, 25vw" />
+        <figcaption>{pin.tag}</figcaption>
+      </figure>
+    );
+  }
+  if (pin.kind === 'stat') {
+    const s = homeStats[pin.i];
+    return (
+      <div className="hs-pin hs-stat" data-g="pin">
+        <span className="hs-stat-n">
+          <CountUp value={s.value} />
+        </span>
+        <span className="hs-stat-l">{s.label}</span>
+      </div>
+    );
+  }
+  const m = homeModules.items[pin.i];
   return (
-    <span
-      style={{
-        flex: 'none',
-        width: u(1.8),
-        height: u(1.8),
-        borderRadius: '50%',
-        background: 'var(--grad-primary)',
-        color: '#fff',
-        display: 'grid',
-        placeItems: 'center',
-      }}
+    <Link
+      href="/producto?go=Elige%20tu%20servicio"
+      className={`hs-pin hs-service t-${pin.tone} h-${pin.h}`}
+      data-g="pin"
     >
-      <Icon name="check" size="55%" stroke={3} />
-    </span>
+      <span className="hs-service-ico">
+        <Icon name={m.icon} size={22} stroke={1.8} />
+      </span>
+      <span className="hs-service-n">0{pin.i + 1}</span>
+      <span className="hs-service-t">{m.title}</span>
+      <span className="hs-service-d">{m.text}</span>
+      <span className="hs-service-go">
+        Ver servicio <Icon name="arrow" size={16} stroke={2.2} />
+      </span>
+    </Link>
   );
 }
 
-export const metadata = pageMetadata('/');
+/* Muro de voces: reseñas y preguntas mezcladas. */
+const wall = [
+  { kind: 'review' as const, i: 0 },
+  { kind: 'q' as const, i: 0 },
+  { kind: 'photo' as const },
+  { kind: 'review' as const, i: 1 },
+  { kind: 'q' as const, i: 1 },
+  { kind: 'review' as const, i: 2 },
+  { kind: 'q' as const, i: 2 },
+];
 
 export default function HomePage() {
   return (
     <>
-      {/* ---------- Hero ---------- */}
       <HomeHero />
 
-      <section
-        aria-label="Cómo funciona OLIVA IA"
-        className="cq"
-        style={{
-          position: 'relative',
-          zIndex: 2,
-          background: '#fff',
-          padding: `${u(6)} 0 0`,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: u(4),
-        }}
-      >
-        {/* ---------- Tres pasos ---------- */}
-        <div
-          className="cq-pad"
-          style={{
-            padding: `${u(3)} ${u(10)} ${u(6.5)}`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(4),
-          }}
-        >
-          <SectionTitle
-            variant="b"
-            ghost={homeSteps.ghost}
-            title={homeSteps.title}
-            sub={homeSteps.sub}
-            as="h2"
-          />
-          <div
-            className="rg steps"
-            style={{ '--c': 'repeat(3,1fr)', position: 'relative', gap: u(2.4) } as CSSProperties}
-          >
-            <div
-              className="steps-line"
-              style={{
-                position: 'absolute',
-                top: u(1.7),
-                left: '16%',
-                right: '16%',
-                borderTop: '1px dashed rgba(42,29,18,.25)',
-              }}
-            />
-            {[
-              {
-                n: 1,
-                t: 'Diagnóstico gratis',
-                d: 'Llamada de 30 min: te decimos qué automatizar primero.',
-              },
-              {
-                n: 2,
-                t: 'Implementación',
-                d: 'Conectamos la IA a tu WhatsApp, correo y calendario.',
-              },
-              {
-                n: 3,
-                t: 'Acompañamiento',
-                d: 'Medimos resultados y la ajustamos cada mes.',
-              },
-            ].map((s, i) => (
-              <Reveal
-                key={s.n}
-                delay={i * 90}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: u(1.2),
-                  textAlign: 'center',
-                }}
-              >
-                <span
-                  style={{
-                    width: u(3.4),
-                    height: u(3.4),
-                    borderRadius: '50%',
-                    background: '#fff',
-                    border: '1px solid rgba(42,29,18,.15)',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontSize: textSize(1.2),
-                    position: 'relative',
-                    zIndex: 1,
-                  }}
-                >
-                  {s.n}
-                </span>
-                <div style={{ fontSize: textSize(1.6), fontWeight: 600 }}>{s.t}</div>
-                <div
-                  style={{
-                    fontSize: textSize(1.1),
-                    color: '#7a6a58',
-                    lineHeight: 1.5,
-                    maxWidth: u(20),
-                  }}
-                >
-                  {s.d}
-                </div>
-                <div className="cream soft" style={mini}>
-                  {s.n === 1 && (
-                    <>
-                      <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(1) }}>
-                        Tu diagnóstico
-                      </div>
-                      <div
-                        style={{
-                          padding: u(0.9, 1.1),
-                          borderRadius: u(0.8),
-                          background: '#f7f3ec',
-                          fontSize: textSize(1.05),
-                          marginBottom: u(0.8),
-                        }}
-                      >
-                        Llamada de 30 min
-                      </div>
-                      <div
-                        style={{
-                          padding: u(0.9, 1.1),
-                          borderRadius: u(0.8),
-                          background: '#f7f3ec',
-                          fontSize: textSize(1.05),
-                          marginBottom: u(1.2),
-                          color: '#7a6a58',
-                        }}
-                      >
-                        Gratis y sin compromiso
-                      </div>
-                      <div
-                        style={{
-                          textAlign: 'center',
-                          padding: u(1),
-                          borderRadius: u(0.8),
-                          background: 'var(--grad-dark)',
-                          boxShadow:
-                            'inset 0 1px 0 rgba(255,255,255,.28),0 6px 14px rgba(42,29,18,.25)',
-                          color: '#fff',
-                          fontSize: textSize(1.1),
-                          fontWeight: 600,
-                        }}
-                      >
-                        Agendar
-                      </div>
-                    </>
-                  )}
-                  {s.n === 2 && (
-                    <>
-                      <div style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(1) }}>
-                        Pregunta de la IA
-                      </div>
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexWrap: 'wrap',
-                          gap: u(0.7),
-                          marginBottom: u(1.4),
-                        }}
-                      >
-                        <span
-                          style={{
-                            ...chipOff,
-                            border: '1px solid #ff8a3d',
-                            background: 'var(--grad-primary)',
-                            color: '#fff',
-                            boxShadow: '0 4px 10px rgba(232,120,42,.3)',
-                          }}
-                        >
-                          Hoy
-                        </span>
-                        {['Mañana', 'Esta semana', 'Otro día'].map((c) => (
-                          <span key={c} style={chipOff}>
-                            {c}
-                          </span>
-                        ))}
-                      </div>
-                      <div style={row}>
-                        <span>¿Qué día te queda mejor?</span>
-                        <span style={{ color: '#7a6a58' }}>Activa</span>
-                      </div>
-                      <div style={row}>
-                        <span>Lead calificado</span>
-                        <span style={{ color: '#7a6a58' }}>84 / 100</span>
-                      </div>
-                    </>
-                  )}
-                  {s.n === 3 && (
-                    <>
-                      <div
-                        style={{ fontSize: textSize(1.2), fontWeight: 600, marginBottom: u(0.6) }}
-                      >
-                        Tu panel
-                      </div>
-                      <div style={row}>
-                        <span>Respondió a Laura</span>
-                        <Icon name="check" size={u(1.2)} style={{ color: '#7a6a58' }} />
-                      </div>
-                      <div style={row}>
-                        <span>Agendó cita con Pedro</span>
-                        <Icon name="check" size={u(1.2)} style={{ color: '#7a6a58' }} />
-                      </div>
-                      <div style={row}>
-                        <span>Horas ahorradas</span>
-                        <span style={{ color: '#7a6a58' }}>18 h</span>
-                      </div>
-                      <div
-                        style={{
-                          marginTop: u(1),
-                          height: u(0.6),
-                          borderRadius: 99,
-                          background: '#efe8db',
-                        }}
-                      >
-                        <div
-                          className="bar-x"
-                          style={{
-                            width: '68%',
-                            height: '100%',
-                            borderRadius: 99,
-                            background: 'linear-gradient(90deg,#ff8a5c,#ffb48a)',
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </Reveal>
-            ))}
+      <div className="hs" data-home-sections>
+        <HomeMotion />
+
+        {/* ---------- 1. Tres pasos: panel fijo con recorrido horizontal ---------- */}
+        <section className="hs-steps" aria-labelledby="hs-steps-t" data-g="steps">
+          <div className="hs-steps-head">
+            <span className="hs-eyebrow">{homeSteps.ghost}</span>
+            <h2 id="hs-steps-t" className="hs-h2" data-g="split">
+              {homeSteps.title}
+            </h2>
+            <p className="hs-lead">{homeSteps.sub}</p>
+            <span className="hs-progress" aria-hidden="true">
+              <i data-g="steps-bar" />
+            </span>
           </div>
-        </div>
-
-        {/* ---------- Imagen "Todo lo que te imaginas" ---------- */}
-        <div
-          className="banner-wrap"
-          style={{
-            position: 'relative',
-            // el verde del borde inferior de la foto se prolonga debajo para que las esquinas curvas del bloque blanco no dejen un corte seco
-            background:
-              'linear-gradient(90deg,#1a2717,#1e2b19 25%,#212f1b 50%,#212f1b 75%,#1a2717)',
-            paddingBottom: u(7),
-            marginTop: u(2),
-            overflow: 'hidden',
-          }}
-        >
-          <Image
-            src="/images/colinas-escritorio.jpg"
-            alt={homeBanner.alt}
-            width={2712}
-            height={1536}
-            sizes="100vw"
-            className="banner-img"
-            style={{
-              width: '100%',
-              height: 'auto',
-              display: 'block',
-              WebkitMaskImage: 'linear-gradient(#000 90%, transparent)',
-              maskImage: 'linear-gradient(#000 90%, transparent)',
-            }}
-          />
-          <Image
-            className="bird"
-            src="/images/pajaros.png"
-            alt=""
-            width={417}
-            height={282}
-            sizes="19vw"
-            style={
-              {
-                position: 'absolute',
-                right: '9%',
-                top: '21%',
-                width: u(19),
-                height: 'auto',
-                opacity: 0.9,
-                pointerEvents: 'none',
-                '--bd': '5200ms',
-                '--bx': '12px',
-              } as CSSProperties
-            }
-          />
-          <Image
-            className="bird"
-            src="/images/pajaros.png"
-            alt=""
-            width={417}
-            height={282}
-            sizes="9vw"
-            style={
-              {
-                position: 'absolute',
-                left: '8%',
-                top: '30%',
-                width: u(9),
-                height: 'auto',
-                opacity: 0.7,
-                transform: 'scaleX(-1)',
-                pointerEvents: 'none',
-                '--bd': '6100ms',
-                '--bx': '-10px',
-              } as CSSProperties
-            }
-          />
-          <div
-            className="banner-text"
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              top: `calc(5% + ${u(3)})`,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: u(1),
-              textAlign: 'center',
-              padding: u(0, 4),
-            }}
-          >
-            <GhostTitle size={9} top={-6.2} style={{ maxWidth: '100%' }}>
-              {homeBanner.ghost}
-            </GhostTitle>
-            <Reveal
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: u(1) }}
-            >
-              <h2
-                className="fz"
-                style={
-                  {
-                    ...k(4.2),
-                    margin: 0,
-                    lineHeight: 1.06,
-                    letterSpacing: '-.025em',
-                    fontWeight: 600,
-                    maxWidth: u(88),
-                    color: '#2a1d12',
-                    textShadow: '0 0 2cqw #fff,0 0 1cqw #fff',
-                    position: 'relative',
-                    zIndex: 1,
-                  } as CSSProperties
-                }
-              >
-                {homeBanner.title}{' '}
-                <em style={{ fontStyle: 'normal', fontWeight: 800, color: '#e8782a' }}>
-                  {homeBanner.accent}
-                </em>
-              </h2>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: textSize(1.25),
-                  lineHeight: 1.5,
-                  color: '#6b5a48',
-                  maxWidth: u(60),
-                  textShadow: '0 0 1.4cqw #fff,0 0 .6cqw #fff',
-                  position: 'relative',
-                  zIndex: 1,
-                }}
-              >
-                {homeBanner.sub}
-              </p>
-            </Reveal>
-          </div>
-        </div>
-
-        {/* ---------- Módulos ---------- */}
-        <div
-          className="sheet cq-pad"
-          style={{ marginTop: u(-12), padding: `${u(14)} ${u(10)} ${u(6.5)}` }}
-        >
-          <SectionTitle
-            ghost={homeModules.ghost}
-            title={homeModules.title}
-            sub={homeModules.sub}
-            as="h2"
-          />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(4,1fr)', '--m': 1, gap: u(1.6) } as CSSProperties}
-          >
-            {homeModules.items.map((m, i) => (
-              <CreamCard
-                key={m.title}
-                href="/producto?go=Elige%20tu%20servicio"
-                lift
-                delay={i * 70}
-              >
-                <span className="ico">
-                  <Icon name={m.icon} size={u(1.9)} stroke={1.8} style={{ color: '#fff' }} />
-                </span>
-                <div style={{ fontSize: textSize(1.5), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {m.title}
-                </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {m.text}
-                </div>
-                <span
-                  style={{
-                    marginTop: 'auto',
-                    fontSize: textSize(1),
-                    fontWeight: 700,
-                    color: '#e8782a',
-                  }}
-                >
-                  Ver servicio →
-                </span>
-              </CreamCard>
-            ))}
-          </div>
-        </div>
-
-        {/* ---------- Cifras ---------- */}
-        <div className="cq-pad" style={{ padding: `${u(1.5)} ${u(10)} ${u(6.5)}` }}>
-          <Reveal>
-            <div
-              className="cream rg"
-              style={
-                {
-                  '--c': 'repeat(4,1fr)',
-                  '--m': 2,
-                  padding: u(3.4, 4),
-                  gap: u(2),
-                  background:
-                    'radial-gradient(55% 90% at 8% 15%,rgba(249,201,160,.55),transparent 70%),linear-gradient(135deg,#fff4e6,#ffe8d2)',
-                } as CSSProperties
-              }
-            >
-              {homeStats.map((s, i) => (
-                <div
-                  key={s.value}
-                  className={i ? 'stat-b' : ''}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: u(0.5),
-                    ...(i
-                      ? { borderLeft: '1px solid rgba(138,90,31,.18)', paddingLeft: u(2) }
-                      : {}),
-                  }}
-                >
-                  <div
-                    className="fz"
-                    style={
-                      {
-                        ...k(4),
-                        fontWeight: 800,
-                        letterSpacing: '-.04em',
-                        lineHeight: 1,
-                        color: '#e8782a',
-                      } as CSSProperties
-                    }
-                  >
-                    <CountUp value={s.value} />
-                  </div>
-                  <div style={{ fontSize: textSize(1.1), color: '#7a6a58' }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-
-        {/* ---------- Para quién es ---------- */}
-        <div className="cq-pad" style={{ padding: `${u(1.5)} ${u(10)} ${u(6.5)}` }}>
-          <div
-            className="rg"
-            style={{ '--c': '1fr 1fr', gap: u(4), alignItems: 'center' } as CSSProperties}
-          >
-            <Reveal variant="left">
-              <Image
-                src="/images/foto-corredora.png"
-                alt={homeFor.alt}
-                width={896}
-                height={1200}
-                sizes="(max-width: 899px) 100vw, 42vw"
-                style={{
-                  width: '100%',
-                  aspectRatio: '4/4.2',
-                  objectFit: 'cover',
-                  objectPosition: '50% 60%',
-                  display: 'block',
-                  borderRadius: u(2.8),
-                  boxShadow: `0 ${u(1.4)} ${u(3.4)} rgba(60,40,20,.16)`,
-                  height: 'auto',
-                }}
-              />
-            </Reveal>
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: u(1.4),
-                position: 'relative',
-              }}
-            >
-              <GhostTitle size={5.4} top={-4.2} align="left">
-                {homeFor.ghost}
-              </GhostTitle>
-              <Reveal
-                variant="right"
-                style={{ display: 'flex', flexDirection: 'column', gap: u(1.4) }}
-              >
-                <h2
-                  className="fz"
-                  style={
-                    {
-                      ...k(3.4),
-                      position: 'relative',
-                      zIndex: 1,
-                      margin: 0,
-                      lineHeight: 1.06,
-                      fontWeight: 800,
-                      letterSpacing: '-.035em',
-                      textWrap: 'balance',
-                    } as CSSProperties
-                  }
-                >
-                  {homeFor.title} <Accent>{homeFor.accent}</Accent>
-                </h2>
-                <p
-                  style={{ margin: 0, fontSize: textSize(1.2), lineHeight: 1.55, color: '#7a6a58' }}
-                >
-                  {homeFor.text}
-                </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: u(0.9) }}>
-                  {homeFor.checks.map((c) => (
-                    <div
-                      key={c}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: u(1),
-                        fontSize: textSize(1.15),
-                        fontWeight: 600,
-                      }}
-                    >
-                      <Check />
-                      {c}
-                    </div>
-                  ))}
-                </div>
-                <div
-                  style={{
-                    display: 'flex',
-                    gap: u(1.4),
-                    alignItems: 'center',
-                    marginTop: u(0.6),
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <Button href="/soluciones">Ver soluciones</Button>
-                  <Link href="/agendar" className="link-brand" style={{ fontSize: textSize(1.05) }}>
-                    Diagnóstico gratis →
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-
-        {/* ---------- Reseñas ---------- */}
-        <div className="cq-pad" style={{ padding: `${u(1.5)} ${u(10)} ${u(6.5)}` }}>
-          <SectionTitle ghost={homeReviews.ghost} title={homeReviews.title} as="h2" />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(3,1fr)', gap: u(1.6) } as CSSProperties}
-          >
-            {homeReviews.items.map((r, i) => (
-              <CreamCard key={r.org} delay={i * 80} style={{ gap: u(1.4) }}>
-                <div
-                  style={{ color: '#e8782a', fontSize: textSize(1.3), letterSpacing: '.2em' }}
-                  aria-label="5 de 5 estrellas"
-                >
-                  ★★★★★
-                </div>
-                <div
-                  style={{
-                    fontSize: textSize(1.35),
-                    lineHeight: 1.45,
-                    fontWeight: 600,
-                    letterSpacing: '-.01em',
-                  }}
-                >
-                  {r.quote}
-                </div>
-                <div
-                  style={{ display: 'flex', alignItems: 'center', gap: u(0.9), marginTop: 'auto' }}
-                >
-                  <span
-                    style={{
-                      flex: 'none',
-                      width: u(2.8),
-                      height: u(2.8),
-                      borderRadius: '50%',
-                      background: 'linear-gradient(135deg,#ffd2b0,#ff9d86)',
-                      display: 'grid',
-                      placeItems: 'center',
-                      color: '#fff',
-                      fontWeight: 800,
-                      fontSize: textSize(1.1),
-                    }}
-                  >
-                    {r.initial}
+          <div className="hs-steps-clip">
+            <ol className="hs-steps-track" data-g="steps-track">
+              {steps.map((s) => (
+                <li key={s.n} className="hs-step" data-g="step">
+                  <span className="hs-step-n" aria-hidden="true">
+                    {s.n}
                   </span>
-                  <div style={{ lineHeight: 1.25 }}>
-                    <div style={{ fontSize: textSize(1), fontWeight: 800 }}>{r.role}</div>
-                    <div style={{ fontSize: textSize(0.9), color: '#7a6a58' }}>{r.org}</div>
+                  <div className="hs-step-copy">
+                    <h3>{s.t}</h3>
+                    <p>{s.d}</p>
                   </div>
-                </div>
-              </CreamCard>
-            ))}
+                  <div className="hs-mock" aria-hidden="true">
+                    {s.mock}
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
+        </section>
 
-        {/* ---------- Preguntas rápidas ---------- */}
-        <div className="cq-pad" style={{ padding: `${u(1.5)} ${u(10)} ${u(6.5)}` }}>
-          <SectionTitle ghost={homeQuick.ghost} title={homeQuick.title} as="h2" />
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(3,1fr)', gap: u(1.6) } as CSSProperties}
-          >
-            {homeQuick.items.map((q, i) => (
-              <CreamCard key={q.q} delay={i * 80} style={{ gap: u(0.9) }}>
-                <h3
-                  style={{
-                    margin: 0,
-                    fontSize: textSize(1.35),
-                    fontWeight: 800,
-                    letterSpacing: '-.02em',
-                  }}
-                >
-                  {q.q}
-                </h3>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.55, color: '#7a6a58' }}>
-                  {q.a}
-                </div>
-              </CreamCard>
+        {/* ---------- 2. Paisaje con parallax ---------- */}
+        <section className="hs-banner" aria-labelledby="hs-banner-t" data-g="banner">
+          <div className="hs-banner-media" data-g="banner-img">
+            <Image
+              src="/images/colinas-escritorio.jpg"
+              alt={homeBanner.alt}
+              fill
+              sizes="100vw"
+              style={{ objectFit: 'cover', objectPosition: '50% 70%' }}
+            />
+          </div>
+          <div className="hs-banner-copy">
+            <h2 id="hs-banner-t" className="hs-display" data-g="words">
+              {homeBanner.title} <em>{homeBanner.accent}</em>
+            </h2>
+            <p>{homeBanner.sub}</p>
+          </div>
+        </section>
+
+        {/* ---------- 3. Tablero de servicios ---------- */}
+        <section className="hs-board-wrap" aria-labelledby="hs-board-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head">
+            <div>
+              <span className="hs-eyebrow">{homeModules.ghost}</span>
+              <h2 id="hs-board-t" className="hs-h2" data-g="split">
+                {homeModules.title}
+              </h2>
+            </div>
+            <p className="hs-lead">{homeModules.sub}</p>
+          </header>
+          <div className="hs-board" data-g="board">
+            {[0, 1, 2, 3].map((col) => (
+              <div className="hs-col" data-g="col" key={col}>
+                {board
+                  .filter((_, i) => i % 4 === col)
+                  .map((pin, i) => (
+                    <PinCard key={i} pin={pin} />
+                  ))}
+              </div>
             ))}
           </div>
-          <Reveal style={{ textAlign: 'center', marginTop: u(2.4) }}>
-            <Link href="/dudas" className="link-brand" style={{ fontSize: textSize(1.1) }}>
+        </section>
+
+        {/* ---------- 4. Para quién es ---------- */}
+        <section className="hs-for" aria-labelledby="hs-for-t" data-g="for">
+          <div className="hs-for-photo" data-g="for-photo">
+            <Image
+              src="/images/foto-corredora.png"
+              alt={homeFor.alt}
+              fill
+              sizes="(max-width: 899px) 100vw, 45vw"
+              style={{ objectFit: 'cover', objectPosition: '50% 60%' }}
+            />
+            <span className="hs-sticker">
+              <b>84</b>/100 lead listo
+            </span>
+          </div>
+          <div className="hs-for-copy">
+            <span className="hs-eyebrow">{homeFor.ghost}</span>
+            <h2 id="hs-for-t" className="hs-h2" data-g="split">
+              {homeFor.title} <em>{homeFor.accent}</em>
+            </h2>
+            <p className="hs-lead">{homeFor.text}</p>
+            <ul className="hs-checks">
+              {homeFor.checks.map((c) => (
+                <li key={c} data-g="check">
+                  <span aria-hidden="true">
+                    <Icon name="check" size={14} stroke={3} />
+                  </span>
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <div className="hs-actions">
+              <Link href="/soluciones" className="hs-btn">
+                Ver soluciones <Icon name="arrow" size={18} stroke={2.2} />
+              </Link>
+              <Link href="/agendar" className="hs-link">
+                Diagnóstico gratis →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- 5. Muro: reseñas + preguntas ---------- */}
+        <section className="hs-wall-wrap" aria-labelledby="hs-wall-t">
+          <span className="hs-mark" aria-hidden="true">
+            oliva
+          </span>
+          <header className="hs-board-head">
+            <div>
+              <span className="hs-eyebrow">
+                {homeReviews.ghost} · {homeQuick.ghost}
+              </span>
+              <h2 id="hs-wall-t" className="hs-h2" data-g="split">
+                {homeReviews.title}
+              </h2>
+            </div>
+            <Link href="/dudas" className="hs-link">
               {homeQuick.link}
             </Link>
-          </Reveal>
-        </div>
-
-        {/* ---------- Cómo trabajamos + cierre ---------- */}
-        <div
-          className="cq-pad"
-          style={{
-            padding: `${u(6)} ${u(10)} ${u(10)}`,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(3),
-          }}
-        >
-          <Reveal
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: u(1.2),
-              textAlign: 'center',
-            }}
-          >
-            <span
-              style={{
-                fontSize: textSize(0.95),
-                fontWeight: 600,
-                letterSpacing: '.12em',
-                color: '#8a5a1f',
-              }}
-            >
-              {homeWork.eyebrow}
-            </span>
-            <h2
-              className="fz"
-              style={
-                {
-                  ...k(3.6),
-                  margin: 0,
-                  lineHeight: 1.06,
-                  maxWidth: u(50),
-                  textWrap: 'balance',
-                } as CSSProperties
+          </header>
+          <div className="hs-wall" data-g="wall">
+            {wall.map((w, idx) => {
+              if (w.kind === 'photo')
+                return (
+                  <figure
+                    key={idx}
+                    className="hs-pin hs-photo"
+                    data-g="pin"
+                    style={{ aspectRatio: '3/4' }}
+                  >
+                    <Image
+                      src="/images/foto-equipo.png"
+                      alt="Equipo de un negocio que usa OLIVA IA"
+                      fill
+                      sizes="(max-width: 899px) 50vw, 33vw"
+                    />
+                    <figcaption>Clientes reales</figcaption>
+                  </figure>
+                );
+              if (w.kind === 'review') {
+                const r = homeReviews.items[w.i];
+                return (
+                  <blockquote key={idx} className={`hs-pin hs-quote q${w.i}`} data-g="pin">
+                    <span className="hs-stars" aria-label="5 de 5 estrellas">
+                      ★★★★★
+                    </span>
+                    <p>{r.quote}</p>
+                    <footer>
+                      <span className="hs-avatar">{r.initial}</span>
+                      <span>
+                        <b>{r.role}</b>
+                        {r.org}
+                      </span>
+                    </footer>
+                  </blockquote>
+                );
               }
-            >
-              {homeWork.title} <Accent>{homeWork.accent}</Accent>
-            </h2>
-          </Reveal>
-          <div
-            className="rg tablet-cards"
-            style={{ '--c': 'repeat(3,1fr)', gap: u(1.6) } as CSSProperties}
-          >
-            {homeWork.items.map((w, i) => (
-              <CreamCard
-                key={w.title}
-                soft
-                delay={i * 80}
-                style={{ padding: u(2), borderRadius: u(2), gap: u(0.8) }}
-              >
-                <span
-                  className="num"
-                  style={{ width: u(3), height: u(3), fontSize: textSize(1.2) }}
-                >
-                  {i + 1}
-                </span>
-                <div style={{ fontSize: textSize(1.5), fontWeight: 800, letterSpacing: '-.02em' }}>
-                  {w.title}
+              const q = homeQuick.items[w.i];
+              return (
+                <div key={idx} className="hs-pin hs-q" data-g="pin">
+                  <span className="hs-q-mark" aria-hidden="true">
+                    ?
+                  </span>
+                  <h3>{q.q}</h3>
+                  <p>{q.a}</p>
                 </div>
-                <div style={{ fontSize: textSize(1.05), lineHeight: 1.5, color: '#7a6a58' }}>
-                  {w.text}
-                </div>
-              </CreamCard>
-            ))}
+              );
+            })}
           </div>
-          <Reveal
-            className="home-close"
-            style={{
-              marginTop: u(1),
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: u(3),
-              padding: u(3, 4),
-              borderRadius: u(3),
-              background:
-                'radial-gradient(60% 120% at 12% 20%,rgba(249,201,160,.7),transparent 70%),radial-gradient(55% 120% at 92% 80%,rgba(255,157,134,.5),transparent 70%),linear-gradient(135deg,#fff4e6,#ffe6d0)',
-              border: '1px solid rgba(255,255,255,.9)',
-              boxShadow: `0 ${u(1.4)} ${u(3.4)} rgba(240,150,80,.22),inset 0 1px 0 #fff`,
-            }}
-          >
-            <div style={{ maxWidth: u(34) }}>
-              <h3
-                className="fz"
-                style={
-                  {
-                    ...k(2.6),
-                    margin: 0,
-                    lineHeight: 1.08,
-                    fontWeight: 800,
-                    letterSpacing: '-.03em',
-                    color: '#2a1d12',
-                  } as CSSProperties
-                }
-              >
-                {homeWork.closing.title}
-              </h3>
-              <div
-                style={{
-                  fontSize: textSize(1.15),
-                  lineHeight: 1.5,
-                  color: '#7a5c3a',
-                  marginTop: u(0.8),
-                }}
-              >
-                {homeWork.closing.text}
-              </div>
-            </div>
-            <Button
-              href="/agendar"
-              strong
-              lift
-              style={{ flex: 'none', padding: u(1.2, 3), fontSize: textSize(1.2) }}
-            >
-              Agenda tu diagnóstico gratis
-            </Button>
-          </Reveal>
-        </div>
-      </section>
+        </section>
+
+        {/* ---------- Comparar (web original) ---------- */}
+
+        {/* ---------- 6. Cierre ---------- */}
+        <section className="hs-close" aria-labelledby="hs-close-t">
+          <div className="hs-marquee" aria-hidden="true">
+            <span data-g="marquee-a">
+              {homeWork.title} {homeWork.title} {homeWork.title}
+            </span>
+            <span data-g="marquee-b">
+              {homeWork.accent} {homeWork.accent} {homeWork.accent}
+            </span>
+          </div>
+          <div className="hs-cta" data-g="cta">
+            <span className="hs-eyebrow">{homeWork.eyebrow}</span>
+            <h2 id="hs-close-t" className="hs-display">
+              {homeWork.closing.title}
+            </h2>
+            <p>{homeWork.closing.text}</p>
+            <Link href="/agendar" className="hs-btn big">
+              Agenda tu diagnóstico gratis <Icon name="arrow" size={20} stroke={2.2} />
+            </Link>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

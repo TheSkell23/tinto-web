@@ -14,10 +14,10 @@ export function OfflineActions() {
 
   return (
     <>
-      <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
+      <button type="button" className="v2-btn" onClick={() => window.location.reload()}>
         {offlinePage.retry}
       </button>
-      <Link href="/" className="link-ink">
+      <Link href="/" className="v2-btn v2-btn-w">
         {offlinePage.home}
       </Link>
     </>

@@ -5,13 +5,10 @@ import { globalStructuredData } from '@/lib/structured-data';
 import type { Metadata, Viewport } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import { siteUrl } from '@/lib/site-url';
-import fs from 'node:fs';
-import path from 'node:path';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
-import { Header } from '@/components/Header';
-import type { LogoSheet } from '@/components/HeaderLogo';
+import { OlivaNav } from '@/components/OlivaNav';
 import { MotionController } from '@/components/MotionController';
 import { RegisterSW } from '@/components/RegisterSW';
 import { ScrollProgress } from '@/components/ScrollProgress';
@@ -26,18 +23,6 @@ const jakarta = Plus_Jakarta_Sans({
   display: 'swap',
   variable: '--font-jakarta',
 });
-
-/** Lee la hoja de sprites del logo (generada por `npm run logo`). Si no existe, el header usa el logo estático. */
-function readLogoSheet(): LogoSheet | null {
-  try {
-    const dir = path.join(process.cwd(), 'public', 'anim');
-    const json = path.join(dir, 'logo-sheet.json');
-    if (!fs.existsSync(json) || !fs.existsSync(path.join(dir, 'logo-sheet.webp'))) return null;
-    return JSON.parse(fs.readFileSync(json, 'utf8')) as LogoSheet;
-  } catch {
-    return null;
-  }
-}
 
 export const metadata: Metadata = {
   ...pageMetadata('/'),
@@ -60,7 +45,6 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const logoSheet = readLogoSheet();
   return (
     <html lang="es" className={jakarta.variable}>
       <body>
@@ -83,7 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {/* El header fijo va FUERA de cualquier contenedor con container-type */}
         <ScrollProgress />
-        <Header logoSheet={logoSheet} />
+        <OlivaNav />
         <MotionController />
         <MotionEnhancements />
         <RegisterSW />

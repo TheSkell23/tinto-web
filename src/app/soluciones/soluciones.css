@@ -1,0 +1,1035 @@
+/* /soluciones: se apoya en HomeSections.css (clases hs-*, malla durazno, vidrio blanco,
+   texto en degradado naranja-coral) y añade lo propio con prefijo sol-.
+   Todo es visible sin JS: SolucionesMotion solo anima desde estados ocultos cuando arranca. */
+
+.sol #tipos,
+#tipos {
+  scroll-margin-top: 110px;
+}
+
+.hs.sol .sol-h2-xl {
+  font-size: clamp(48px, 6.6vw, 112px);
+}
+
+/* Vidrio blanco translúcido del hero, común a las tarjetas propias */
+.sol-float,
+.sol-fit,
+.sol-glass {
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+/* Etiquetas pequeñas en mayúsculas */
+.sol-citas span,
+.sol-today-head span,
+.sol-fit-top > span:first-child,
+.sol-glass span,
+.sol-cmp-col dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Cifras grandes en degradado */
+.sol-citas b,
+.sol-today-head b,
+.sol-fit-big b,
+.sol-glass strong,
+.sol-step-n,
+.sol-cmp-col .sol-price dd {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================= 1. Para quién es (banda de malla) ================= */
+.sol .sol-for {
+  position: relative;
+  isolation: isolate;
+}
+.sol .sol-for > :not(.hs-mark) {
+  position: relative;
+  z-index: 1;
+}
+.sol-for-media {
+  position: relative;
+}
+.sol-for .hs-for-photo {
+  aspect-ratio: 4 / 4.5;
+}
+.sol-live {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #fff;
+  box-shadow: 0 10px 24px rgba(190, 110, 50, 0.22);
+}
+.sol-live i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange-2);
+  box-shadow: 0 0 0 0 rgba(255, 138, 61, 0.6);
+  animation: sol-pulse 2s ease-out infinite;
+}
+@keyframes sol-pulse {
+  to {
+    box-shadow: 0 0 0 10px rgba(255, 138, 61, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol-live i {
+    animation: none;
+  }
+}
+
+.sol-float {
+  position: absolute;
+  z-index: 2;
+  border-radius: 20px;
+}
+.sol-citas {
+  right: -22px;
+  top: 16%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+}
+.sol-citas span,
+.sol-today-head span {
+  color: var(--body);
+}
+.sol-citas b {
+  font-size: 38px;
+  line-height: 1;
+}
+.sol-citas em {
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.sol-today {
+  left: -32px;
+  bottom: 7%;
+  width: min(300px, 74%);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px;
+}
+.sol-today-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sol-today-head b {
+  font-size: 26px;
+  line-height: 1;
+}
+.sol-today-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sol-ini {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--grad-btn);
+}
+.sol-today-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.sol-today-who b {
+  font-size: 14px;
+}
+.sol-today-who small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sol-st {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--orange);
+  background: rgba(255, 138, 61, 0.14);
+}
+.sol-st.hot {
+  color: #fff;
+  background: var(--grad-btn);
+}
+.sol-today-bar {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(232, 120, 42, 0.15);
+  overflow: hidden;
+}
+.sol-today-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--grad-btn);
+  transform-origin: 0 50%;
+}
+.sol-today-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sol-today-foot b {
+  color: var(--orange);
+}
+
+/* Medidor "¿es para tu negocio?": vidrio blanco */
+.sol-fit {
+  position: relative;
+  margin-top: 30px;
+  padding: clamp(20px, 2.2vw, 30px);
+  border-radius: calc(var(--r) * 0.9);
+}
+.sol-fit-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.sol-fit-top > span:first-child {
+  color: var(--body);
+}
+.sol-fit-badge {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--grad-btn);
+  box-shadow: 0 8px 18px rgba(255, 138, 61, 0.3);
+}
+.sol-fit-big {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+}
+.sol-fit-big b {
+  flex: none;
+  font-size: clamp(80px, 8.4vw, 132px);
+  line-height: 0.95;
+  padding-right: 0.04em;
+}
+.sol-fit-big p {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--body);
+}
+.sol-scale {
+  display: block;
+  margin-top: 18px;
+}
+.sol-scale-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(232, 120, 42, 0.14);
+}
+.sol-scale-track i {
+  position: absolute;
+  left: 38%;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 0 99px 99px 0;
+  background: var(--grad-btn);
+  transform-origin: 0 50%;
+}
+.sol-scale-track em {
+  position: absolute;
+  left: 38%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--orange-2);
+  box-shadow: 0 4px 10px rgba(232, 120, 42, 0.35);
+}
+.sol-scale-l {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--body);
+}
+.sol-scale-l b {
+  color: var(--orange);
+}
+.sol-checks {
+  margin-top: 16px;
+}
+.sol-check-t {
+  flex: 1;
+  min-width: 0;
+}
+.hs-checks.sol-checks li small {
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--orange);
+  background: rgba(255, 138, 61, 0.12);
+}
+
+/* ================= 2. Tablero de tipos de negocio ================= */
+.sol .sol-board {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sol .sol-board .hs-col:nth-child(3) {
+  margin-top: 0;
+}
+.sol .sol-board .hs-col:nth-child(2) .hs-stat {
+  background: var(--glass);
+}
+/* Acento puntual: la tercera cifra va en naranja, como los botones */
+.sol .sol-board .hs-col:nth-child(3) .hs-stat {
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 220, 180, 0.45), transparent 70%),
+    linear-gradient(160deg, #ff8a3d, #ff7a6a);
+  border-color: transparent;
+  box-shadow: 0 18px 36px -16px rgba(255, 122, 80, 0.7);
+}
+.sol .sol-board .hs-col:nth-child(3) .hs-stat-n,
+.sol .sol-board .hs-col:nth-child(3) .hs-stat-l {
+  color: #fff;
+  background: none;
+}
+
+.sol-type {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  border-radius: inherit;
+}
+.sol-type.t-orange {
+  color: #fff;
+  border-color: transparent;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 220, 180, 0.45), transparent 70%),
+    linear-gradient(160deg, #ff8a3d, #ff7a6a);
+  box-shadow: 0 24px 44px -24px rgba(255, 122, 80, 0.8);
+}
+.sol-type.t-mesh {
+  background: var(--mesh);
+}
+.sol-type-photo {
+  position: relative;
+  aspect-ratio: 4 / 3.7;
+  margin: 10px 10px 0;
+  border-radius: calc(var(--r) * 0.8);
+  overflow: hidden;
+  background: #f1e7da;
+}
+.sol-type-photo img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .sol-pin-type:hover .sol-type-photo img {
+    transform: scale(1.05);
+  }
+}
+.sol-chip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px rgba(190, 110, 50, 0.2);
+}
+.sol-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange-2);
+  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.25);
+}
+.sol-glass {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+}
+.sol-glass div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.sol-glass span {
+  font-size: 10px;
+  color: var(--orange);
+}
+.sol-glass b {
+  font-size: 15px;
+}
+.sol-glass small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sol-glass strong {
+  flex: none;
+  font-size: 24px;
+  line-height: 1;
+}
+.sol-type-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(20px, 2vw, 30px);
+}
+.sol-tag {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #fff;
+}
+.t-orange .sol-tag {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.hs.sol .sol-type h3 {
+  margin: 0;
+  font-size: clamp(26px, 2.3vw, 38px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+.sol-type-body > p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--body);
+}
+.t-orange .sol-type-body > p {
+  color: rgba(255, 255, 255, 0.9);
+}
+.sol-type ul {
+  align-self: stretch;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sol-type li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  border-top: 1px solid rgba(232, 120, 42, 0.14);
+}
+.t-orange li {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+.sol-type li span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--grad-btn);
+}
+.t-orange li span {
+  color: var(--orange);
+  background: #fff;
+}
+.sol-type-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 2px;
+}
+.t-mesh .sol-type-go,
+.t-glass .sol-type-go {
+  color: var(--orange);
+}
+.sol-type-go svg {
+  transition: transform 0.3s ease;
+}
+.sol-type-go:hover svg {
+  transform: translateX(4px);
+}
+
+/* Pin "¿Quién se beneficia más?": malla durazno */
+.sol-benefit {
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(22px, 2.2vw, 32px);
+  color: var(--ink);
+  background: var(--mesh);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+.sol-benefit ul {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hs.sol .sol-benefit h3 {
+  margin: 0 0 4px;
+  padding-bottom: 14px;
+  width: 100%;
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  border-bottom: 1px solid rgba(232, 120, 42, 0.14);
+}
+.sol-benefit li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 0;
+}
+.sol-benefit li + li {
+  border-top: 1px solid rgba(232, 120, 42, 0.14);
+}
+.sol-benefit li b {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.sol-benefit li > span:not([class]) {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--body);
+}
+.sol-benefit-chips {
+  display: flex;
+  gap: 6px;
+}
+.sol-benefit-chips i {
+  font-style: normal;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  background: rgba(255, 255, 255, 0.85);
+}
+.sol-benefit-chips i.a {
+  color: #fff;
+  background: var(--grad-btn);
+}
+.sol-bars {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+.sol-bars i {
+  display: block;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 138, 61, 0.3);
+}
+.sol-bars i:first-child {
+  background: var(--grad-btn);
+}
+
+/* ================= 3. Paso a paso (banda de malla) ================= */
+.sol-steps {
+  --nh: clamp(84px, 8vw, 132px);
+  margin: 0 clamp(10px, 1.5vw, 24px);
+  padding: clamp(56px, 8vw, 120px) var(--gut);
+  border-radius: calc(var(--r) * 2);
+  color: var(--ink);
+  background: var(--mesh);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sol-steps > :not(.hs-mark) {
+  position: relative;
+  z-index: 1;
+}
+.sol-steps .sol-steps-head {
+  margin-bottom: 0;
+}
+.sol-steps-track {
+  position: relative;
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.sol-steps-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--nh) * 0.9 + 18px + 7px);
+  height: 2px;
+  background: rgba(232, 120, 42, 0.22);
+}
+.sol-steps-line i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #e8782a, #ff8a3d, #ff6f61);
+  transform-origin: 0 50%;
+}
+.sol-steps-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sol-steps-list li {
+  display: flex;
+  flex-direction: column;
+}
+.sol-step-n {
+  display: block;
+  height: calc(var(--nh) * 0.9);
+  font-size: var(--nh);
+  line-height: 0.9;
+  padding-right: 0.06em;
+}
+.sol-steps-list li:not(:first-child) .sol-step-n {
+  background: none;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 120, 42, 0.55);
+}
+.sol-step-dot {
+  width: 16px;
+  height: 16px;
+  margin-top: 18px;
+  border-radius: 50%;
+  background: var(--orange-2);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 4px 12px rgba(232, 120, 42, 0.45);
+}
+.hs.sol .sol-steps-list h3 {
+  margin: 24px 0 0;
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.sol-steps-list p {
+  margin: 10px 0 0;
+  max-width: 28ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+/* ================= 4. Comparación: tres tarjetas, la del centro en naranja ================= */
+.sol-cmp {
+  position: relative;
+  padding: clamp(80px, 10vw, 160px) var(--gut) clamp(40px, 5vw, 80px);
+  background: #fff;
+}
+.sol-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: start;
+  margin: 0 auto;
+}
+.sol-cmp-col {
+  padding: clamp(24px, 2.4vw, 36px);
+  border-radius: calc(var(--r) * 1.2);
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+.sol-cmp-col.c1 {
+  margin-top: -20px;
+  color: #fff;
+  border-color: transparent;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 220, 180, 0.45), transparent 70%),
+    linear-gradient(160deg, #ff8a3d, #ff7a6a);
+  box-shadow: 0 30px 50px -24px rgba(255, 122, 80, 0.75);
+}
+.sol-cmp-col.c2 {
+  background: var(--mesh);
+}
+.hs.sol .sol-cmp-col h3 {
+  margin: 0;
+  padding-bottom: 16px;
+  font-size: clamp(24px, 2.1vw, 32px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.sol-cmp-col dl {
+  margin: 0;
+  padding: 0;
+}
+.sol-cmp-col dl > div {
+  padding: 16px 0;
+  border-top: 1px solid rgba(232, 120, 42, 0.16);
+}
+.sol-cmp-col.c1 dl > div {
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+.sol-cmp-col dt {
+  color: var(--muted);
+}
+.sol-cmp-col.c1 dt {
+  color: rgba(255, 255, 255, 0.8);
+}
+.sol-cmp-col dd {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.sol-cmp-col.c1 dd {
+  font-weight: 700;
+}
+.sol-cmp-col .sol-price dd {
+  font-size: clamp(24px, 2.1vw, 36px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.sol-cmp-col.c1 .sol-price dd {
+  background: none;
+  color: #fff;
+}
+.sol-cmp-col .sol-price a {
+  border-bottom: 3px solid #ff8a3d;
+}
+
+/* ================= Móvil / tablet ================= */
+@media (max-width: 899px) {
+  .sol-for-media {
+    margin-bottom: 8px;
+  }
+  .sol-citas {
+    right: 10px;
+    top: 64px;
+    padding: 10px 14px;
+  }
+  .sol-citas b {
+    font-size: 30px;
+  }
+  .sol-today {
+    left: 10px;
+    bottom: 10px;
+    width: min(270px, 80%);
+    padding: 13px 14px;
+    gap: 9px;
+  }
+  .sol-fit {
+    margin-top: 28px;
+  }
+  .sol-fit-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sol-fit-big {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hs-checks.sol-checks li {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+  .hs-checks.sol-checks li small {
+    margin-left: 40px;
+  }
+  .sol-check-t {
+    flex-basis: calc(100% - 40px);
+  }
+
+  /* Tablero: rejilla de 2 en el orden de --o */
+  .sol .sol-board {
+    display: grid;
+    columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+  .sol .sol-board .hs-pin {
+    margin: 0;
+    order: var(--o);
+  }
+  .sol .sol-board .sol-pin-type,
+  .sol .sol-board .sol-benefit,
+  .sol .sol-board .hs-col:first-child .hs-photo {
+    grid-column: span 2;
+  }
+  .sol .sol-board .hs-col:first-child .hs-photo {
+    aspect-ratio: 4 / 3 !important;
+  }
+  .sol .sol-board .hs-stat {
+    justify-content: flex-end;
+  }
+  .sol .sol-board .hs-stat-n {
+    font-size: 40px;
+  }
+  .sol .sol-board .hs-stat-l {
+    font-size: 14px;
+  }
+
+  .sol-steps {
+    --nh: 64px;
+    margin: 0 10px;
+    padding: 56px 20px;
+  }
+  .sol-steps-line {
+    left: 7px;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    height: auto;
+  }
+  .sol-steps-line i {
+    background: linear-gradient(180deg, #e8782a, #ff8a3d, #ff6f61);
+    transform-origin: 50% 0;
+  }
+  .sol-steps-list {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .sol-steps-list li {
+    position: relative;
+    padding-left: 40px;
+  }
+  .sol-step-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+  }
+  .hs.sol .sol-steps-list h3 {
+    margin-top: 12px;
+  }
+
+  .sol-cmp {
+    padding: 72px 16px 32px;
+  }
+  .sol-cmp .hs-board-head {
+    padding: 0 4px;
+  }
+  .sol-cmp-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .sol-cmp-col.c1 {
+    margin-top: 0;
+  }
+}
+
+/* ================= Proporciones =================
+   Mismo ritmo vertical que la portada, tablero con columnas del mismo alto (las fotos y cifras
+   rellenan lo que falta) y bloques compactos. Ancho del contenido: var(--gut) de HomeSections. */
+
+/* 1. Para quién es: foto más baja, medidor y lista más compactos */
+.hs.sol .sol-for {
+  padding-top: clamp(40px, 4.4vw, 72px);
+  padding-bottom: clamp(40px, 4.4vw, 72px);
+  gap: clamp(32px, 4.4vw, 72px);
+}
+.sol-for .hs-for-photo {
+  aspect-ratio: 4 / 3.9;
+}
+.sol-fit {
+  margin-top: 22px;
+  padding: clamp(18px, 1.8vw, 26px);
+}
+.sol-fit-big b {
+  font-size: clamp(64px, 6.2vw, 100px);
+}
+.sol-fit-big p {
+  font-size: 15px;
+}
+.sol-scale {
+  margin-top: 14px;
+}
+.sol-checks {
+  margin-top: 14px;
+}
+.hs-checks.sol-checks {
+  gap: 8px;
+}
+.hs-checks.sol-checks li {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+.sol-for .hs-actions {
+  margin-top: 24px;
+}
+
+/* 2. Tablero: tarjetas de tipo más compactas */
+.sol-type-photo {
+  aspect-ratio: 4 / 3;
+}
+.sol-type-body {
+  gap: 10px;
+  padding: clamp(18px, 1.8vw, 26px);
+}
+.sol-type li {
+  padding: 8px 0;
+}
+.sol-benefit {
+  gap: 10px;
+  padding: clamp(20px, 2vw, 28px);
+}
+.hs.sol .sol-benefit h3 {
+  padding-bottom: 12px;
+  font-size: clamp(26px, 2.2vw, 34px);
+}
+.sol-benefit li {
+  gap: 6px;
+  padding: 12px 0;
+}
+.sol-benefit li b {
+  font-size: 18px;
+}
+@media (min-width: 900px) {
+  /* columnas estiradas al alto de la más larga: ninguna termina antes dejando un hueco */
+  .sol .sol-board {
+    align-items: stretch;
+  }
+  .sol .sol-board .hs-col:nth-child(2) {
+    margin-top: 0;
+  }
+  .sol .sol-board .hs-photo {
+    flex: 3 1 auto;
+    min-height: 0;
+  }
+  .sol .sol-board .hs-stat {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+}
+
+/* 3. Paso a paso */
+.sol-steps {
+  padding-top: clamp(56px, 6vw, 96px);
+  padding-bottom: clamp(56px, 6vw, 96px);
+}
+.sol-steps-track {
+  margin-top: clamp(32px, 3.4vw, 56px);
+}
+
+/* 4. Comparación: mismo ritmo que las secciones de la portada */
+.sol-cmp {
+  padding-top: clamp(64px, 7vw, 112px);
+  padding-bottom: clamp(24px, 3vw, 48px);
+}
+.sol-cmp-col {
+  padding: clamp(22px, 2vw, 30px);
+}
+.sol-cmp-col dl > div {
+  padding: 12px 0;
+}
+.sol-cmp-col dd {
+  font-size: 17px;
+}
+
+@media (max-width: 899px) {
+  .hs.sol .sol-for {
+    padding: 24px 18px 36px;
+    gap: 24px;
+  }
+  .sol-for .hs-for-photo {
+    aspect-ratio: 4 / 4.3;
+  }
+  .sol-fit {
+    margin-top: 20px;
+  }
+  .sol-fit-big b {
+    font-size: 64px;
+  }
+  .sol-steps {
+    padding: 48px 20px;
+  }
+  .sol-steps-list {
+    gap: 28px;
+  }
+  .sol-cmp {
+    padding: 56px 16px 24px;
+  }
+}
+@media (max-width: 899px) {
+  .sol-citas {
+    top: 74px;
+  }
+}

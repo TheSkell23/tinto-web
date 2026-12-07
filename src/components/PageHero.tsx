@@ -1,10 +1,14 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { textSize, k, u } from '@/lib/u';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { SectionHero } from './SectionHero';
-import { Accent, Button, Reveal } from './ui';
+import { Reveal, V2Arrow } from './ui';
 
-/** Portada de cada página: grid 1.05fr / 1fr, H1 acento naranja, subtítulo, dos botones y visual a la derecha. */
+/**
+ * Portada V2 de cada página interior: malla durazno, eyebrow en pastilla, titular a dos columnas con la palabra
+ * clave en degradado, botones naranja y blanco, cifras en vidrio y el visual como tarjeta de vidrio inclinada.
+ */
 export function PageHero({
+  ghost,
   title,
   accent,
   titleEnd,
@@ -26,105 +30,37 @@ export function PageHero({
 }) {
   return (
     <SectionHero full>
-      <div
-        className="rg hero-layout"
-        style={
-          {
-            '--c': '1.05fr 1fr',
-            gap: u(4),
-            alignItems: 'center',
-          } as CSSProperties
-        }
-      >
-        <div
-          className="hero-copy"
-          style={{
-            position: 'relative',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: u(1.6),
-            alignItems: 'flex-start',
-          }}
-        >
-          <h1
-            className="fz"
-            style={
-              {
-                ...k(5.2),
-                position: 'relative',
-                zIndex: 1,
-                margin: 0,
-                lineHeight: 1,
-                fontWeight: 800,
-                letterSpacing: '-.04em',
-                textWrap: 'balance',
-              } as CSSProperties
-            }
-          >
-            {title} <Accent>{accent}</Accent>
+      <div className="sh-split">
+        <Reveal className="sh-copy">
+          {ghost ? <span className="v2-eyebrow">{ghost}</span> : null}
+          <h1 className="sh-title">
+            {title} <span className="v2-acc">{accent}</span>
             {titleEnd ? <> {titleEnd}</> : null}
           </h1>
-          <p
-            style={{
-              margin: 0,
-              fontSize: textSize(1.3),
-              lineHeight: 1.55,
-              color: '#7a6a58',
-              maxWidth: u(36),
-            }}
-          >
-            {text}
-          </p>
-          <div
-            className="hero-actions"
-            style={{
-              display: 'flex',
-              gap: u(1.2),
-              alignItems: 'center',
-              marginTop: u(0.6),
-              flexWrap: 'wrap',
-            }}
-          >
-            <Button href={primary.href} strong lift>
+          <p className="sh-lead">{text}</p>
+          <div className="sh-actions">
+            <Link href={primary.href} className="v2-btn">
               {primary.label}
-            </Button>
-            <Button href={secondary.href} variant="glass" lift>
-              {secondary.label}
-            </Button>
+              <V2Arrow />
+            </Link>
+            <Link href={secondary.href} className="v2-btn v2-btn-w">
+              {secondary.label.replace(/\s*→\s*$/, '')}
+            </Link>
           </div>
           {stats && (
-            <div
-              className="hero-stats"
-              style={{
-                display: 'flex',
-                gap: u(3),
-                marginTop: u(1.4),
-                flexWrap: 'wrap',
-                padding: u(1.2, 2),
-                borderRadius: u(1.8),
-                background: 'linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,244,230,.6))',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255,255,255,.9)',
-                boxShadow: '0 10px 28px rgba(190,110,50,.16)',
-              }}
-            >
+            <div className="sh-stats">
               {stats.map(([v, l]) => (
                 <div key={v}>
-                  <div
-                    className="fz"
-                    style={{ ...k(2.2), fontWeight: 800, letterSpacing: '-.03em' } as CSSProperties}
-                  >
-                    {v}
-                  </div>
-                  <div style={{ fontSize: textSize(1), color: '#7a6a58' }}>{l}</div>
+                  <b>{v}</b>
+                  <span>{l}</span>
                 </div>
               ))}
             </div>
           )}
-        </div>
-        <Reveal variant="right" className="hero-visual">
-          {children}
+        </Reveal>
+        <Reveal variant="right" className="sh-vis">
+          <span className="sh-plate" aria-hidden="true" />
+          <div className="sh-frame">{children}</div>
         </Reveal>
       </div>
     </SectionHero>

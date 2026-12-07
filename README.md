@@ -1,59 +1,68 @@
-# Tinto — plantilla web (7 páginas)
+# OLIVA IA — sitio web
 
-Next.js (App Router) · React · TypeScript strict · Tailwind CSS v4 · Plus Jakarta Sans.
-Sitio de marketing con SEO t?cnico, navegaci?n responsive y respaldo sin conexi?n. El CRM real corre por separado.
+Sitio de marketing de OLIVA IA (implementación y automatización con IA).
+Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind CSS v4 · GSAP · Plus Jakarta Sans.
 
-## Instalar, correr, construir
+## Comandos
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
-npm run lint && npm run typecheck
+npm run dev         # servidor de desarrollo (http://localhost:3000)
+npm run build       # compilación de producción
+npm start           # sirve la compilación
+npm run lint
+npm run typecheck
+npm run icons       # regenera favicon e iconos desde public/images/oliva-mark.png
 ```
 
-Rutas: `/`, `/producto`, `/soluciones`, `/nosotros`, `/dudas`, `/contacto`, `/agendar`.
+Rutas: `/`, `/producto`, `/soluciones`, `/nosotros`, `/dudas`, `/contacto`, `/agendar` (+ `/offline` y 404).
 
 ## Variables (`.env.example` → `.env.local`)
 
-`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Sin clave: en desarrollo los formularios responden éxito y escriben en consola; en producción devuelven un error amable. Nunca rompe el build.
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`: envío de los formularios. Sin clave, en desarrollo responden éxito y escriben en consola; en producción devuelven un error amable.
+- `NEXT_PUBLIC_SITE_URL`: dominio público. Si falta, el build usa localhost y deja el sitio en `noindex`. Configúrala antes de publicar.
 
 ## Estructura
 
-- `src/app/` páginas y Route Handlers (`api/contacto`, `api/agendar`).
-- `src/components/` Header, HeaderLogo, MobileMenu, Footer, PageHero, ui (Reveal, SectionTitle, CreamCard, Button, GlassChip, ClosingCard), CrmMockup, DudasChat, Faq, BookingFlow, ContactForm…
-- `src/content/*.ts` textos, cifras, planes, módulos, reseñas, FAQ, hitos y canales (tipados).
-- `src/lib/ai.ts` `answer(q)` del chat: único punto a reemplazar por una IA real.
-- `scripts/build-logo-frames.mjs` convierte el GIF en la hoja de sprites del logo.
-- `tests/` capturas y pruebas Playwright (`PLAYWRIGHT_BROWSERS_PATH=./.playwright-browsers npx playwright install chromium`).
+```
+src/
+  app/            páginas, estilos globales (globals.css, mobile.css, motion.css) y API (api/contacto, api/agendar)
+    producto/ soluciones/ nosotros/   cada página con su CSS y su componente de animación
+  components/     piezas del sitio
+    OlivaNav            barra superior + dock de iconos
+    HomeHero*           hero de la portada (fondo pintado, chat de WhatsApp, tarjetas)
+    HomeSections.css    secciones de la portada
+    SectionHero/PageHero  hero de las páginas interiores (mismo fondo pintado)
+    V2Pages.css         estilos compartidos de páginas interiores, botones, Dudas, Contacto y Agendar
+    DudasChat, Faq, ContactForm, BookingFlow, ProductCatalog, Footer, ui (Reveal, SectionTitle, Accent…)
+  content/        todos los textos y datos, tipados (un archivo por página + site.ts)
+  lib/            utilidades: ai.ts (respuestas del chat), schemas.ts (validación Zod), mail.ts, SEO
+public/
+  oliva/          fondo pintado del hero y logos de herramientas
+  images/         fotos y logo
+  sw.js, offline.html   página sin conexión
+scripts/          build-seo-icons.mjs
+tests/            pruebas Playwright (ver abajo)
+```
+
+## Decisiones de diseño vigentes
+
+- **Hero:** todas las páginas usan el fondo pintado `public/oliva/hero-fondo(.webp|-movil.webp)`.
+- **Tipografía:** Plus Jakarta Sans en todo el sitio, incluidos los títulos.
+- **Botones:** marrón oscuro `--btn-dark` (#4f3d27) y crema con borde, definidos en `globals.css` y `V2Pages.css`. El naranja queda para acentos (iconos, palabras destacadas).
 
 ## Editar contenido
 
-Cambia los archivos de `src/content/`. Los datos de ejemplo están listados en `CONTENIDO_A_CONFIRMAR.md`.
+Cambia los archivos de `src/content/`. Lo que aún es de ejemplo (teléfono, WhatsApp, datos de la empresa) está en `CONTENIDO_A_CONFIRMAR.md`.
 
-## Logo animado del header (GIF)
+El chat de `/dudas` responde con reglas por palabra clave en `src/lib/ai.ts`; es el único punto a reemplazar para conectar una IA real.
 
-El GIF solo se usa en el header: se convierte en una hoja de sprites que se reproduce en un `<canvas>` hacia delante al compactarse la barra y hacia atrás al expandirse.
+## Sin conexión y 404
 
-1. Copia tu GIF a `assets/logo-anim.gif`.
-2. Ejecuta `npm run logo` (también corre solo en `predev` y `prebuild`).
-3. Se generan `public/anim/logo-sheet.webp` y `.json`. Reinicia/reconstruye.
+- Cualquier ruta inexistente usa `src/app/not-found.tsx` (HTTP 404, noindex).
+- En producción, `public/sw.js` guarda solo la vista sin conexión. Si la red no responde en 12 s, también se muestra esa página.
 
-**Estado actual:** usa `tinto_logo.gif` (copiado del Escritorio a `assets/logo-anim.gif`). Es un GIF con fondo claro opaco: el script lo vuelve transparente automáticamente.
+## Pruebas
 
-
-## Carpeta correcta y verificaci?n local
-
-Ejecuta npm dentro de `tinto-web`, donde existe `package.json`, no desde la carpeta `WEB PARA TINTO`. En este equipo se usa `C:\Users\LENOVO\tinto-web` para ejecutar; la copia de Google Drive conserva el repositorio principal. No copies `node_modules`, `.next`, `.playwright-browsers` ni reemplaces `.git` entre copias.
-
-```powershell
-cd C:\Users\LENOVO\tinto-web
-npm run lint
-npm run typecheck
-npm run build
-npm start
-```
-
-Sin `NEXT_PUBLIC_SITE_URL`, el build usa localhost y noindex; configura el dominio real antes de publicar. `.env.example` es una plantilla; las variables privadas no se versionan.
-
-Las pruebas de navegador necesitan Chromium ya instalado para Playwright. `tests/func.mjs` y `tests/motion.mjs` aceptan `TEST_BASE_URL` (por defecto `http://localhost:3000`); `tests/offline.mjs` acepta tambi?n la URL como argumento. Si el navegador est? fuera de la ubicaci?n predeterminada, configura `PLAYWRIGHT_BROWSERS_PATH` en el entorno de la terminal. Los formularios de las pruebas funcionales se interceptan. La prueba que requiere un proveedor de correo ausente solo se ejecuta si se activa expl?citamente `TEST_UNCONFIGURED_PROVIDER=1` en un servidor local sin credenciales. No usar esa opci?n contra producci?n.
+Necesitan Chromium para Playwright (`npx playwright install chromium`) y el sitio corriendo.
+`tests/func.mjs` y `tests/motion.mjs` aceptan `TEST_BASE_URL` (por defecto `http://localhost:3000`). Los resultados de las auditorías móviles se escriben en `reports/` (ignorada por git).
