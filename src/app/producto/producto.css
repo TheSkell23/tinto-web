@@ -1160,14 +1160,67 @@
   font-size: 15px;
   font-weight: 600;
 }
-.pp-period > span:not(.pp-pill) {
+.pp-period {
+  margin: 0;
+  min-width: 0;
+}
+.pp-period label {
+  position: relative;
+  cursor: pointer;
+}
+.pp-period input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pp-period label > span {
+  display: block;
   padding: 8px 16px;
   border-radius: 99px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
-.pp-period .on {
+.pp-period input:checked + span {
   color: #fff;
   font-weight: 700;
   background: var(--btn-dark);
+}
+.pp-period input:focus-visible + span {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.pp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Mensual por defecto; con "Anual" marcado se ve el precio × 12 */
+.pp-plans .pp-per-y,
+.pp-plans:has(#pp-anual:checked) .pp-per-m {
+  display: none;
+}
+.pp-plans:has(#pp-anual:checked) .pp-per-y {
+  display: block;
+}
+.pp-plan-price p {
+  margin: 0;
+  white-space: nowrap;
+}
+/* el total anual tiene más cifras: un poco más chico para que "/ año" quepa en la misma línea */
+.pp-plan-price .pp-per-y b {
+  font-size: clamp(40px, 3.6vw, 58px);
+}
+.pp-plans-note {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--body);
 }
 .pp-plan-grid {
   display: grid;

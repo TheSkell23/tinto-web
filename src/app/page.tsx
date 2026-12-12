@@ -5,8 +5,11 @@ import { Icon } from '@/components/Icons';
 import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Fragment } from 'react';
+import { site } from '@/content/site';
 import {
   homeBanner,
+  homeBridge,
   homeFor,
   homeModules,
   homeQuick,
@@ -88,7 +91,7 @@ const board: Pin[] = [
   { kind: 'service', i: 0, tone: 'orange', h: 'l' },
   {
     kind: 'photo',
-    src: '/images/foto-soporte.png',
+    src: '/images/foto-soporte.jpg',
     alt: 'Persona atendiendo clientes',
     ratio: '3/4',
     tag: 'Atención',
@@ -96,8 +99,8 @@ const board: Pin[] = [
   { kind: 'stat', i: 0 },
   {
     kind: 'photo',
-    src: '/images/cafecito-conversacion.jpg',
-    alt: 'Conversación con un cliente',
+    src: '/images/foto-mensajes.jpg',
+    alt: 'Manos contestando el chat de un cliente en el celular',
     ratio: '4/3',
     tag: 'Conversaciones',
   },
@@ -106,16 +109,16 @@ const board: Pin[] = [
   { kind: 'service', i: 2, tone: 'olive', h: 'm' },
   {
     kind: 'photo',
-    src: '/images/foto-oficina.png',
-    alt: 'Oficina trabajando con la IA',
+    src: '/images/foto-tienda-vertical.jpg',
+    alt: 'Dueña de una tienda en línea revisando un pedido entre cajas',
     ratio: '3/4.4',
     tag: 'Equipo',
   },
   { kind: 'stat', i: 2 },
   {
     kind: 'photo',
-    src: '/images/hero-inicio.jpg',
-    alt: 'Escritorio de un negocio trabajando con la IA',
+    src: '/images/foto-reportes.jpg',
+    alt: 'Portátil con las gráficas de ventas de un negocio',
     ratio: '1/1',
     tag: 'Resultados',
   },
@@ -183,36 +186,38 @@ export default function HomePage() {
         <HomeMotion />
 
         {/* ---------- 1. Tres pasos: panel fijo con recorrido horizontal ---------- */}
-        <section className="hs-steps" aria-labelledby="hs-steps-t" data-g="steps">
-          <div className="hs-steps-head">
-            <span className="hs-eyebrow">{homeSteps.ghost}</span>
-            <h2 id="hs-steps-t" className="hs-h2" data-g="split">
-              {homeSteps.title}
-            </h2>
-            <p className="hs-lead">{homeSteps.sub}</p>
-            <span className="hs-progress" aria-hidden="true">
-              <i data-g="steps-bar" />
-            </span>
-          </div>
-          <div className="hs-steps-clip">
-            <ol className="hs-steps-track" data-g="steps-track">
-              {steps.map((s) => (
-                <li key={s.n} className="hs-step" data-g="step">
-                  <span className="hs-step-n" aria-hidden="true">
-                    {s.n}
-                  </span>
-                  <div className="hs-step-copy">
-                    <h3>{s.t}</h3>
-                    <p>{s.d}</p>
-                  </div>
-                  <div className="hs-mock" aria-hidden="true">
-                    {s.mock}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <div className="hs-steps-pin" data-g="steps-pin">
+          <section className="hs-steps" aria-labelledby="hs-steps-t" data-g="steps">
+            <div className="hs-steps-head">
+              <span className="hs-eyebrow">{homeSteps.ghost}</span>
+              <h2 id="hs-steps-t" className="hs-h2" data-g="split">
+                {homeSteps.title}
+              </h2>
+              <p className="hs-lead">{homeSteps.sub}</p>
+              <span className="hs-progress" aria-hidden="true">
+                <i data-g="steps-bar" />
+              </span>
+            </div>
+            <div className="hs-steps-clip">
+              <ol className="hs-steps-track" data-g="steps-track">
+                {steps.map((s) => (
+                  <li key={s.n} className="hs-step" data-g="step">
+                    <span className="hs-step-n" aria-hidden="true">
+                      {s.n}
+                    </span>
+                    <div className="hs-step-copy">
+                      <h3>{s.t}</h3>
+                      <p>{s.d}</p>
+                    </div>
+                    <div className="hs-mock" aria-hidden="true">
+                      {s.mock}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        </div>
 
         {/* ---------- 2. Paisaje con parallax ---------- */}
         <section className="hs-banner" aria-labelledby="hs-banner-t" data-g="banner">
@@ -264,7 +269,7 @@ export default function HomePage() {
         <section className="hs-for" aria-labelledby="hs-for-t" data-g="for">
           <div className="hs-for-photo" data-g="for-photo">
             <Image
-              src="/images/foto-corredora.png"
+              src="/images/foto-negocio.jpg"
               alt={homeFor.alt}
               fill
               sizes="(max-width: 899px) 100vw, 45vw"
@@ -301,7 +306,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ---------- 5. Muro: reseñas + preguntas ---------- */}
+        {/* ---------- 5. Muro: compromisos + preguntas ---------- */}
         <section className="hs-wall-wrap" aria-labelledby="hs-wall-t">
           <span className="hs-mark" aria-hidden="true">
             oliva
@@ -330,21 +335,18 @@ export default function HomePage() {
                     style={{ aspectRatio: '3/4' }}
                   >
                     <Image
-                      src="/images/foto-equipo.png"
-                      alt="Equipo de un negocio que usa OLIVA IA"
+                      src="/images/foto-equipo.jpg"
+                      alt="Equipo de un negocio riendo en una mesa de trabajo"
                       fill
                       sizes="(max-width: 899px) 50vw, 33vw"
                     />
-                    <figcaption>Clientes reales</figcaption>
+                    <figcaption>Negocios como el tuyo</figcaption>
                   </figure>
                 );
               if (w.kind === 'review') {
                 const r = homeReviews.items[w.i];
                 return (
-                  <blockquote key={idx} className={`hs-pin hs-quote q${w.i}`} data-g="pin">
-                    <span className="hs-stars" aria-label="5 de 5 estrellas">
-                      ★★★★★
-                    </span>
+                  <div key={idx} className={`hs-pin hs-quote q${w.i}`} data-g="pin">
                     <p>{r.quote}</p>
                     <footer>
                       <span className="hs-avatar">{r.initial}</span>
@@ -353,7 +355,7 @@ export default function HomePage() {
                         {r.org}
                       </span>
                     </footer>
-                  </blockquote>
+                  </div>
                 );
               }
               const q = homeQuick.items[w.i];
@@ -370,7 +372,61 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ---------- Comparar (web original) ---------- */}
+        {/* ---------- Familia OLIVA: marketing + web + IA ---------- */}
+        <section className="hs-bridge" aria-labelledby="hs-bridge-t">
+          <div className="hs-bridge-copy">
+            <span className="hs-eyebrow">{homeBridge.eyebrow}</span>
+            <h2 id="hs-bridge-t" className="hs-h2" data-g="split">
+              {homeBridge.title} <em>{homeBridge.accent}</em>
+            </h2>
+            <p className="hs-lead">{homeBridge.text}</p>
+            <div className="hs-actions">
+              <Link href="/agendar" className="hs-btn">
+                {homeBridge.cta} <Icon name="arrow" size={18} stroke={2.2} />
+              </Link>
+              {site.olivaMarketingUrl ? (
+                <a href={site.olivaMarketingUrl} className="hs-link" target="_blank" rel="noopener">
+                  Ver OLIVA MARKETING ↗
+                </a>
+              ) : null}
+              {site.olivaWebUrl ? (
+                <a href={site.olivaWebUrl} className="hs-link" target="_blank" rel="noopener">
+                  Ver OLIVA WEB ↗
+                </a>
+              ) : null}
+            </div>
+            <small className="hs-bridge-note">{homeBridge.note}</small>
+          </div>
+          <div className="hs-bridge-pair">
+            {(
+              [
+                [homeBridge.marketing, 'is-mkt'],
+                [homeBridge.web, 'is-web'],
+                [homeBridge.ia, 'is-ia'],
+              ] as const
+            ).map(([b, kind], i) => (
+              <Fragment key={b.name}>
+                {i > 0 && (
+                  <span className="hs-bridge-plus" aria-hidden="true">
+                    +
+                  </span>
+                )}
+                <article className={`hs-bridge-card ${kind}`}>
+                  <span className="hs-bridge-tag">{b.tag}</span>
+                  <h3>{b.name}</h3>
+                  <ul>
+                    {b.points.map((p) => (
+                      <li key={p}>
+                        <Icon name="check" size={13} stroke={3} />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Fragment>
+            ))}
+          </div>
+        </section>
 
         {/* ---------- 6. Cierre ---------- */}
         <section className="hs-close" aria-labelledby="hs-close-t">

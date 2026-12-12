@@ -23,7 +23,7 @@ export const globalStructuredData = {
       '@id': websiteId,
       name: 'OLIVA IA',
       url: absoluteUrl('/'),
-      inLanguage: 'es-MX',
+      inLanguage: 'es',
       publisher: { '@id': organizationId },
     },
   ],
@@ -48,14 +48,14 @@ export function pageStructuredData(path: Exclude<SeoPath, '/'>): Record<string, 
       url: absoluteUrl('/producto'),
       description: productoHero.text,
       publisher: { '@id': organizationId },
-      inLanguage: 'es-MX',
+      inLanguage: 'es',
     });
   if (path === '/dudas')
     graph.push({
       '@type': 'FAQPage',
       '@id': absoluteUrl('/dudas#faq'),
       url: absoluteUrl('/dudas'),
-      inLanguage: 'es-MX',
+      inLanguage: 'es',
       isPartOf: { '@id': websiteId },
       // El umbral de facturación está marcado como provisional en CONTENIDO_A_CONFIRMAR.md.
       // Las respuestas publicadas aquí siguen siendo exactamente las que muestra la UI.
@@ -73,7 +73,7 @@ export function pageStructuredData(path: Exclude<SeoPath, '/'>): Record<string, 
       '@id': absoluteUrl('/contacto#page'),
       url: absoluteUrl('/contacto'),
       name: seoPages[path].title,
-      inLanguage: 'es-MX',
+      inLanguage: 'es',
       about: { '@id': organizationId },
       isPartOf: { '@id': websiteId },
     });

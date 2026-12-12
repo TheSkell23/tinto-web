@@ -10,7 +10,6 @@ import { ScrollToGo } from '@/components/ScrollToGo';
 import { Accent, ClosingCard, Reveal, SectionTitle, V2Arrow } from '@/components/ui';
 import { Icon } from '@/components/Icons';
 import { dudasClosing, dudasHero, faqHelp, faqSection, humanCard } from '@/content/dudas';
-import { site } from '@/content/site';
 
 export const metadata = pageMetadata('/dudas');
 
@@ -35,16 +34,16 @@ export default function DudasPage() {
             <div className="cream v2-human">
               <div className="v2-human-photo">
                 <Image
-                  src="/images/foto-soporte.png"
+                  src="/images/foto-soporte-ancha.jpg"
                   alt={humanCard.alt}
-                  width={896}
-                  height={1200}
+                  width={1600}
+                  height={1000}
                   sizes="(max-width: 899px) 100vw, 30vw"
                 />
                 <div className="v2-human-badge">
                   <span aria-hidden="true" />
-                  <b>{site.advisor}</b>
-                  <small>Equipo OLIVA · en línea</small>
+                  <b>Equipo OLIVA</b>
+                  <small>en línea</small>
                 </div>
               </div>
               <div className="v2-human-body">

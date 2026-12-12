@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { bookingChannels, bookingWants, months, timeSlots, weekdays } from '@/content/agendar';
 import { bookingSchema, formatDay } from '@/lib/schemas';
 import { textSize, fieldSize, u } from '@/lib/u';
+import { cityName, colombiaHour, sameAsColombia, timeIn, visitorTz } from '@/lib/hours';
 
 const SEL = 'rgba(255,255,255,.98)';
 /* opción elegida: borde marrón (el color de los botones) con un halo suave */
@@ -129,6 +130,29 @@ const todayKey = () => {
 };
 
 /** Flujo de reserva: canal → día/hora → datos, con resumen y pantalla de confirmación. */
+/** Las horas de cita son de Colombia; si el visitante está en otra zona, le dice a qué hora le queda. */
+function SlotTimezoneNote({ slot }: { slot: string | null }) {
+  const [tz, setTz] = useState<string | null>(null);
+  useEffect(() => {
+    const v = visitorTz();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- la zona del visitante solo existe en el navegador
+    if (v && !sameAsColombia(v)) setTz(v);
+  }, []);
+  const city = tz ? cityName(tz) : '';
+  let local = '';
+  if (tz && slot) {
+    const [h, m] = slot.split(':').map(Number);
+    local = timeIn(colombiaHour(h, m), tz);
+  }
+  return (
+    <p style={{ margin: `${u(0.9)} 0 0`, fontSize: textSize(0.9), color: '#7a6a58' }}>
+      Horas de Colombia (GMT-5).
+      {tz && slot ? ` En tu hora (${city}), la cita de las ${slot} es a las ${local}.` : ''}
+      {tz && !slot ? ` Al elegir una hora te decimos a qué hora es en ${city}.` : ''}
+    </p>
+  );
+}
+
 export function BookingFlow() {
   const [ch, setCh] = useState(0);
   const [day, setDay] = useState(0);
@@ -440,6 +464,7 @@ export function BookingFlow() {
               );
             })}
           </div>
+          <SlotTimezoneNote slot={slot >= 0 ? timeSlots[slot] : null} />
         </Step>
 
         <Step
@@ -492,7 +517,7 @@ export function BookingFlow() {
                 autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+52 55 0000 0000"
+                placeholder="+57 300 123 4567"
                 style={inputSt}
               />
             </label>
@@ -636,7 +661,12 @@ export function BookingFlow() {
             ? 'Sin costo y sin compromiso de compra.'
             : slot < 0
               ? 'Elige un horario para continuar.'
-              : 'Escribe tu nombre y correo para confirmar.'}
+              : 'Escribe tu nombre y correo para confirmar.'}{' '}
+          Al confirmar aceptas el{' '}
+          <Link href="/privacidad" target="_blank" style={{ textDecoration: 'underline' }}>
+            Aviso de privacidad
+          </Link>
+          .
         </div>
         <div className="bk-inc">
           <b>Qué incluye</b>

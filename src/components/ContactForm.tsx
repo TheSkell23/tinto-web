@@ -173,7 +173,7 @@ export function ContactForm() {
                 inputMode="tel"
                 enterKeyHint="next"
                 autoComplete="tel"
-                placeholder="+52 55 0000 0000"
+                placeholder="+57 300 123 4567"
                 style={input}
               />
             </label>
@@ -296,7 +296,13 @@ export function ContactForm() {
                 →
               </span>
             </button>
-            <p className="cf-note">Sin compromiso. Tus datos solo se usan para responderte.</p>
+            <p className="cf-note">
+              Sin compromiso. Tus datos solo se usan para responderte (
+              <a href="/privacidad" target="_blank" style={{ textDecoration: 'underline' }}>
+                Aviso de privacidad
+              </a>
+              ).
+            </p>
           </div>
         </form>
       )}

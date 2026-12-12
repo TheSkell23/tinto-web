@@ -64,7 +64,7 @@ try {
       requestAnimationFrame(step);
     });
     const sorted = intervals.sort((a, b) => a - b);
-    const hero = [...document.images].find((x) => x.currentSrc.includes('hero-inicio'));
+    const hero = [...document.images].find((x) => x.currentSrc.includes('foto-escritorio'));
     const entry = hero && performance.getEntriesByName(hero.currentSrc).at(-1);
     return {
       cpuThrottle: 4,

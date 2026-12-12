@@ -1,0 +1,46 @@
+/* Páginas legales: una columna angosta, fácil de leer */
+.lg-body {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-block: clamp(8px, 2vw, 24px) clamp(64px, 8vw, 120px);
+  color: var(--body, #5a4a3a);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.lg-updated {
+  margin: 0 0 32px;
+  font-size: 14px;
+  color: var(--muted, #7a6a58);
+}
+.lg-body section + section {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(138, 90, 31, 0.14);
+}
+.lg-body h2 {
+  margin: 0 0 12px;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink, #2a1d12);
+}
+.lg-body p {
+  margin: 0 0 12px;
+}
+.lg-body ul {
+  margin: 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+.lg-body li::marker {
+  color: var(--orange, #e8782a);
+}
+.lg-body li + li {
+  margin-top: 6px;
+}
+@media (max-width: 899px) {
+  .lg-body {
+    font-size: 16px;
+  }
+}

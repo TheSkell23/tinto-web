@@ -1,3 +1,5 @@
+import { whatsappHref } from './site';
+
 export const dudasHero = {
   ghost: 'Pregunta lo que quieras',
   title: 'Resolvemos',
@@ -46,16 +48,28 @@ export const faqSection = {
       'Para negocios que ya venden y reciben mensajes todos los días: clínicas, tiendas en línea, inmobiliarias y despachos.',
     ],
     [
+      '¿Qué incluye el diagnóstico gratis?',
+      'Una videollamada de 30 minutos en la que revisamos cómo atiendes hoy, qué te quita más tiempo y qué conviene automatizar primero. Sales con un plan claro, sin compromiso.',
+    ],
+    [
       '¿Cómo empezamos?',
       'Con un diagnóstico gratis de 30 minutos para entender tu negocio y cómo trabajas hoy. De ahí sale un plan claro de qué automatizar primero.',
     ],
     [
       '¿Cuánto cuesta?',
-      'El diagnóstico es gratis. Después hay tres planes mensuales: Arranque ($4,900), Crecimiento ($9,900) y A la medida (a cotizar). Sin tarjeta y sin letra chica.',
+      'El diagnóstico es gratis. Después hay tres planes en dólares: Arranque ($800 USD al mes), Crecimiento ($1,200 USD al mes) y A la medida ($1,800 USD al mes). Te damos el equivalente en tu moneda. También puedes pagar el año completo: el mensual por 12. Los precios no incluyen IVA; lo revisamos en la reunión de diagnóstico.',
     ],
     [
       '¿En cuánto tiempo queda lista?',
       'Tu primera automatización queda funcionando en 1 a 2 semanas. Antes de lanzarla la probamos con casos reales, y luego la medimos y ajustamos cada mes.',
+    ],
+    [
+      '¿Qué pasa si la IA no sabe qué responder?',
+      'Le pasa la conversación a una persona de tu equipo con todo el contexto, para que el cliente no tenga que repetir nada.',
+    ],
+    [
+      '¿Necesito saber de tecnología?',
+      'No. Nosotros conectamos y probamos la IA; tú solo revisas los resultados. Te explicamos todo en español y sin tecnicismos.',
     ],
     [
       '¿Con qué herramientas se conecta?',
@@ -69,7 +83,7 @@ export const faqSection = {
 };
 
 export const humanCard = {
-  alt: 'Persona del equipo de OLIVA IA con audífonos sonriendo',
+  alt: 'Persona con audífonos sonriendo mientras atiende desde su escritorio',
   title: '¿Prefieres hablar con una persona?',
   text: 'Elige el canal que te quede mejor. Te respondemos en menos de 24 horas.',
   channels: [
@@ -78,7 +92,7 @@ export const humanCard = {
       name: 'WhatsApp',
       sub: 'Chat con el equipo',
       time: '~15 min',
-      href: '/contacto',
+      href: whatsappHref(),
     },
     {
       icon: 'mail',
@@ -90,7 +104,7 @@ export const humanCard = {
     {
       icon: 'phone',
       name: 'Llamada',
-      sub: 'Lun – Vie · 9:00 – 18:00',
+      sub: 'Lun – Vie · 9:00 – 18:00 (Colombia)',
       time: 'Agendar',
       href: '/agendar',
     },

@@ -80,7 +80,6 @@ export function HomeHeroMotion({ className, labelledBy, children }: Props) {
         const waBody = q('wa-body');
         const waStatus = q('wa-status');
         const toast = q('toast');
-        const squiggle = q<SVGPathElement>('squiggle');
         const eyebrow = q('eyebrow');
         const eyebrowFull = eyebrow.textContent ?? '';
         const lane = q('lane');
@@ -200,9 +199,6 @@ export function HomeHeroMotion({ className, labelledBy, children }: Props) {
         });
 
         /* ---------- Entrada ---------- */
-        const len = squiggle.getTotalLength();
-        gsap.set(squiggle, { strokeDasharray: len, strokeDashoffset: len });
-
         const start = contextSafe(() => {
           if (!alive) return;
           show();
@@ -224,7 +220,6 @@ export function HomeHeroMotion({ className, labelledBy, children }: Props) {
               { fontWeight: 800, scale: 1, autoAlpha: 1, rotate: 0, duration: 1.2, stagger: 0.09, ease: 'elastic.out(1,.5)' },
               '-=.35',
             )
-            .to(squiggle, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut' }, '-=.55')
             .from(q('wa'), { x: -40, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' }, '-=.6')
             .from([...el.querySelectorAll('[data-oh="btn"]'), q('note')], { y: 24, autoAlpha: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out' }, '-=.5')
             .from(q('logos'), { autoAlpha: 0, y: 16, duration: 0.8, ease: 'power2.out' }, '-=.5')

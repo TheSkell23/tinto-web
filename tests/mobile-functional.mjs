@@ -86,7 +86,7 @@ try {
   await page.getByRole('button', { name: 'Medir', exact: true }).tap();
   ok(
     'filtro del catálogo',
-    (await page.locator('[data-testid=catalog] article:visible').count()) === 1,
+    (await page.locator('[data-testid=catalog] article:visible').count()) === 4,
   );
   const table = page.locator('.mobile-scroll');
   await table.scrollIntoViewIfNeeded();

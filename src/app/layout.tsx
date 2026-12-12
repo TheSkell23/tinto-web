@@ -6,16 +6,22 @@ import type { Metadata, Viewport } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import { siteUrl } from '@/lib/site-url';
 import { Plus_Jakarta_Sans } from 'next/font/google';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
 import { OlivaNav } from '@/components/OlivaNav';
 import { MotionController } from '@/components/MotionController';
 import { RegisterSW } from '@/components/RegisterSW';
 import { ScrollProgress } from '@/components/ScrollProgress';
+import { ScrollSections } from '@/components/ScrollSections';
 import './globals.css';
 import './mobile.css';
 import '../../public/error-state.css';
 import './motion.css';
+import './scroll-snap.css';
+
+/** Analítica sin cookies (Plausible). Solo se carga si NEXT_PUBLIC_PLAUSIBLE_DOMAIN está definida. */
+const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN?.trim();
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -71,9 +77,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <MotionController />
         <MotionEnhancements />
         <RegisterSW />
+        <ScrollSections />
         <main id="contenido">{children}</main>
         <Footer />
         <OfflineSupport />
+        {plausibleDomain ? (
+          <Script
+            src="https://plausible.io/js/script.js"
+            data-domain={plausibleDomain}
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );

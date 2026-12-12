@@ -38,7 +38,7 @@ function ToolRow({ hidden }: { hidden?: boolean }) {
 
 /**
  * Hero de la portada (portado de la web estática de OLIVA IA): fondo pintado, titular en Plus Jakarta Sans con
- * "florece" subrayado, chat de WhatsApp que se escribe solo, tarjetas de cita y horas ahorradas,
+ * "florece" en color, chat de WhatsApp que se escribe solo, tarjetas de cita y horas ahorradas,
  * botones y cinta de herramientas. Las animaciones viven en `HomeHeroMotion` (cliente).
  */
 export function HomeHero() {
@@ -183,9 +183,6 @@ export function HomeHero() {
           {homeHero.title.line2}{' '}
           <span className="oh-bloom">
             <em>{homeHero.title.accent}</em>
-            <svg className="oh-squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-              <path data-oh="squiggle" d="M4 16 C 40 4, 70 22, 110 12 S 180 4, 220 14 S 280 18, 296 8" />
-            </svg>
           </span>
           .
         </h1>

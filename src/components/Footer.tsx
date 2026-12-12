@@ -53,58 +53,27 @@ const socials = [
   },
 ];
 
-const cols = [footerCols.producto, footerCols.explorar] as const;
+const cols = [footerCols.producto, footerCols.explorar, footerCols.conocenos] as const;
 
-/** Pie V2: tarjeta de malla durazno con "oliva" gigante de fondo, CTA, columnas de enlaces en vidrio y redes. */
+/** Pie V2: tarjeta durazno con bloque de marca (título, contacto, redes) a la izquierda,
+    tres columnas de enlaces a la derecha, línea legal y el "oliva" gigante completo como cierre. */
 export function Footer() {
   return (
     <footer className="v2f">
       <div className="v2f-card rv">
-        <span className="v2f-mark" aria-hidden="true">
-          oliva
-        </span>
-        <div className="v2f-top">
-          <div className="v2f-head">
+        <div className="v2f-main">
+          <div className="v2f-brand">
             <span className="v2-eyebrow">OLIVA IA</span>
             <p className="v2f-title">
               Tu aliado para <span className="v2-acc">automatizar con IA</span>
             </p>
-          </div>
-          <div className="v2f-cta">
-            <Link href="/contacto" className="v2-btn v2-btn-big">
-              Contactar
-              <V2Arrow />
-            </Link>
-            <Link href="/agendar" className="v2-btn v2-btn-w v2-btn-big">
-              Diagnóstico gratis
-            </Link>
-          </div>
-        </div>
-
-        <nav className="v2f-cols" aria-label="Pie de página">
-          {cols.map((c) => (
-            <div key={c.title} className="v2f-col">
-              <Link href={c.href} className="v2f-col-t">
-                {c.title}
-              </Link>
-              <ul>
-                {c.links.map((l) => (
-                  <li key={l.label}>
-                    <Link href={l.href}>{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
+            <div className="v2f-contact">
+              <a href={`mailto:${site.email}`} className="v2f-mail">
+                {site.email}
+                <V2Arrow />
+              </a>
+              <span>{site.hours}</span>
             </div>
-          ))}
-          <div className="v2f-col v2f-social">
-            <Link href={footerCols.conocenos.href} className="v2f-col-t">
-              {footerCols.conocenos.title}
-            </Link>
-            <p>
-              {site.email}
-              <br />
-              {site.hours}
-            </p>
             <div className="v2f-socs">
               {socials.map((s) => (
                 <a
@@ -122,15 +91,36 @@ export function Footer() {
               ))}
             </div>
           </div>
-        </nav>
+
+          <nav className="v2f-cols" aria-label="Pie de página">
+            {cols.map((c) => (
+              <div key={c.title} className="v2f-col">
+                <Link href={c.href} className="v2f-col-t">
+                  {c.title}
+                </Link>
+                <ul>
+                  {c.links.map((l) => (
+                    <li key={l.label}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
 
         <div className="v2f-legal">
           <span>{site.copyright}</span>
           <div>
-            <a href="#">Términos del servicio</a>
-            <a href="#">Política de privacidad</a>
+            <Link href="/terminos">Términos del servicio</Link>
+            <Link href="/privacidad">Aviso de privacidad</Link>
           </div>
         </div>
+
+        <span className="v2f-mark" aria-hidden="true">
+          oliva
+        </span>
       </div>
     </footer>
   );

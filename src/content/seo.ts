@@ -49,8 +49,22 @@ export const seoPages = {
     label: 'Agendar',
     priority: 0.3,
   },
+  '/privacidad': {
+    title: 'Aviso de privacidad',
+    description:
+      'Qué datos personales recaba OLIVA IA en sus formularios, para qué los usa y cómo conocer, corregir o borrar tus datos cuando quieras.',
+    label: 'Aviso de privacidad',
+    priority: 0.2,
+  },
+  '/terminos': {
+    title: 'Términos del servicio',
+    description:
+      'Condiciones para usar el sitio de OLIVA IA, agendar el diagnóstico gratis y contratar sus planes de automatización con IA.',
+    label: 'Términos',
+    priority: 0.2,
+  },
 } as const;
 export type SeoPath = keyof typeof seoPages;
 export const seoPaths = Object.keys(seoPages) as SeoPath[];
 // Actualizar solo al cambiar contenido público; no usar la fecha de cada visita/build.
-export const seoLastModified = '2026-11-30';
+export const seoLastModified = '2026-12-11';

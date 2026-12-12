@@ -64,7 +64,7 @@ try {
       );
     await p.goto(base + '/producto', { waitUntil: 'networkidle' });
     await p.getByRole('button', { name: 'Medir', exact: true }).click();
-    assert.equal(await p.locator('[data-testid=catalog] article:visible').count(), 1);
+    assert.equal(await p.locator('[data-testid=catalog] article:visible').count(), 4);
     await p.goto(base + '/dudas', { waitUntil: 'networkidle' });
     await p.getByRole('button', { name: '¿Cómo empezamos?', exact: true }).click();
     await p.waitForTimeout(500);

@@ -12,8 +12,6 @@ import { ScrollToGo } from '@/components/ScrollToGo';
 import {
   nosClosing,
   nosHero,
-  nosMilestones,
-  nosReviews,
   nosStory,
   nosTeams,
   nosValues,
@@ -37,12 +35,12 @@ const valueCols: Pin[][] = [
     { kind: 'stat', i: 0, count: true },
   ],
   [
-    { kind: 'photo', src: '/images/foto-soporte.png', alt: 'Persona del equipo atendiendo a un cliente', ratio: '1/1.12', tag: 'Cercanía', tilt: 'l' },
+    { kind: 'photo', src: '/images/foto-soporte.jpg', alt: 'Persona del equipo atendiendo a un cliente', ratio: '1/1.12', tag: 'Cercanía', tilt: 'l' },
     { kind: 'value', i: 1, tone: 'cream', h: 'm' },
   ],
   [
     { kind: 'value', i: 2, tone: 'mesh', h: 'l' },
-    { kind: 'photo', src: '/images/hero-inicio.jpg', alt: 'Persona trabajando con la IA desde su escritorio', ratio: '1/1', tag: 'Claridad' },
+    { kind: 'photo', src: '/images/foto-reportes.jpg', alt: 'Portátil con las gráficas de ventas de un negocio', ratio: '1/1', tag: 'Claridad' },
   ],
   [
     { kind: 'stat', i: 1, count: true },
@@ -88,15 +86,15 @@ const teamTilt = ['', '', ' tilt-r'] as const;
 const teamCols: Array<Array<{ kind: 'team'; i: number } | { kind: 'photo'; src: string; alt: string; ratio: string; tag: string; tilt?: boolean }>> = [
   [
     { kind: 'team', i: 0 },
-    { kind: 'photo', src: '/images/foto-equipo.png', alt: 'Equipo de OLIVA IA riendo en una mesa de trabajo', ratio: '4/4.6', tag: 'Producto e IA', tilt: true },
+    { kind: 'photo', src: '/images/foto-equipo.jpg', alt: 'Equipo riendo en una mesa de trabajo', ratio: '4/4.6', tag: 'Producto e IA', tilt: true },
   ],
   [
-    { kind: 'photo', src: '/images/hero-inicio.jpg', alt: 'Integrante del equipo de implementación conectando la IA desde su escritorio', ratio: '4/3.4', tag: 'Implementación' },
+    { kind: 'photo', src: '/images/foto-escritorio.jpg', alt: 'Integrante del equipo de implementación conectando la IA desde su escritorio', ratio: '4/3.4', tag: 'Implementación' },
     { kind: 'team', i: 1 },
   ],
   [
     { kind: 'team', i: 2 },
-    { kind: 'photo', src: '/images/foto-oficina.png', alt: 'Oficina revisando resultados de la IA', ratio: '3/3.4', tag: 'Acompañamiento' },
+    { kind: 'photo', src: '/images/foto-oficina.jpg', alt: 'Oficina revisando resultados de la IA', ratio: '3/3.4', tag: 'Acompañamiento' },
   ],
 ];
 
@@ -152,8 +150,8 @@ export default function NosotrosPage() {
         <section className="hs-for nos-story" aria-labelledby="nos-story-t" data-g="for">
           <div className="hs-for-photo" data-g="for-photo">
             <Image
-              src="/images/foto-corredora.png"
-              alt="Integrante de OLIVA IA trabajando con la IA"
+              src="/images/foto-corredora.jpg"
+              alt="Equipo revisando gráficas en sus computadoras"
               fill
               sizes="(max-width: 899px) 100vw, 45vw"
               style={{ objectFit: 'cover', objectPosition: '50% 40%' }}
@@ -179,45 +177,6 @@ export default function NosotrosPage() {
               <Link href="/contacto" className="hs-link">
                 Hablar con nosotros →
               </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- 3. Hitos: línea de tiempo + paisaje ---------- */}
-        <section className="nos-time" aria-labelledby="nos-time-t" data-n="time">
-          <header className="hs-board-head nos-time-head">
-            <div>
-              <span className="hs-eyebrow">{nosMilestones.ghost}</span>
-              <h2 id="nos-time-t" className="hs-h2" data-g="split">
-                {nosMilestones.title}
-              </h2>
-            </div>
-            <p className="hs-lead">{nosMilestones.sub}</p>
-          </header>
-          <div className="nos-tl-wrap">
-          <span className="nos-tl-line" aria-hidden="true">
-            <i data-n="tl-line" />
-          </span>
-          <ol className="nos-tl">
-            {nosMilestones.items.map(([y, t, d], i) => (
-              <li key={y} className={`nos-tl-item${i === nosMilestones.items.length - 1 ? ' now' : ''}`} data-n="tl-item">
-                <span className="nos-tl-dot" aria-hidden="true" />
-                <span className="nos-tl-year">{y}</span>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </li>
-            ))}
-          </ol>
-          </div>
-          <div className="nos-land" aria-hidden="true">
-            <div className="nos-land-img" data-n="land">
-              <Image
-                src="/images/jinetes-desierto.jpg"
-                alt=""
-                fill
-                sizes="(max-width: 899px) 180vw, 110vw"
-                style={{ objectFit: 'cover', objectPosition: '50% 100%' }}
-              />
             </div>
           </div>
         </section>
@@ -274,7 +233,7 @@ export default function NosotrosPage() {
           </h2>
           <div className="nos-coffee-img" data-n="coffee-img">
             <Image
-              src="/images/cafecito-conversacion.jpg"
+              src="/images/foto-cafeteria.jpg"
               alt={nosStory.coffeeAlt}
               fill
               sizes="(max-width: 899px) 100vw, 80vw"
@@ -283,42 +242,7 @@ export default function NosotrosPage() {
           </div>
         </section>
 
-        {/* ---------- 6. Reseñas: muro ---------- */}
-        <section className="hs-wall-wrap nos-reviews" aria-labelledby="nos-rev-t">
-          <span className="hs-mark" aria-hidden="true">
-            oliva
-          </span>
-          <header className="hs-board-head">
-            <div>
-              <span className="hs-eyebrow">{nosReviews.ghost}</span>
-              <h2 id="nos-rev-t" className="hs-h2" data-g="split">
-                {nosReviews.title}
-              </h2>
-            </div>
-            <Link href="/agendar" className="hs-link">
-              Diagnóstico gratis →
-            </Link>
-          </header>
-          <div className="hs-wall">
-            {nosReviews.items.map(([q, n, r], i) => (
-              <blockquote key={n} className={`hs-pin hs-quote q${i}`} data-g="pin">
-                <span className="hs-stars" aria-label="5 de 5 estrellas">
-                  ★★★★★
-                </span>
-                <p>{q}</p>
-                <footer>
-                  <span className="hs-avatar">{n.charAt(0)}</span>
-                  <span>
-                    <b>{n}</b>
-                    {r}
-                  </span>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-        </section>
-
-        {/* ---------- 7. Cierre ---------- */}
+        {/* ---------- 6. Cierre ---------- */}
         <section className="hs-close" aria-labelledby="nos-close-t">
           <div className="hs-marquee" aria-hidden="true">
             <span data-g="marquee-a">

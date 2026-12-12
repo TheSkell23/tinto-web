@@ -19,7 +19,7 @@ export function pageMetadata(path: SeoPath): Metadata {
     alternates: { canonical: absoluteUrl(path) },
     openGraph: {
       type: 'website',
-      locale: 'es_MX',
+      locale: 'es_LA',
       siteName: 'OLIVA IA',
       url: absoluteUrl(path),
       title: fullTitle,

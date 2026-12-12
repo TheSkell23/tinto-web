@@ -178,6 +178,12 @@
 }
 
 /* ================= 1. Pasos ================= */
+/* Envoltorio del recorrido horizontal: HomeMotion le da la altura del recorrido y la sección
+   queda sticky (sin pin de GSAP, que al pasar a position:fixed provoca saltos de diseño). */
+.hs-steps-pin.is-sticky > .hs-steps {
+  position: sticky;
+  top: 0;
+}
 .hs-steps {
   position: relative;
   display: grid;
@@ -895,18 +901,27 @@
 }
 
 
-/* Las tarjetas de los pasos se deslizan solo dentro de su columna (no tapan el título) */
+/* Las tarjetas de los pasos se deslizan solo dentro de su columna (no tapan el título).
+   Solo se recorta en horizontal (la sombra de las tarjetas no se corta arriba/abajo) y el borde
+   izquierdo se difumina: antes el recorte duro partía las tarjetas y dejaba un rectángulo de sombra. */
 .hs-steps-clip {
   min-width: 0;
   overflow: hidden;
-  padding: 40px 0 60px;
-  margin: -40px 0 -60px;
+  overflow-x: clip;
+  overflow-y: visible;
+  /* el difuminado (88px) queda a la izquierda de la primera tarjeta: en reposo se ve completa */
+  padding: 40px 0 60px 88px;
+  margin: -40px 0 -60px -88px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 88px);
+  mask-image: linear-gradient(to right, transparent 0, #000 88px);
 }
 @media (max-width: 899px) {
   .hs-steps-clip {
     overflow: visible;
     padding: 0;
     margin: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -976,5 +991,140 @@
 @media (max-width: 899px) {
   .hs-mark {
     display: none;
+  }
+}
+
+/* ================= Familia OLIVA: marketing + web + IA =================
+   Texto arriba y las tres tarjetas en fila, unidas por un "+" (marketing atrae → web convence → IA atiende). */
+.hs-bridge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  padding: clamp(56px, 7vw, 112px) var(--gut);
+}
+.hs-bridge-copy {
+  max-width: 760px;
+}
+.hs-bridge-note {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hs-bridge-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(10px, 1.2vw, 18px);
+  align-items: center;
+}
+.hs-bridge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: stretch;
+  padding: clamp(22px, 2.2vw, 32px);
+  border-radius: calc(var(--r) * 1.3);
+}
+.hs-bridge-card.is-mkt {
+  background: linear-gradient(150deg, #ff9a52, #e8682a 55%, #c94f2c);
+  color: #fff;
+  box-shadow: 0 30px 60px -28px rgba(201, 79, 44, 0.65);
+  rotate: -2deg;
+}
+.hs-bridge-card.is-web {
+  background: linear-gradient(160deg, #5a4630, #2a1d12);
+  color: #fff4e6;
+  box-shadow: 0 30px 60px -28px rgba(42, 29, 18, 0.6);
+  rotate: 1.5deg;
+  translate: 0 14px;
+}
+.hs-bridge-card.is-ia {
+  background: var(--mesh);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  rotate: -1.5deg;
+}
+.hs-bridge-tag {
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.85);
+  color: #8a5a1f;
+}
+.is-web .hs-bridge-tag {
+  background: rgba(255, 244, 230, 0.14);
+  color: #ffd9b0;
+}
+.is-mkt .hs-bridge-tag {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.hs-bridge-card h3 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.hs-bridge-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.hs-bridge-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.hs-bridge-card li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--orange);
+}
+.is-web li svg {
+  color: #ffb27a;
+}
+.is-mkt li svg {
+  color: #fff;
+}
+/* el "+" entre tarjetas */
+.hs-bridge-plus {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 12px 28px -8px rgba(42, 29, 18, 0.35);
+  border: 1px solid rgba(138, 90, 31, 0.14);
+}
+@media (max-width: 899px) {
+  .hs-bridge {
+    padding: 56px 20px;
+  }
+  .hs-bridge-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    justify-items: center;
+  }
+  .hs-bridge-card {
+    width: 100%;
+  }
+  .hs-bridge-card.is-mkt,
+  .hs-bridge-card.is-web,
+  .hs-bridge-card.is-ia {
+    rotate: 0deg;
+    translate: none;
   }
 }

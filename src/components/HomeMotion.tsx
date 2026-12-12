@@ -44,7 +44,8 @@ export function HomeMotion() {
   useGSAP(() => {
     const root = ref.current?.closest<HTMLElement>('[data-home-sections]');
     if (!root) return;
-    const q = <T extends Element = HTMLElement>(s: string) => Array.from(root.querySelectorAll<T & Element>(s)) as T[];
+    const q = <T extends Element = HTMLElement>(s: string) =>
+      Array.from(root.querySelectorAll<T & Element>(s)) as T[];
 
     // Guardar el HTML original de los títulos para restaurarlo al desmontar.
     const splitTargets = q<HTMLElement>('[data-g="split"], [data-g="words"]');
@@ -77,17 +78,30 @@ export function HomeMotion() {
         /* ---- 1. Pasos ---- */
         const steps = root.querySelector<HTMLElement>('[data-g="steps"]');
         const track = root.querySelector<HTMLElement>('[data-g="steps-track"]');
-        if (steps && track) {
+        const stepsPin = root.querySelector<HTMLElement>('[data-g="steps-pin"]');
+        let resetStepsPin = () => {};
+        if (steps && track && stepsPin) {
           if (desktop) {
             const distance = () =>
               Math.max(0, track.offsetLeft + track.scrollWidth - steps.clientWidth);
+            /* Sin pin de GSAP (pasar a position:fixed provoca saltos de diseño/CLS al entrar y salir):
+               la sección es sticky dentro de .hs-steps-pin, que mide lo que dura el recorrido. */
+            const setPinHeight = () => {
+              stepsPin.style.height = `${steps.offsetHeight + distance() + window.innerHeight * 0.4}px`;
+            };
+            setPinHeight();
+            ScrollTrigger.addEventListener('refreshInit', setPinHeight);
+            resetStepsPin = () => {
+              ScrollTrigger.removeEventListener('refreshInit', setPinHeight);
+              stepsPin.style.height = '';
+            };
+            stepsPin.classList.add('is-sticky');
             const tl = gsap.timeline({
               defaults: { ease: 'none' },
               scrollTrigger: {
-                trigger: steps,
+                trigger: stepsPin,
                 start: 'top top',
-                end: () => `+=${distance() + window.innerHeight * 0.4}`,
-                pin: true,
+                end: 'bottom bottom',
                 scrub: 0.8,
                 invalidateOnRefresh: true,
               },
@@ -143,7 +157,12 @@ export function HomeMotion() {
               yPercent: 6,
               scale: 1,
               ease: 'none',
-              scrollTrigger: { trigger: banner, start: 'top bottom', end: 'bottom top', scrub: true },
+              scrollTrigger: {
+                trigger: banner,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
             },
           );
           q<HTMLElement>('[data-g="words"]').forEach((el) => {
@@ -194,7 +213,12 @@ export function HomeMotion() {
             gsap.to(col, {
               y: speeds[i % speeds.length],
               ease: 'none',
-              scrollTrigger: { trigger: board, start: 'top bottom', end: 'bottom top', scrub: true },
+              scrollTrigger: {
+                trigger: board,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
             });
           });
         }
@@ -236,7 +260,12 @@ export function HomeMotion() {
             {
               xPercent: 0,
               ease: 'none',
-              scrollTrigger: { trigger: close, start: 'top bottom', end: 'bottom top', scrub: true },
+              scrollTrigger: {
+                trigger: close,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
             },
           );
           gsap.from(q('[data-g="cta"]'), {
@@ -251,6 +280,8 @@ export function HomeMotion() {
 
         return () => {
           splitTargets.forEach((el, i) => (el.innerHTML = originals[i]));
+          resetStepsPin();
+          stepsPin?.classList.remove('is-sticky');
         };
       },
     );

@@ -2,13 +2,13 @@ export const nosHero = {
   ghost: 'Nuestra historia',
   title: 'Creemos que tu negocio',
   accent: 'no debería vivir en el chat.',
-  text: 'Somos un equipo de desarrolladores, especialistas en IA y gente de negocio que pone a la IA a hacer el trabajo repetitivo por ti.',
+  text: 'Somos un equipo de desarrolladores, especialistas en IA y gente de negocio. Ponemos a la IA a hacer el trabajo repetitivo para que tú vuelvas a atender a tus clientes.',
   stats: [
     ['24/7', 'atención con IA'],
     ['11', 'herramientas'],
-    ['2024', 'desde'],
+    ['30 min', 'diagnóstico gratis'],
   ] as const,
-  alt: 'Equipo riendo alrededor de una mesa de trabajo con tazas en la mano',
+  alt: 'Equipo riendo alrededor de una mesa de trabajo',
   chips: [
     ['ATENCIÓN', '24/7'],
     ['HERRAMIENTAS', '11'],
@@ -27,26 +27,6 @@ export const nosValues = {
       'Cercanía',
       'Hablamos sin tecnicismos. Cada cliente habla con una persona, no con un formulario.',
     ],
-  ],
-};
-
-export const nosMilestones = {
-  ghost: 'Desde 2024',
-  title: 'De un WhatsApp saturado a todo México',
-  sub: 'Algunos hitos que nos trajeron hasta aquí.',
-  items: [
-    [
-      '2024',
-      'Nace OLIVA IA',
-      'Un WhatsApp lleno de mensajes sin contestar y una idea: que la IA respondiera. Así nacieron nuestros primeros asistentes.',
-    ],
-    [
-      '2025',
-      'Agenda y cobros',
-      'Sumamos agenda y cobros automáticos, e integraciones con HubSpot, Shopify y Stripe.',
-    ],
-    ['2026', 'Acompañamiento', 'Medimos y ajustamos cada mes la IA de cada negocio.'],
-    ['Hoy', 'Más negocios', 'Clínicas, tiendas y despachos en México con su IA trabajando 24/7.'],
   ],
 };
 
@@ -86,36 +66,11 @@ export const nosStory = {
     '. Ponemos a la IA a hacer lo repetitivo para cuidar tu tiempo, tus clientes y tu ritmo.',
   coffeeTitle: 'Todo empieza con una',
   coffeeAccent: 'buena conversación.',
-  coffeeAlt: 'Dos personas conversando frente a frente en una mesa de trabajo',
-};
-
-export const nosReviews = {
-  ghost: 'Reseñas',
-  title: 'Lo que dicen los negocios que ya la usan',
-  items: [
-    [
-      '“Dejamos de perder citas por no contestar a tiempo desde la primera semana.”',
-      'Paula R.',
-      'Dentista',
-    ],
-    [
-      '“La IA contesta las preguntas de siempre. Termino el día sabiendo qué vender mañana.”',
-      'Daniel R.',
-      'Tienda en línea',
-    ],
-    ['“Los recordatorios de cita fueron el mejor cambio de este año.”', 'Laura P.', 'Consultorio'],
-    ['“La primera automatización quedó lista en una semana.”', 'Andrés V.', 'Inmobiliaria'],
-    ['“El diagnóstico fue gratis y salí con un plan claro. Cumplen.”', 'Camila T.', 'Despacho contable'],
-    [
-      '“Pusimos a la IA a dar seguimiento y las ventas subieron enseguida.”',
-      'Mateo G.',
-      'Dueño de tienda en línea',
-    ],
-  ],
+  coffeeAlt: 'Dos personas conversando en una cafetería frente a un portátil',
 };
 
 export const nosClosing = {
   title: 'Platiquemos por videollamada.',
   accent: 'Tu diagnóstico es gratis.',
-  text: 'Atendemos en línea en todo México · Lun – Vie 9:00 – 18:00',
+  text: 'Atendemos en línea en toda América · Lun – Vie 9:00 – 18:00, hora de Colombia',
 };

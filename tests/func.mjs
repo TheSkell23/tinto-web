@@ -11,19 +11,21 @@ const errs = [];
 page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 page.on('pageerror', (e) => errs.push(String(e)));
 
-// navegación por el menú + ?go=
+// navegación: barra superior y enlace del pie con ?go=
 await page.goto(base + '/');
-await page.click('header nav button[aria-label^="Abrir opciones de Producto"]');
-await page.click('a:has-text("Planes y precios")');
+await page.click('nav[aria-label="Principal"] a:has-text("Servicios")');
+await page.waitForURL(/\/producto$/);
+ok('barra superior lleva a Servicios', true);
+await page.click('footer a:has-text("Atención 24/7")');
 await page.waitForURL(/producto\?go=/);
 await page.waitForTimeout(2200);
 const top = await page.evaluate(() => {
   const h = [...document.querySelectorAll('h2,h3')].find((x) =>
-    x.textContent.startsWith('Planes claros'),
+    x.textContent.startsWith('Elige tu servicio'),
   );
   return Math.round(h.getBoundingClientRect().top);
 });
-ok('?go= lleva a "Planes claros" (top≈140, real ' + top + ')', top > 100 && top < 190);
+ok('?go= lleva a "Elige tu servicio" (real ' + top + ')', top > 40 && top < 260);
 
 // filtro de catálogo
 await page.goto(base + '/producto');
@@ -34,7 +36,7 @@ const vis = await page.evaluate(
       (a) => getComputedStyle(a).display !== 'none',
     ).length,
 );
-ok('filtro Medir muestra 1 tarjeta (' + vis + ')', vis === 1);
+ok('filtro Medir muestra 4 tarjetas (' + vis + ')', vis === 4);
 await page.click('button:has-text("Todos")');
 
 // chat y FAQ
@@ -47,7 +49,7 @@ await page.waitForFunction(() => document.querySelectorAll('[data-from=bot]').le
   timeout: 3000,
 });
 const txt = await page.textContent('#chat-scroll');
-ok('respuesta de precios', txt.includes('$129.000'));
+ok('respuesta de precios', txt.includes('$800'));
 await page.click('button:has-text("¿Cómo empezamos?")');
 const open = await page.evaluate(
   () =>
@@ -108,18 +110,18 @@ const m = await b.newContext({ viewport: { width: 390, height: 844 } });
 const mp = await m.newPage();
 mp.on('console', (x) => x.type() === 'error' && errs.push('móvil: ' + x.text()));
 await mp.goto(base + '/');
-await mp.click('button[aria-label="Abrir menú"]');
-const hid = () => mp.getAttribute('#mobile-menu', 'aria-hidden');
-await mp.waitForTimeout(400);
-ok('menú móvil abre', (await hid()) === 'false');
-await mp.keyboard.press('Escape');
-await mp.waitForTimeout(200);
-ok('Esc cierra', (await hid()) === 'true');
-await mp.click('button[aria-label="Abrir menú"]');
-await mp.click('#mobile-menu a:has-text("Valores")');
-await mp.waitForURL(/nosotros/);
-await mp.waitForTimeout(500);
-ok('navegar cierra el menú', (await hid()) === 'true');
+// en móvil el dock aparece al bajar por la página
+await mp.mouse.wheel(0, 1600);
+await mp.waitForTimeout(1200);
+const dock = mp.locator('nav[aria-label="Secciones"]');
+ok('dock móvil aparece al bajar', await dock.isVisible());
+await dock.locator('a[aria-label="Servicios"]').click();
+await mp.waitForURL(/producto/);
+ok('dock lleva a Servicios', true);
+// páginas legales enlazadas desde el pie
+await mp.click('footer a:has-text("Aviso de privacidad")');
+await mp.waitForURL(/privacidad/);
+ok('pie lleva al Aviso de privacidad', (await mp.textContent('h1')).includes('privacidad'));
 ok('consola sin errores ' + JSON.stringify(errs), errs.length === 0);
 console.log(results.join('\n'));
 await b.close();

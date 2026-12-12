@@ -1,0 +1,165 @@
+/* Catálogo de servicios (/producto): visual de cada tarjeta.
+   La caja es su propio contenedor (container-type: size), así que todo se mide en cqh
+   (alto de la caja) y escala con la tarjeta, no con la sección. Etiqueta, dibujo y categoría
+   van en tres filas de una grilla: nada se encima. */
+.pc-media {
+  container-type: size;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  text-align: left;
+}
+/* Las unidades cq de un elemento se miden contra su contenedor ancestro, no contra sí mismo:
+   por eso el relleno y la grilla van en este hijo y no en .pc-media. */
+.pc-in {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 4cqh;
+  height: 100%;
+  padding: 6cqh 7cqh;
+}
+.pc-tag {
+  justify-self: start;
+  padding: 2.2cqh 5cqh;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #8a5a1f;
+  font-size: max(11px, 7.5cqh);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pc-cat {
+  font-size: max(10px, 6cqh);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgba(138, 90, 31, 0.7);
+}
+/* Laptop chica: 4 columnas dejan tarjetas de ~170px; en 2 columnas respiran */
+@media (min-width: 900px) and (max-width: 1199px) {
+  [data-testid='catalog'].rg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* más ancha que alta: el dibujo no le gana al texto de la tarjeta */
+  [data-testid='catalog'] .pc-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+.pc-visual {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Atender: canales */
+.pc-chips {
+  flex-direction: column;
+  gap: 3cqh;
+}
+.pc-chip {
+  display: flex;
+  align-items: center;
+  gap: 3cqh;
+  padding: 2.6cqh 6cqh;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 10px rgba(80, 50, 20, 0.1);
+  color: #2a1d12;
+  font-size: max(11px, 7.5cqh);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pc-chip i {
+  width: 4cqh;
+  height: 4cqh;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+/* Agendar: puntaje */
+.pc-ring {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  max-height: 58cqh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#e8782a 0 var(--pct, 84%), rgba(255, 255, 255, 0.75) 0);
+}
+.pc-ring > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+}
+.pc-ring b {
+  font-size: 14cqh;
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.pc-ring small {
+  max-width: 90%;
+  text-align: center;
+  line-height: 1.1;
+  font-size: max(8px, 4cqh);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #7a6a58;
+}
+
+/* Seguir: tablero */
+.pc-board {
+  align-items: flex-start;
+  gap: 4cqh;
+}
+.pc-board > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqh;
+}
+.pc-board span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: max(9px, 5cqh);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #8a5a1f;
+}
+.pc-board i {
+  height: var(--h);
+  border-radius: 2.4cqh;
+  background: rgba(255, 255, 255, var(--a));
+  box-shadow: 0 3px 8px rgba(80, 50, 20, 0.1);
+}
+
+/* Medir: barras */
+.pc-bars {
+  align-items: flex-end;
+  gap: 4cqh;
+  height: 100%;
+  padding-inline: 2cqh;
+}
+.pc-bars i {
+  flex: 1;
+  height: var(--h);
+  border-radius: 2.4cqh 2.4cqh 1cqh 1cqh;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 8px rgba(80, 50, 20, 0.1);
+}
+.pc-bars i:last-child {
+  background: linear-gradient(180deg, #ff8a3d, #ff9d86);
+}

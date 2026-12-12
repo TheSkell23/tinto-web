@@ -15,6 +15,8 @@ import {
   crmBoard,
   dashboard,
   features,
+  formatPrice,
+  MONTHS_PER_YEAR,
   plans,
   principles,
   problems,
@@ -115,8 +117,8 @@ const boardCols: Pin[][] = [
     { kind: 'conn', i: 0 },
     {
       kind: 'photo',
-      src: '/images/foto-oficina.png',
-      alt: 'Oficina trabajando con la IA',
+      src: '/images/foto-agenda.jpg',
+      alt: 'Persona organizando sus citas en la agenda con el celular a la mano',
       ratio: '3/4',
       tag: 'Sin tecnicismos',
     },
@@ -124,8 +126,8 @@ const boardCols: Pin[][] = [
   [
     {
       kind: 'photo',
-      src: '/images/foto-equipo.png',
-      alt: 'Equipo de un negocio revisando su asistente de IA',
+      src: '/images/foto-clinica.jpg',
+      alt: 'Recepción de una clínica dental atendiendo a un paciente',
       ratio: '3/4',
       tag: 'Tu equipo',
     },
@@ -137,8 +139,8 @@ const boardCols: Pin[][] = [
     { kind: 'idea', i: 3, tone: 'cream', h: 'l' },
     {
       kind: 'photo',
-      src: '/images/cafecito-conversacion.jpg',
-      alt: 'Conversación con un cliente',
+      src: '/images/foto-mensajes.jpg',
+      alt: 'Manos contestando el chat de un cliente en el celular',
       ratio: '4/3',
       tag: 'Tu forma de atender',
     },
@@ -269,11 +271,11 @@ export default function ProductoPage() {
           <div className="pp-pain-grid">
             <figure className="pp-pain-photo" data-pg="reveal">
               <Image
-                src="/images/foto-soporte.png"
-                alt="Persona atendiendo mensajes de clientes"
+                src="/images/foto-agobio.jpg"
+                alt="Persona agobiada frente a su portátil, con el celular y sus pendientes sobre la mesa"
                 fill
                 sizes="(max-width: 899px) 100vw, 40vw"
-                style={{ objectFit: 'cover', objectPosition: '50% 30%' }}
+                style={{ objectFit: 'cover', objectPosition: '50% 50%' }}
               />
             </figure>
             <ol className="pp-pain-list">
@@ -611,11 +613,18 @@ export default function ProductoPage() {
               </h2>
               <p className="hs-lead">{plans.sub}</p>
             </div>
-            <div className="pp-period" aria-hidden="true">
-              <span className="on">Mensual</span>
-              <span>Anual</span>
-              <span className="pp-pill">Ahorra 20%</span>
-            </div>
+            {/* Sin JS: los radios cambian qué precio se ve (CSS :has en producto.css) */}
+            <fieldset className="pp-period">
+              <legend className="pp-sr">Forma de pago</legend>
+              <label>
+                <input type="radio" name="pp-period" value="mensual" defaultChecked />
+                <span>Mensual</span>
+              </label>
+              <label>
+                <input type="radio" name="pp-period" value="anual" id="pp-anual" />
+                <span>Anual</span>
+              </label>
+            </fieldset>
           </header>
 
           <div className="pp-plan-grid">
@@ -631,8 +640,14 @@ export default function ProductoPage() {
                 </div>
                 <p className="pp-plan-desc">{p.desc}</p>
                 <div className="pp-plan-price">
-                  <b>{p.price}</b>
-                  {p.price !== 'A cotizar' && <span> / mes</span>}
+                  <p className="pp-per-m">
+                    <b>{formatPrice(p.monthly)}</b>
+                    <span> USD / mes</span>
+                  </p>
+                  <p className="pp-per-y">
+                    <b>{formatPrice(p.monthly * MONTHS_PER_YEAR)}</b>
+                    <span> USD / año</span>
+                  </p>
                 </div>
                 <Link href="/agendar" className={p.featured ? 'pp-plan-btn light' : 'pp-plan-btn'}>
                   Elegir plan <Icon name="arrow" size={16} stroke={2.2} />
@@ -651,6 +666,7 @@ export default function ProductoPage() {
               </article>
             ))}
           </div>
+          <p className="pp-plans-note">{plans.note}</p>
 
           <div className="pp-cmp-wrap">
             <div className="pp-cmp-head">
@@ -668,7 +684,12 @@ export default function ProductoPage() {
                   {compare.head.map((h, i) => (
                     <div key={h} role="columnheader" className={i === 1 ? 'hot' : undefined}>
                       <b>{h}</b>
-                      <span className="pp-cmp-price">{compare.prices[i]}</span>
+                      <span className="pp-cmp-price pp-per-m">
+                        {formatPrice(compare.monthly[i])} USD / mes
+                      </span>
+                      <span className="pp-cmp-price pp-per-y">
+                        {formatPrice(compare.monthly[i] * MONTHS_PER_YEAR)} USD / año
+                      </span>
                     </div>
                   ))}
                 </div>

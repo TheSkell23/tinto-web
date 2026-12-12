@@ -3,7 +3,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { pageStructuredData } from '@/lib/structured-data';
 import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { ContactForm } from '@/components/ContactForm';
+import { HoursByCountry } from '@/components/HoursByCountry';
 import { Icon } from '@/components/Icons';
 import { ScrollToGo } from '@/components/ScrollToGo';
 import { Accent, Reveal, SectionTitle, V2Arrow } from '@/components/ui';
@@ -12,6 +14,27 @@ import { contactoChannels, contactoCta, contactoHero, contactoWays } from '@/con
 export const metadata = pageMetadata('/contacto');
 
 const tilts = ['tilt-l', '', 'tilt-r'];
+
+/** Botón de cada canal: WhatsApp en otra pestaña, correo con mailto y páginas internas con Link. */
+function ContactLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  if (href.startsWith('http'))
+    return (
+      <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  if (href.startsWith('mailto:'))
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 export default function ContactoPage() {
   const m = contactoCta.mock;
@@ -75,9 +98,9 @@ export default function ContactoPage() {
                   </div>
                   <h3>{w.title}</h3>
                   <p>{w.text}</p>
-                  <a href="#form" className="v2-link" data-i={i}>
+                  <ContactLink href={w.href} className="v2-link">
                     {w.cta.replace(/\s*→\s*$/, '')}
-                  </a>
+                  </ContactLink>
                 </article>
               </Reveal>
             ))}
@@ -108,17 +131,21 @@ export default function ContactoPage() {
                     <span className="v2-tag">{c.tag}</span>
                   </div>
                   <h3>{c.title}</h3>
-                  <dl className="v2-rows">
-                    {c.rows.map(([a, b]) => (
-                      <div key={a}>
-                        <dt>{a}</dt>
-                        <dd>{b}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <a href="#form" className="v2-link">
+                  {'hours' in c && c.hours ? (
+                    <HoursByCountry />
+                  ) : (
+                    <dl className="v2-rows">
+                      {c.rows.map(([a, b]) => (
+                        <div key={a}>
+                          <dt>{a}</dt>
+                          <dd>{b}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  <ContactLink href={c.href} className="v2-link">
                     {c.cta.replace(/\s*→\s*$/, '')}
-                  </a>
+                  </ContactLink>
                 </article>
               </Reveal>
             ))}

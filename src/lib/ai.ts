@@ -10,7 +10,7 @@ export const FALLBACK_ERROR =
 const RULES: Array<[RegExp, string]> = [
   [
     /precio|plan|cuesta|costo|cu[aá]nto cobran|tarifa/,
-    'El diagnóstico es gratis. Después hay tres planes mensuales: Arranque ($4,900), Crecimiento ($9,900) y A la medida (a cotizar). Sin tarjeta y sin letra chica.',
+    'El diagnóstico es gratis. Después hay tres planes en dólares: Arranque ($800 USD al mes), Crecimiento ($1,200 USD al mes) y A la medida ($1,800 USD al mes). Te damos el equivalente en tu moneda. También puedes pagar el año completo: el mensual por 12. Los precios no incluyen IVA; lo revisamos en la reunión de diagnóstico.',
   ],
   [
     /gratis|prueba|compromiso/,
@@ -31,6 +31,14 @@ const RULES: Array<[RegExp, string]> = [
   [
     /cu[aá]nto tiempo|cu[aá]ndo|lista|tarda|semana|implementa/,
     'Tu primera automatización queda funcionando en 1 a 2 semanas. Antes de lanzarla la probamos con casos reales, y luego la medimos y ajustamos cada mes.',
+  ],
+  [
+    /persona|humano|asesor|no sabe|equivoca/,
+    'Si la IA no sabe qué responder, le pasa la conversación a una persona de tu equipo con todo el contexto, para que el cliente no repita nada.',
+  ],
+  [
+    /tecnolog|t[eé]cnic|complicad|dif[ií]cil/,
+    'No necesitas saber de tecnología: nosotros conectamos y probamos la IA, y te explicamos todo en español y sin tecnicismos.',
   ],
   [
     /qu[eé] hace|qu[eé] puede|hacer|automatiz|negocio|servicio|cobr|factur|reporte/,

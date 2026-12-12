@@ -37,8 +37,8 @@ const columns: Pin[][] = [
     { kind: 'stat', i: 0, o: 2 },
     {
       kind: 'photo',
-      src: '/images/cafecito-conversacion.jpg',
-      alt: 'Conversación con un cliente en una cafetería',
+      src: '/images/foto-mensajes.jpg',
+      alt: 'Manos contestando el chat de un cliente en el celular',
       ratio: '1/1',
       tag: 'Cada mensaje cuenta',
       o: 5,
@@ -52,7 +52,7 @@ const columns: Pin[][] = [
   [
     {
       kind: 'photo',
-      src: '/images/foto-soporte.png',
+      src: '/images/foto-soporte.jpg',
       alt: 'Persona atendiendo a clientes desde su computadora',
       ratio: '4/4.2',
       tag: 'Tu equipo + IA',
@@ -200,7 +200,7 @@ export default function SolucionesPage() {
           <div className="sol-for-media">
             <div className="hs-for-photo" data-g="for-photo">
               <Image
-                src="/images/foto-oficina.png"
+                src="/images/foto-negocio.jpg"
                 alt={solFor.alt}
                 fill
                 sizes="(max-width: 899px) 100vw, 45vw"

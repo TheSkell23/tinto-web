@@ -19,7 +19,7 @@ export function TeamVisual({
       <span className="tv-dots" aria-hidden="true" />
       <div className="tv-photo">
         <Image
-          src="/images/foto-equipo.png"
+          src="/images/foto-equipo.jpg"
           alt={alt}
           fill
           sizes="(max-width: 899px) 100vw, 44vw"
@@ -28,7 +28,7 @@ export function TeamVisual({
       </div>
       <div className="tv-face" aria-hidden="true">
         <Image
-          src="/images/foto-equipo.png"
+          src="/images/foto-equipo.jpg"
           alt=""
           fill
           sizes="160px"

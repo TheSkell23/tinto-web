@@ -1,0 +1,19 @@
+/* ================= Scroll por secciones: pantallas táctiles =================
+   Con mouse, trackpad y teclado el paso entre secciones lo hace src/components/ScrollSections.tsx.
+   En táctil se usa scroll-snap nativo en modo "proximity": al soltar cerca del inicio de una
+   sección se acomoda a ella, sin forzar nunca (el modo "mandatory" hacía que Chrome reajustara la
+   página al cargar fotos y animaciones y la mandaba a otra sección).
+   Se carga al final para ganarle a `scroll-padding-top` de mobile.css. */
+@media (hover: none) and (pointer: coarse) {
+  html {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 0;
+  }
+  .page-in > section,
+  .page-in > div > section,
+  .page-in > div > .hs-steps-pin,
+  .page-in > div > .v2-close,
+  .page-in > div > div.v2-sec {
+    scroll-snap-align: start;
+  }
+}

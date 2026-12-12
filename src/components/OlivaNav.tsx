@@ -145,8 +145,17 @@ export function OlivaNav() {
       links.forEach((a) => on(a, 'pointerenter', () => place(a, 0.5, 'elastic.out(1,.75)')));
       if (list) on(list, 'pointerleave', () => place(current(), 0.5, 'power3.out'));
 
-      /* ---- Borde de luz que recorre la barra y el dock (o sigue al mouse) ---- */
-      q<HTMLElement>('.on-spot').forEach((s) => {
+      /* ---- Borde de luz que recorre la barra y el dock (o sigue al mouse) ----
+         Fluidez: el tamaño se mide solo al cambiar (ResizeObserver), no en cada cuadro, y la luz
+         solo corre en lo que se ve: la de la barra se detiene al bajar y la del dock al subir. */
+      const spots = q<HTMLElement>('.on-spot').map((s) => {
+        const size = { w: s.offsetWidth, h: s.offsetHeight };
+        const ro = new ResizeObserver(() => {
+          size.w = s.offsetWidth;
+          size.h = s.offsetHeight;
+        });
+        ro.observe(s);
+        cleanups.push(() => ro.disconnect());
         const setLight = (x: number, y: number) => {
           s.style.setProperty('--mx', x + 'px');
           s.style.setProperty('--my', y + 'px');
@@ -157,10 +166,9 @@ export function OlivaNav() {
           duration: 7,
           ease: 'none',
           repeat: -1,
-          paused: reduce,
+          paused: true,
           onUpdate: () => {
-            const w = s.offsetWidth;
-            const h = s.offsetHeight;
+            const { w, h } = size;
             if (!w) return;
             const d = lp.p * 2 * (w + h);
             if (d < w) setLight(d, 0);
@@ -169,17 +177,28 @@ export function OlivaNav() {
             else setLight(0, h - (d - 2 * w - h));
           },
         });
+        const spot = { inDock: s.classList.contains('on-dock'), active: false, hover: false, loop };
         on(s, 'pointermove', (e) => {
           const r = s.getBoundingClientRect();
+          spot.hover = true;
           loop.pause();
           s.style.setProperty('--so', '1');
           setLight(e.clientX - r.left, e.clientY - r.top);
         });
         on(s, 'pointerleave', () => {
+          spot.hover = false;
           s.style.setProperty('--so', '0');
-          if (!reduce) loop.resume();
+          if (spot.active && !reduce) loop.resume();
         });
+        return spot;
       });
+      const showSpots = (docked: boolean) =>
+        spots.forEach((sp) => {
+          sp.active = sp.inDock === docked;
+          if (sp.active && !reduce && !sp.hover) sp.loop.resume();
+          else if (!sp.active) sp.loop.pause();
+        });
+      showSpots(false);
 
       /* ---- Al bajar: se va la barra y aparece el dock ---- */
       const bar = el.querySelector<HTMLElement>('.on-inner');
@@ -195,6 +214,7 @@ export function OlivaNav() {
       const toDock = (v: boolean) => {
         dockOn = v;
         el.classList.toggle('is-docked', v);
+        showSpots(v);
         gsap.to(bar, {
           yPercent: v ? -160 : 0,
           autoAlpha: v ? 0 : 1,

@@ -2,7 +2,7 @@ export const solHero = {
   ghost: 'Para cada negocio',
   title: 'Una solución para',
   accent: 'cada tipo de negocio.',
-  text: 'Para negocios que ya venden y reciben mensajes todos los días: clínicas, tiendas en línea y negocios de servicios. Configuramos la IA según cómo trabajas.',
+  text: 'Clínicas, tiendas en línea, inmobiliarias y despachos atienden distinto. Configuramos la IA según cómo trabajas tú: tus horarios, tus precios y tus reglas.',
   board: {
     title: 'Tu equipo + IA',
     period: 'Reparto de conversaciones',
@@ -52,7 +52,7 @@ export const solFor = {
   ghost: 'Para quién es',
   title: 'Negocios que ya venden y quieren',
   accent: 'crecer con orden',
-  alt: 'Equipo de un negocio trabajando en una oficina abierta',
+  alt: 'Dueña de un café atendiendo el teléfono junto a su portátil',
   live: 'IA en vivo · atención 24/7',
   today: {
     label: 'TAREAS DE LA IA HOY',
@@ -87,11 +87,11 @@ export const solFor = {
 export const solTypes = {
   ghost: 'Tu negocio',
   title: '¿Cómo trabajas?',
-  sub: 'Tres tipos de negocio, tres formas de configurarla.',
+  sub: 'Tres tipos de negocio, tres formas de configurar la IA.',
   items: [
     {
-      image: '/images/foto-equipo.png',
-      alt: 'Equipo de un negocio riendo alrededor de una mesa con tazas en la mano',
+      image: '/images/foto-clinica.jpg',
+      alt: 'Recepción de una clínica dental atendiendo a un paciente',
       chip: 'Agenda siempre al día',
       chipColor: '#2fbf71',
       glass: ['HOY', '8 citas agendadas por la IA', 'Laura, Pedro y Ana', '+12'],
@@ -101,8 +101,8 @@ export const solTypes = {
       checks: ['Agenda automática', 'Recordatorios de cita', 'WhatsApp integrado'],
     },
     {
-      image: '/images/foto-corredora.png',
-      alt: 'Equipo de un negocio revisando su panel en un portátil',
+      image: '/images/foto-tienda.jpg',
+      alt: 'Dueñas de una tienda en línea empacando pedidos',
       chip: 'Atención 24/7',
       chipColor: '#e8782a',
       glass: ['PEDIDO EN CAMINO', 'Avisó a Marta Rojas', 'Por WhatsApp, sin intervenir', '+1'],
@@ -112,15 +112,14 @@ export const solTypes = {
       checks: ['Respuestas 24/7', 'Avisos de pedido', 'Shopify y Stripe'],
     },
     {
-      image: '/images/foto-oficina.png',
-      // Misma foto que la portada de esta página: decorativa aquí para no repetir la descripción.
-      alt: '',
+      image: '/images/foto-inmobiliaria.jpg',
+      alt: 'Asesora inmobiliaria mostrando opciones en una tableta a una pareja',
       chip: '3 herramientas conectadas',
       chipColor: '#2fbf71',
       glass: ['REPORTE SEMANAL', '42 clientes con seguimiento', 'HubSpot y Google Sheets', '+38%'],
       range: 'Inmobiliaria o despacho',
       title: 'Negocio de servicios',
-      text: 'Da seguimiento a cada cliente, envía cotizaciones y llena tus reportes.',
+      text: 'Da seguimiento a cada interesado, envía cotizaciones y llena tus reportes sin hacerlo a mano.',
       checks: ['Seguimiento automático', 'Cotizaciones y cobros', 'CRM e integraciones'],
     },
   ],
@@ -141,14 +140,14 @@ export const solSteps = {
 export const solTable = {
   ghost: 'Qué incluye',
   title: 'Cada negocio, en una tabla',
-  sub: 'Qué cambia según tu tipo de negocio.',
+  sub: 'Qué incluye la IA según tu tipo de negocio.',
   cols: ['Clínica o consultorio', 'Tienda en línea', 'Negocio de servicios'],
   rows: [
     ['Ideal para', 'Citas y pacientes', 'Pedidos y ventas', 'Clientes y cotizaciones'],
     ['Implementación', '1 a 2 semanas', '1 a 2 semanas', 'A medida'],
     ['Integraciones', 'WhatsApp + Calendar', 'Shopify + Stripe', 'HubSpot + Sheets'],
     ['Reportes', 'Citas y asistencia', 'Ventas y pedidos', 'Seguimiento y cobros'],
-    ['Desde', 'Desde $4,900 / mes', 'Desde $9,900 / mes', 'A cotizar'],
+    ['Desde', 'Desde $800 USD / mes', 'Desde $1,200 USD / mes', 'Desde $1,800 USD / mes'],
   ],
 };
 
@@ -183,5 +182,5 @@ export const solBenefit = {
 export const solClosing = {
   title: 'Cuéntanos cómo trabajas.',
   accent: 'Nosotros lo automatizamos.',
-  text: 'Agenda tu diagnóstico gratis y sal con un plan claro.',
+  text: 'Agenda tu diagnóstico gratis de 30 minutos y sal con un plan claro, sin compromiso.',
 };

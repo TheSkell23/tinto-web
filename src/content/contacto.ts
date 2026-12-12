@@ -1,13 +1,15 @@
+import { site, whatsappHref } from './site';
+
 export const contactoHero = {
   ghost: 'Agenda tu diagnóstico',
   title: 'Conversemos con nuestro',
   accent: 'equipo',
-  text: 'Cuéntanos cómo trabajas y te escribimos por WhatsApp en menos de 24 horas.',
+  text: 'Cuéntanos cómo trabajas y qué te quita más tiempo. Te escribimos por WhatsApp en menos de 24 horas.',
   info: [
     { icon: 'mail', label: 'Escríbenos', value: 'hola@olivaia.com' },
-    { icon: 'pin', label: 'Atendemos', value: 'En línea en todo México' },
-    { icon: 'phone', label: 'Llámanos', value: '+52 55 0000 0000' },
-    { icon: 'clock', label: 'Horarios', value: 'Lun – Vie · 9:00 – 18:00' },
+    { icon: 'pin', label: 'Atendemos', value: 'En línea en toda América' },
+    { icon: 'phone', label: 'WhatsApp y llamadas', value: site.phone },
+    { icon: 'clock', label: 'Horarios', value: site.hours },
   ],
 };
 
@@ -30,6 +32,7 @@ export const contactoWays = {
       title: 'Videollamada',
       text: 'Diagnóstico gratis: revisamos tus procesos y te decimos qué automatizar.',
       cta: 'Reservar →',
+      href: '/agendar',
     },
     {
       icon: 'phone',
@@ -37,16 +40,18 @@ export const contactoWays = {
       title: 'Llamada',
       text: 'Te llamamos, resolvemos tus dudas y vemos por dónde empezar.',
       cta: 'Agendar →',
+      href: '/agendar',
     },
     {
       icon: 'chat2',
       tag: '24 h',
       title: 'WhatsApp',
-      text: 'Escríbenos y te respondemos en menos de un día hábil.',
+      text: 'Escríbenos y te respondemos en menos de 24 horas.',
       cta: 'Escribir →',
+      href: whatsappHref(),
     },
   ],
-  alt: 'Jinetes cruzando el desierto',
+  alt: 'Jinete a contraluz al atardecer',
 };
 
 export const contactoChannels = [
@@ -55,21 +60,21 @@ export const contactoChannels = [
     tag: 'Rápido',
     title: 'Llama o escribe por WhatsApp',
     rows: [
-      ['Línea 1', '+52 55 0000 0000'],
-      ['Línea 2', '+52 55 1111 2233'],
+      ['WhatsApp', site.phone],
+      ['Llamadas', site.phone],
     ],
     cta: 'Escribir ahora →',
+    href: whatsappHref(),
   },
   {
     icon: 'clock',
-    tag: 'Abierto',
+    tag: '7 países',
     title: 'Horarios',
-    rows: [
-      ['Lun – Vie', '9:00 – 18:00'],
-      ['Sábado', '10:00 – 15:00'],
-      ['Domingo', 'Cerrado'],
-    ],
+    /** Se muestra el horario en 7 países (componente HoursByCountry) en lugar de filas fijas. */
+    hours: true,
+    rows: [],
     cta: 'Agendar llamada →',
+    href: '/agendar',
   },
   {
     icon: 'mail',
@@ -80,6 +85,7 @@ export const contactoChannels = [
       ['Citas', 'citas@olivaia.com'],
     ],
     cta: 'Enviar correo →',
+    href: `mailto:${site.email}`,
   },
 ];
 
@@ -94,7 +100,7 @@ export const contactoCta = {
     ['30 min', 'Diagnóstico gratis'],
   ],
   mock: {
-    header: '★ 4.9 · 120 reseñas',
+    header: 'IA en vivo · 24/7',
     card: {
       label: 'FICHA DE CLIENTE',
       badge: 'Cita agendada',
