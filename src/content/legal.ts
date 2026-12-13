@@ -1,9 +1,7 @@
-import { site } from './site';
-
 /**
  * BORRADOR de las páginas legales. Debe revisarlo un abogado antes de publicar.
- * Todo lo marcado como [POR COMPLETAR: …] lo llena el dueño del negocio (ver PENDIENTES_PARA_PUBLICAR.md).
- * Redacción general: el abogado debe adaptarla a la ley de protección de datos del país donde se constituya la empresa.
+ * Datos del responsable llenados por el dueño el 12 de diciembre de 2026 (formulario de datos legales).
+ * Ley aplicable: Colombia (protección de datos: Ley 1581 de 2012). Falta el NIT cuando exista.
  */
 export type LegalSection = { title: string; paragraphs: string[]; list?: string[] };
 export type LegalPage = {
@@ -15,8 +13,10 @@ export type LegalPage = {
   sections: LegalSection[];
 };
 
-const RESPONSABLE = '[POR COMPLETAR: nombre o razón social]';
-const DOMICILIO = '[POR COMPLETAR: domicilio fiscal]';
+const RESPONSABLE = 'OLIVA S.A.S.';
+const DOMICILIO = 'Villa del Rosario, Norte de Santander (área metropolitana de Cúcuta), Colombia';
+/** Correo para solicitudes sobre datos personales (hasta tener el correo del dominio). */
+const CORREO_DATOS = 'fuentes.diego.1969@gmail.com';
 
 export const privacidad: LegalPage = {
   ghost: 'Aviso de privacidad',
@@ -24,12 +24,12 @@ export const privacidad: LegalPage = {
   accent: 'privacidad',
   intro:
     'Te explicamos qué datos personales recabamos cuando nos escribes o agendas tu diagnóstico, para qué los usamos y cómo puedes ejercer tus derechos.',
-  updated: '11 de diciembre de 2026',
+  updated: '12 de diciembre de 2026',
   sections: [
     {
       title: 'Quién es responsable de tus datos',
       paragraphs: [
-        `${RESPONSABLE}, que opera la marca OLIVA IA, con domicilio en ${DOMICILIO}, es responsable del uso y la protección de tus datos personales. Para cualquier tema relacionado con este aviso escríbenos a ${site.email}.`,
+        `${RESPONSABLE}, que opera la marca OLIVA IA, con domicilio en ${DOMICILIO}, es responsable del uso y la protección de tus datos personales. Para cualquier tema relacionado con este aviso escríbenos a ${CORREO_DATOS}.`,
       ],
     },
     {
@@ -59,7 +59,7 @@ export const privacidad: LegalPage = {
     {
       title: 'Tus derechos sobre tus datos',
       paragraphs: [
-        `Puedes conocer, actualizar y corregir tus datos, pedir que los borremos, oponerte a su uso y revocar tu consentimiento. Envía tu solicitud a ${site.email} con tu nombre, un medio para responderte y qué quieres hacer. Te contestamos dentro de los plazos que marca la ley aplicable.`,
+        `Puedes conocer, actualizar y corregir tus datos, pedir que los borremos, oponerte a su uso y revocar tu consentimiento. Envía tu solicitud a ${CORREO_DATOS} con tu nombre, un medio para responderte y qué quieres hacer. Te contestamos dentro de los plazos que marca la Ley 1581 de 2012 de Colombia: hasta 10 días hábiles para consultas y 15 días hábiles para reclamos.`,
       ],
     },
     {
@@ -82,12 +82,12 @@ export const terminos: LegalPage = {
   title: 'Términos del',
   accent: 'servicio',
   intro: 'Estas son las reglas para usar este sitio y contratar los servicios de OLIVA IA.',
-  updated: '11 de diciembre de 2026',
+  updated: '12 de diciembre de 2026',
   sections: [
     {
       title: 'Quiénes somos',
       paragraphs: [
-        `Este sitio es operado por ${RESPONSABLE}, con domicilio en ${DOMICILIO}, bajo la marca OLIVA IA. Contacto: ${site.email}.`,
+        `Este sitio es operado por ${RESPONSABLE}, con domicilio en ${DOMICILIO}, bajo la marca OLIVA IA. Contacto: ${CORREO_DATOS}.`,
       ],
     },
     {
@@ -129,7 +129,7 @@ export const terminos: LegalPage = {
     {
       title: 'Ley aplicable',
       paragraphs: [
-        'Estos términos se rigen por las leyes de [POR COMPLETAR: país donde se constituya la empresa] y cualquier controversia se resolverá ante los tribunales de [POR COMPLETAR: ciudad].',
+        'Estos términos se rigen por las leyes de la República de Colombia y cualquier controversia se resolverá ante los jueces competentes de Cúcuta, Norte de Santander.',
       ],
     },
   ],

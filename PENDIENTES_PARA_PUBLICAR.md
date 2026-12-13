@@ -7,14 +7,16 @@ Esto es lo que **solo tú** puedes decidir o conseguir. Marca cada punto al term
 
 ## 1. Datos del negocio (para el Aviso de privacidad y los Términos)
 
-- [ ] **Nombre o razón social** de quien opera OLIVA IA (persona física o empresa).
-- [ ] **Domicilio fiscal.**
+- [x] **Razón social:** OLIVA S.A.S. (confirmar el nombre exacto al constituirla).
+- [x] **Domicilio:** Villa del Rosario, Norte de Santander (área metropolitana de Cúcuta), Colombia.
+- [ ] **NIT:** todavía no existe; agregarlo en `src/content/legal.ts` cuando lo tengan.
+- [x] **Correo para solicitudes de datos:** el Gmail del dueño, hasta tener el correo del dominio.
 - [x] **Moneda:** dólares (USD), con el equivalente en la moneda de cada cliente.
 - [x] **IVA:** los precios no lo incluyen; se revisa en la reunión de diagnóstico (ya está en la web).
-- [ ] **País y ciudad de los tribunales** para los Términos (donde se constituya la empresa).
-- [ ] **Que un abogado revise** el borrador de `/privacidad` y `/terminos` y lo adapte a la ley de datos del país donde se constituya la empresa (atiende a toda América).
+- [x] **Ley y tribunales:** Colombia, jueces de Cúcuta.
+- [ ] **Que un abogado revise** el borrador de `/privacidad` y `/terminos` (ya citan la Ley 1581 de 2012 de Colombia; atiende a toda América).
 
-> El negocio es nuevo: estos datos se completan cuando esté constituido. Mientras tanto esas páginas muestran **[POR COMPLETAR: …]**.
+> Datos llenados el 12 de diciembre de 2026 con el formulario de datos legales.
 
 ## 2. Contacto real
 

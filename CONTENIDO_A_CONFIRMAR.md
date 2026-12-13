@@ -57,5 +57,5 @@ Todo lo de esta lista es **de ejemplo** y hay que confirmarlo o cambiarlo antes 
 | Dato | Dónde |
 | --- | --- |
 | Respuestas del chat del asistente (precios, plazos, integraciones) | `src/lib/ai.ts` |
-| Aviso de privacidad y Términos: borrador con datos **[POR COMPLETAR: …]** (razón social, domicilio, moneda, tribunales); revisar con abogado | `src/content/legal.ts` (páginas `/privacidad` y `/terminos`) |
+| Aviso de privacidad y Términos: datos ya llenos (OLIVA S.A.S., Villa del Rosario, Colombia, jueces de Cúcuta); falta el NIT y la revisión del abogado | `src/content/legal.ts` (páginas `/privacidad` y `/terminos`) |
 | Número de WhatsApp vacío: los botones de WhatsApp llevan al formulario hasta que se ponga | `src/content/site.ts` (`whatsapp`) |
