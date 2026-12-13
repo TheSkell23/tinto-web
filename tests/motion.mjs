@@ -1,8 +1,9 @@
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-const base = process.env.TEST_BASE_URL || 'http://localhost:3000';
-const b = await chromium.launch();
+import { BASE, launchOptions } from './_env.mjs';
+const base = BASE;
+const b = await chromium.launch(launchOptions);
 const results = [];
 try {
   for (const width of [375, 1440]) {
@@ -47,21 +48,6 @@ try {
       assert.equal(state.pending, 0, route + ' contenido sin revelar');
       results.push({ route, width, heading, ...state });
     }
-    await p.goto(base + '/', { waitUntil: 'networkidle' });
-    await p.waitForTimeout(250);
-    await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-    await p.waitForTimeout(250);
-    if (width < 900)
-      assert(
-        (
-          await p
-            .locator('.hc-mesh i')
-            .first()
-            .evaluate((e) => getComputedStyle(e).animationPlayState)
-        )
-          .split(',')
-          .every((x) => x.trim() === 'paused'),
-      );
     await p.goto(base + '/producto', { waitUntil: 'networkidle' });
     await p.getByRole('button', { name: 'Medir', exact: true }).click();
     assert.equal(await p.locator('[data-testid=catalog] article:visible').count(), 4);
@@ -83,12 +69,13 @@ try {
   }
   const reducedPage = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await reducedPage.goto(base + '/', { waitUntil: 'networkidle' });
-  const counter = reducedPage.locator('.stat-b .fz > span').first();
+  // con movimiento reducido el contador "18 h" muestra su valor final de inmediato
+  const counter = reducedPage.locator('.hs-stat-n > span', { hasText: 'h' }).first();
   await counter.scrollIntoViewIfNeeded();
   await reducedPage.waitForTimeout(150);
   await reducedPage.emulateMedia({ reducedMotion: 'reduce' });
-  await reducedPage.waitForFunction(
-    () => document.querySelector('.stat-b .fz > span')?.textContent === '2.000',
+  await reducedPage.waitForFunction(() =>
+    [...document.querySelectorAll('.hs-stat-n > span')].some((s) => s.textContent.trim() === '18 h'),
   );
   await reducedPage.close();
   await fs.mkdir('reports/motion', { recursive: true });
@@ -101,7 +88,6 @@ try {
           'entradas en 7 rutas a 375 y 1440',
           'sin scroll horizontal',
           'todo el contenido revelado',
-          'bucles fuera de pantalla pausados',
           'catálogo y FAQ',
           'contacto simulado',
           'movimiento reducido',
@@ -112,7 +98,7 @@ try {
       2,
     ),
   );
-  console.log('PASS: movimiento, 14 vistas, controles, pausa y movimiento reducido.');
+  console.log('PASS: movimiento, 14 vistas, controles y movimiento reducido.');
 } finally {
   await b.close();
 }

@@ -17,6 +17,7 @@ playwright-report
 # Salidas de pruebas y capturas
 /reports
 /screenshots
+/SEO-VERIFICACION.md
 
 # Respaldo local de fotos reemplazadas (ya están en el historial de git)
 /assets/imagenes-anteriores/

@@ -29,7 +29,7 @@ Esto es lo que **solo tú** puedes decidir o conseguir. Marca cada punto al term
 
 - [x] El negocio es nuevo: se quitaron las reseñas de la portada y de Nosotros, "★ 4.9 · 120 reseñas" y "Clientes reales". En la portada, las reseñas se cambiaron por tres compromisos (diagnóstico, implementación, acompañamiento).
 - [x] **Historia en Nosotros:** empresa nueva; se quitó la sección de hitos y "desde 2024".
-- [ ] Cuando haya clientes reales (con permiso), se pueden volver a poner reseñas y logos.
+- [ ] **Reseñas reales:** cuando tengas clientes, agrega sus reseñas (con permiso por escrito) en `src/content/resenas.ts` siguiendo el ejemplo del archivo, o pásamelas y yo las pongo. Con 3 o más aparecen solas en la portada (con estrellas) y en Nosotros; con menos se siguen viendo los compromisos.
 
 ## 4. Lo que ofrecen
 
@@ -61,3 +61,11 @@ Y en git: guardar los cambios de la rama `olivos`, pasarlos a `master` y conecta
 ---
 
 Detalle de cada dato de ejemplo y en qué archivo está: `CONTENIDO_A_CONFIRMAR.md`.
+
+---
+
+## Hecho (pruebas y celular)
+
+- [x] Pruebas al día: `npm run test:e2e`, `test:seo`, `test:mobile` y `test:motion` pasan (necesitan la web corriendo; ver `tests/_env.mjs` para la dirección y el navegador).
+- [x] Celular (simulado, procesador 4× más lento): las 7 páginas se recorren con el dedo hasta el final, sin atascos ni errores.
+

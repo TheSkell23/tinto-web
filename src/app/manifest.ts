@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: absoluteUrl('/'),
     name: 'OLIVA IA',
     short_name: 'OLIVA IA',
-    lang: 'es-CO',
+    lang: 'es',
     description: 'Implementación y automatización con IA para tu negocio.',
     start_url: absoluteUrl('/'),
     scope: absoluteUrl('/'),

@@ -298,7 +298,7 @@ export function ContactForm() {
             </button>
             <p className="cf-note">
               Sin compromiso. Tus datos solo se usan para responderte (
-              <a href="/privacidad" target="_blank" style={{ textDecoration: 'underline' }}>
+              <a href="/privacidad" target="_blank" rel="noopener" style={{ textDecoration: 'underline' }}>
                 Aviso de privacidad
               </a>
               ).

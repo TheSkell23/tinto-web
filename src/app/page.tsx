@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { site } from '@/content/site';
+import { hayResenas, resenas } from '@/content/resenas';
 import {
   homeBanner,
   homeBridge,
@@ -314,10 +315,10 @@ export default function HomePage() {
           <header className="hs-board-head">
             <div>
               <span className="hs-eyebrow">
-                {homeReviews.ghost} · {homeQuick.ghost}
+                {hayResenas ? 'Lo que dicen' : homeReviews.ghost} · {homeQuick.ghost}
               </span>
               <h2 id="hs-wall-t" className="hs-h2" data-g="split">
-                {homeReviews.title}
+                {hayResenas ? 'Negocios que ya delegan en la IA' : homeReviews.title}
               </h2>
             </div>
             <Link href="/dudas" className="hs-link">
@@ -344,6 +345,28 @@ export default function HomePage() {
                   </figure>
                 );
               if (w.kind === 'review') {
+                // Con 3+ reseñas reales (src/content/resenas.ts) se muestran ellas; si no, los compromisos.
+                if (hayResenas) {
+                  const r = resenas[w.i];
+                  return (
+                    <blockquote key={idx} className={`hs-pin hs-quote q${w.i}`} data-g="pin">
+                      <span className="hs-stars" aria-label="5 de 5 estrellas">
+                        ★★★★★
+                      </span>
+                      <p>“{r.quote}”</p>
+                      <footer>
+                        <span className="hs-avatar">{r.name.charAt(0)}</span>
+                        <span>
+                          <b>
+                            {r.name} · {r.role}
+                          </b>
+                          {r.business}
+                          {r.country ? ` · ${r.country}` : ''}
+                        </span>
+                      </footer>
+                    </blockquote>
+                  );
+                }
                 const r = homeReviews.items[w.i];
                 return (
                   <div key={idx} className={`hs-pin hs-quote q${w.i}`} data-g="pin">

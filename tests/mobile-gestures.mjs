@@ -1,7 +1,8 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const b = await chromium.launch();
+import { BASE, launchOptions } from './_env.mjs';
+const b = await chromium.launch(launchOptions);
 const results = [];
 try {
   const context = await b.newContext({
@@ -32,8 +33,14 @@ try {
     ['/soluciones', '.mobile-scroll'],
     ['/dudas', '.chat-quick'],
   ]) {
-    await page.goto('http://localhost:3137' + route, { waitUntil: 'networkidle' });
-    const el = page.locator(selector);
+    await page.goto(BASE + route, { waitUntil: 'networkidle' });
+    const el = page.locator(selector).first();
+    // si el contenido ya cabe en la pantalla no hay nada que deslizar
+    const fits = (await el.count()) === 0 || (await el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
+    if (fits) {
+      results.push({ route, gesture: 'no hace falta: el contenido cabe sin desplazar', pass: true });
+      continue;
+    }
     await el.evaluate((e) => {
       e.scrollLeft = 0;
       e.scrollIntoView({ block: 'center' });

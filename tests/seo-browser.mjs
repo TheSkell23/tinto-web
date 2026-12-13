@@ -1,7 +1,8 @@
 ﻿import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-const browser = await chromium.launch();
+import { BASE, launchOptions } from './_env.mjs';
+const browser = await chromium.launch(launchOptions);
 const rows = [];
 try {
   for (const route of [
@@ -12,6 +13,8 @@ try {
     '/dudas',
     '/contacto',
     '/agendar',
+    '/privacidad',
+    '/terminos',
   ]) {
     const page = await browser.newPage({
       viewport: { width: 1440, height: 900 },
@@ -22,11 +25,12 @@ try {
     page.on('console', (m) => {
       if (['error', 'warning'].includes(m.type())) errors.push(m.text());
     });
-    await page.goto('http://localhost:3127' + route, { waitUntil: 'networkidle' });
+    await page.goto(BASE + route, { waitUntil: 'networkidle' });
     const data = await page.evaluate(() => ({
-      header: document.querySelectorAll('header').length,
+      // encabezado y pie del sitio (landmarks): los <header>/<footer> dentro de secciones o tarjetas no cuentan
+      header: [...document.querySelectorAll('header')].filter((x) => !x.parentElement.closest('article, aside, main, nav, section')).length,
       main: document.querySelectorAll('main').length,
-      footer: document.querySelectorAll('footer').length,
+      footer: [...document.querySelectorAll('footer')].filter((x) => !x.parentElement.closest('article, aside, main, nav, section')).length,
       preconnect: [...document.querySelectorAll('link[rel="preconnect"]')].map((x) => x.href),
       preload: [...document.querySelectorAll('link[rel="preload"]')].map((x) => ({
         as: x.as,
@@ -58,9 +62,10 @@ try {
     rows.push({ route, errors, ...data });
     await page.close();
   }
+  await fs.mkdir('screenshots/seo', { recursive: true });
   await fs.writeFile('screenshots/seo/browser-audit.json', JSON.stringify(rows, null, 2));
   console.log(
-    'PASS: consola limpia, landmarks, navegación rastreable, espacio de imágenes y sin preconnect externos (7 rutas).',
+    'PASS: consola limpia, landmarks, navegación rastreable, espacio de imágenes y sin preconnect externos (9 rutas).',
   );
 } finally {
   await browser.close();

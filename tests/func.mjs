@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
-const base = process.env.TEST_BASE_URL || 'http://localhost:3000';
-const b = await chromium.launch();
+import { BASE, launchOptions } from './_env.mjs';
+const base = BASE;
+const b = await chromium.launch(launchOptions);
 const results = [];
 const ok = (n, c) => {
   results.push((c ? 'OK   ' : 'FALLA ') + n);

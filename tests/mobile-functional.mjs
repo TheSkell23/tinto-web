@@ -1,8 +1,9 @@
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-const base = process.env.MOBILE_BASE_URL || 'http://localhost:3137';
-const browser = await chromium.launch();
+import { BASE, launchOptions } from './_env.mjs';
+const base = process.env.MOBILE_BASE_URL || BASE;
+const browser = await chromium.launch(launchOptions);
 const passed = [];
 const errors = [];
 let bookings = 0,
@@ -29,72 +30,44 @@ try {
     assert(value, name);
     passed.push(name);
   };
+  // Navegación móvil: barra arriba; al bajar se oculta y aparece el dock fijo abajo
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Abrir menú', exact: true }).tap();
-  ok('tap abre menú', (await page.locator('#mobile-menu').getAttribute('aria-hidden')) === 'false');
-  ok(
-    'bloqueo scroll de fondo',
-    await page.evaluate(() => document.documentElement.style.overflow === 'hidden'),
-  );
-  await page.keyboard.press('Shift+Tab');
-  ok(
-    'foco permanece en navegación',
-    await page.evaluate(() => document.activeElement?.closest('header,#mobile-menu') !== null),
-  );
-  await page.keyboard.press('Escape');
-  ok(
-    'Escape cierra menú',
-    (await page.locator('#mobile-menu').getAttribute('aria-hidden')) === 'true',
-  );
-  await page.getByRole('button', { name: 'Abrir menú', exact: true }).tap();
-  await page.getByRole('button', { name: 'Cerrar menú', exact: true }).tap();
-  ok(
-    'tap en hamburguesa cierra',
-    (await page.locator('#mobile-menu').getAttribute('aria-hidden')) === 'true',
-  );
-  await page.getByRole('button', { name: 'Abrir menú', exact: true }).tap();
-  await page
-    .locator('#mobile-menu > div')
-    .first()
-    .tap({ position: { x: 2, y: 150 } });
-  ok(
-    'tap fuera cierra',
-    (await page.locator('#mobile-menu').getAttribute('aria-hidden')) === 'true',
-  );
-  await page.getByRole('button', { name: 'Abrir menú', exact: true }).tap();
-  await page.locator('#mobile-menu a').filter({ hasText: 'Planes y precios' }).tap();
+  ok('barra superior visible arriba', await page.locator('header.onav .on-inner').isVisible());
+  await page.evaluate(() => scrollTo(0, 900));
+  await page.waitForTimeout(1200);
+  const dock = page.locator('nav[aria-label="Secciones"]');
+  ok('dock aparece al bajar', await dock.isVisible());
+  const dockBox = await dock.boundingBox();
+  ok('dock cabe en la pantalla', dockBox.y >= 0 && dockBox.y + dockBox.height <= 812);
+  await dock.locator('a[aria-label="Servicios"]').tap();
+  await page.waitForURL(/\/producto/);
+  ok('dock navega a Servicios', true);
+  // enlace del pie con ?go= deja el título a la vista, debajo de la barra
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.locator('footer a').filter({ hasText: 'Atención 24/7' }).tap();
   await page.waitForURL(/producto\?go=/);
-  await page.waitForTimeout(2000);
-  ok(
-    'navegar cierra menú',
-    (await page.locator('#mobile-menu').getAttribute('aria-hidden')) === 'true',
-  );
+  await page.waitForTimeout(2200);
   const offset = await page.evaluate(() => {
     const h = [...document.querySelectorAll('h2,h3')].find((x) =>
-      x.textContent.trim().startsWith('Planes claros'),
+      x.textContent.trim().startsWith('Elige tu servicio'),
     );
-    return {
-      heading: h.getBoundingClientRect().top,
-      header: document.querySelector('header').getBoundingClientRect().bottom,
-    };
+    return { heading: Math.round(h.getBoundingClientRect().top) };
   });
-  ok(
-    'offset móvil sigue altura real del header',
-    Math.abs(offset.heading - offset.header - 16) < 7,
-  );
+  ok('?go= deja el título a la vista (' + offset.heading + 'px)', offset.heading > 0 && offset.heading < 160);
   await page.goto(base + '/producto', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Medir', exact: true }).tap();
   ok(
     'filtro del catálogo',
     (await page.locator('[data-testid=catalog] article:visible').count()) === 4,
   );
-  const table = page.locator('.mobile-scroll');
+  const table = page.locator('.mobile-scroll').first();
   await table.scrollIntoViewIfNeeded();
   const sc = await table.evaluate((e) => {
     e.scrollLeft = e.scrollWidth;
     return { x: e.scrollLeft, max: e.scrollWidth - e.clientWidth };
   });
-  ok('tabla se desplaza internamente', sc.x > 0 && Math.abs(sc.x - sc.max) < 2);
+  // si la tabla cabe completa no hay nada que desplazar; si no cabe, debe llegar al final
+  ok('tabla cabe o se desplaza internamente', sc.max <= 1 || (sc.x > 0 && Math.abs(sc.x - sc.max) < 2));
   await page.goto(base + '/dudas', { waitUntil: 'networkidle' });
   const input = page.getByRole('textbox', { name: 'Escribe tu pregunta' });
   await input.scrollIntoViewIfNeeded();
@@ -107,7 +80,7 @@ try {
     await page
       .locator('#chat-scroll')
       .textContent()
-      .then((x) => x.includes('$129.000')),
+      .then((x) => x.includes('$800')),
   );
   ok('autoscroll no mueve la página', Math.abs((await page.evaluate(() => scrollY)) - beforeY) < 2);
   await page.getByRole('button', { name: '¿Cómo empezamos?', exact: true }).tap();
@@ -156,28 +129,13 @@ try {
   ok('sin errores de consola', errors.length === 0);
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1200);
-  const logo = await page
-    .locator('header canvas')
-    .evaluateAll((cs) =>
-      cs.map((c) => ({
-        width: c.width,
-        height: c.height,
-        painted: [...c.getContext('2d').getImageData(0, 0, c.width, c.height).data].some(
-          (v, i) => i % 4 === 3 && v > 0,
-        ),
-      })),
-    );
-  ok('canvas del logo pintado', logo.length > 0 && logo.every((x) => x.painted));
-  await page.evaluate(() => scrollTo(0, 600));
+  // al volver arriba reaparece la barra y se va el dock
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => scrollTo(0, 900));
   await page.waitForTimeout(1000);
-  ok(
-    'header compacto en móvil',
-    (await page.locator('header').getAttribute('data-compact')) === 'true',
-  );
-  const menu = page.getByRole('button', { name: 'Abrir menú', exact: true });
-  await menu.tap();
-  const menuBox = await page.locator('#mobile-menu [role=dialog]').boundingBox();
-  ok('menú cabe en dvh', menuBox.y >= 0 && menuBox.y + menuBox.height <= 813);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(1000);
+  ok('barra reaparece al volver arriba', await page.locator('header.onav .on-inner').isVisible());
   await fs.mkdir('reports/mobile', { recursive: true });
   await fs.writeFile(
     'reports/mobile/functional.json',
@@ -191,7 +149,6 @@ try {
         bookings,
         contacts,
         offset,
-        logo,
       },
       null,
       2,

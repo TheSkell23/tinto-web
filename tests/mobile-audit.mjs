@@ -1,13 +1,14 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { BASE, launchOptions } from './_env.mjs';
 const phase = process.argv[2] || 'before';
-const base = process.env.MOBILE_BASE_URL || 'http://localhost:3137';
+const base = process.env.MOBILE_BASE_URL || BASE;
 const dir = process.env.MOBILE_EVIDENCE_DIR || 'C:/Users/LENOVO/oliva-mobile-evidence';
 const routes = ['/', '/producto', '/soluciones', '/nosotros', '/dudas', '/contacto', '/agendar'];
 const widths = [320, 360, 375, 390, 412, 430, 768, 820];
 await fs.mkdir(path.join(dir, phase), { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions);
 const rows = [];
 try {
   for (const width of widths) {

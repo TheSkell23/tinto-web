@@ -31,10 +31,11 @@ export function scrollToSection(find: string, smooth: boolean): boolean {
   }
   const h = findHeading(find);
   if (!h) return false;
-  const header = document.querySelector('header');
+  // barra superior del sitio (en móvil se oculta al bajar; si está oculta, su borde queda arriba de 0)
+  const bar = document.querySelector('header.onav .on-inner');
   const offset =
-    window.matchMedia('(max-width: 899px)').matches && header
-      ? Math.ceil(header.getBoundingClientRect().bottom) + 16
+    window.matchMedia('(max-width: 899px)').matches && bar
+      ? Math.max(0, Math.ceil(bar.getBoundingClientRect().bottom)) + 16
       : GO_OFFSET;
   const top = h.getBoundingClientRect().top - pendingShift(h) + window.scrollY - offset;
   window.scrollTo({ top: Math.max(0, top), behavior });

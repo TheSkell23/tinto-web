@@ -1,7 +1,8 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const b = await chromium.launch();
+import { BASE, launchOptions } from './_env.mjs';
+const b = await chromium.launch(launchOptions);
 const rows = [];
 try {
   const context = await b.newContext({
@@ -20,7 +21,7 @@ try {
     '/contacto',
     '/agendar',
   ]) {
-    await p.goto('http://localhost:3137' + route, { waitUntil: 'networkidle' });
+    await p.goto(BASE + route, { waitUntil: 'networkidle' });
     const inputs = await p
       .locator('input:not([name=website]),textarea')
       .evaluateAll((xs) =>
@@ -48,7 +49,7 @@ try {
   }
   await p.setViewportSize({ width: 375, height: 812 });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  await p.goto('http://localhost:3137/', { waitUntil: 'networkidle' });
+  await p.goto(BASE + '/', { waitUntil: 'networkidle' });
   const perf = await p.evaluate(async () => {
     const intervals = [];
     let last = performance.now(),

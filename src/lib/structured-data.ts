@@ -47,7 +47,8 @@ export function pageStructuredData(path: Exclude<SeoPath, '/'>): Record<string, 
       name: 'OLIVA IA',
       url: absoluteUrl('/producto'),
       description: productoHero.text,
-      publisher: { '@id': organizationId },
+      provider: { '@id': organizationId },
+      serviceType: 'Automatización con inteligencia artificial',
       inLanguage: 'es',
     });
   if (path === '/dudas')
@@ -57,11 +58,8 @@ export function pageStructuredData(path: Exclude<SeoPath, '/'>): Record<string, 
       url: absoluteUrl('/dudas'),
       inLanguage: 'es',
       isPartOf: { '@id': websiteId },
-      // El umbral de facturación está marcado como provisional en CONTENIDO_A_CONFIRMAR.md.
-      // Las respuestas publicadas aquí siguen siendo exactamente las que muestra la UI.
-      mainEntity: faqSection.items
-        .filter(([question]) => question !== '¿Para qué tamaño de agencia es?')
-        .map(([name, text]) => ({
+      // Las respuestas publicadas aquí son exactamente las que muestra la página de Dudas.
+      mainEntity: faqSection.items.map(([name, text]) => ({
           '@type': 'Question',
           name,
           acceptedAnswer: { '@type': 'Answer', text },

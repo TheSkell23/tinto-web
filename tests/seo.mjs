@@ -2,19 +2,20 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
+import { BASE, launchOptions } from './_env.mjs';
 
-const base = process.argv[2] || process.env.TEST_BASE_URL || 'http://localhost:3000';
+const base = process.argv[2] || BASE;
 const siteOrigin = process.env.TEST_SITE_URL || base;
 const fallbackNoindex = process.env.TEST_EXPECT_NOINDEX === '1';
-const routes = ['/', '/producto', '/soluciones', '/nosotros', '/dudas', '/contacto', '/agendar'];
+const routes = ['/', '/producto', '/soluciones', '/nosotros', '/dudas', '/contacto', '/agendar', '/privacidad', '/terminos'];
 const rows = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions);
 const types = new Set([
   'Organization',
   'WebSite',
   'BreadcrumbList',
   'ListItem',
-  'SoftwareApplication',
+  'Service',
   'FAQPage',
   'Question',
   'Answer',
@@ -44,14 +45,15 @@ function validate(node) {
       break;
     case 'WebSite':
       assert(node.publisher['@id']);
-      assert.equal(node.inLanguage, 'es-CO');
+      assert.equal(node.inLanguage, 'es');
       break;
-    case 'SoftwareApplication':
-      assert.equal(node.applicationCategory, 'BusinessApplication');
-      assert(node.name && node.description);
+    case 'Service':
+      assert(node.provider['@id'], 'Service sin provider');
+      assert(node.name && node.description && node.serviceType);
       break;
     case 'FAQPage':
-      assert.equal(node.mainEntity.length, 3);
+      // todas las preguntas de /dudas (hoy 11)
+      assert(node.mainEntity.length >= 3, 'FAQPage con pocas preguntas');
       break;
     case 'Question':
       assert(node.name && node.acceptedAnswer['@type'] === 'Answer');
@@ -151,7 +153,7 @@ try {
     assert.equal(new URL(row.og['og:url']).href, row.canonical[0]);
     assert.equal(row.og['og:title'], row.title);
     assert.equal(row.og['og:description'], row.descriptions[0]);
-    assert.equal(row.og['og:locale'], 'es_CO');
+    assert.equal(row.og['og:locale'], 'es_LA');
     assert.equal(row.twitter['twitter:card'], 'summary_large_image');
     assert.equal(row.twitter['twitter:title'], row.title);
     assert.equal(row.twitter['twitter:description'], row.descriptions[0]);
@@ -177,7 +179,8 @@ try {
   const sitemap = await fetch(base + '/sitemap.xml');
   assert.equal(sitemap.status, 200);
   const xml = await sitemap.text();
-  assert.equal((xml.match(/<url>/g) || []).length, 6);
+  // todas las rutas públicas menos /agendar (que es noindex)
+  assert.equal((xml.match(/<url>/g) || []).length, routes.length - 1);
   assert(!xml.includes('/agendar'));
   for (const route of routes.filter((x) => x != '/agendar'))
     assert(xml.includes(`<loc>${siteOrigin + route}</loc>`));
@@ -190,7 +193,7 @@ try {
   assert(robotText.includes(siteOrigin + '/sitemap.xml'));
   const manifest = await fetch(base + '/manifest.webmanifest');
   assert.equal(manifest.status, 200);
-  assert.equal((await manifest.json()).lang, 'es-CO');
+  assert.equal((await manifest.json()).lang, 'es');
   const images = [];
   for (const path of [
     '/opengraph-image',
@@ -223,8 +226,9 @@ try {
     assert.equal(get.status, 405);
     assert.equal(get.headers.get('x-robots-tag'), 'noindex, nofollow');
   }
-  assert.equal(new Set(rows.map((x) => x.title)).size, 7);
-  assert.equal(new Set(rows.map((x) => x.descriptions[0])).size, 7);
+  // cada página tiene su propio título y descripción
+  assert.equal(new Set(rows.map((x) => x.title)).size, routes.length);
+  assert.equal(new Set(rows.map((x) => x.descriptions[0])).size, routes.length);
   await fs.writeFile(
     'screenshots/seo/verification.json',
     JSON.stringify({ base, rows, images, sitemap: xml, robots: robotText }, null, 2),
@@ -276,7 +280,7 @@ try {
     '\nSitemap, robots y manifest: HTTP 200. Sitemap: seis rutas indexables. API: GET 405 y POST inválido 422, ambos con X-Robots-Tag. Sin envío de correos.\n';
   await fs.writeFile('SEO-VERIFICACION.md', report);
   console.log(
-    'PASS: 7 rutas, head SSR, canonicals con parámetros, JSON-LD, headings, alt, enlaces, cabeceras, sitemap, robots, manifest e imágenes.',
+    `PASS: ${routes.length} rutas, head SSR, canonicals con parámetros, JSON-LD, headings, alt, enlaces, cabeceras, sitemap, robots, manifest e imágenes.`,
   );
 } finally {
   await browser.close();

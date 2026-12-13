@@ -663,7 +663,7 @@ export function BookingFlow() {
               ? 'Elige un horario para continuar.'
               : 'Escribe tu nombre y correo para confirmar.'}{' '}
           Al confirmar aceptas el{' '}
-          <Link href="/privacidad" target="_blank" style={{ textDecoration: 'underline' }}>
+          <Link href="/privacidad" target="_blank" rel="noopener" style={{ textDecoration: 'underline' }}>
             Aviso de privacidad
           </Link>
           .

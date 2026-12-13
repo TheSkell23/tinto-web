@@ -97,7 +97,7 @@ const isActive = (path: string, href: string) =>
  */
 export function OlivaNav() {
   const path = usePathname() ?? '/';
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
   const dark = path === '/'; // sobre el fondo pintado del hero: vidrio oscuro con letra clara
 
   useGSAP(
@@ -291,7 +291,7 @@ export function OlivaNav() {
   );
 
   return (
-    <div ref={root} className={`onav${dark ? '' : ' is-light'}`}>
+    <header ref={root} className={`onav${dark ? '' : ' is-light'}`}>
       <nav className="on-nav" aria-label="Principal">
         <div className="on-inner">
           <div className="on-bar">
@@ -357,6 +357,6 @@ export function OlivaNav() {
           <span className="on-tip">Diagnóstico gratis</span>
         </Link>
       </nav>
-    </div>
+    </header>
   );
 }

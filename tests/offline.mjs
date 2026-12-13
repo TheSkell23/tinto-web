@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import { BASE, launchOptions } from './_env.mjs';
 const captures = process.env.TEST_ARTIFACT_DIR || path.join(os.tmpdir(), 'oliva-offline-captures');
 await fs.mkdir(captures, { recursive: true });
-const base = process.argv[2] || process.env.TEST_BASE_URL || 'http://localhost:3000';
-const b = await chromium.launch();
+const base = process.argv[2] || BASE;
+const b = await chromium.launch(launchOptions);
 const passed = [];
 try {
   const context = await b.newContext({
@@ -105,7 +106,7 @@ try {
     cached.length === 6 && !cached.some((x) => x.startsWith('/api/') || x === '/contacto'),
   );
   await context.setOffline(false);
-  await p.waitForFunction(() => document.querySelector('h1')?.textContent?.includes('Un CRM'));
+  await p.waitForFunction(() => document.querySelector('h1')?.textContent?.includes('Asistentes de IA'));
   check('al volver la red recupera la URL solicitada', p.url() === base + '/producto');
   await fs.mkdir('reports/offline', { recursive: true });
   for (const width of [320, 375, 1440]) {

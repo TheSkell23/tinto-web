@@ -16,6 +16,7 @@ import {
   nosTeams,
   nosValues,
 } from '@/content/nosotros';
+import { hayResenas, resenas } from '@/content/resenas';
 import { NosotrosMotion } from './NosotrosMotion';
 import '@/components/HomeSections.css';
 import './nosotros.css';
@@ -241,6 +242,44 @@ export default function NosotrosPage() {
             />
           </div>
         </section>
+
+        {/* ---------- Reseñas reales: aparece sola con 3+ en src/content/resenas.ts ---------- */}
+        {hayResenas && (
+          <section className="hs-wall-wrap nos-reviews" aria-labelledby="nos-rev-t">
+            <span className="hs-mark" aria-hidden="true">
+              oliva
+            </span>
+            <header className="hs-board-head">
+              <div>
+                <span className="hs-eyebrow">Reseñas</span>
+                <h2 id="nos-rev-t" className="hs-h2" data-g="split">
+                  Lo que dicen los negocios que ya la usan
+                </h2>
+              </div>
+              <Link href="/agendar" className="hs-link">
+                Diagnóstico gratis →
+              </Link>
+            </header>
+            <div className="hs-wall">
+              {resenas.map((r, i) => (
+                <blockquote key={r.name + i} className={`hs-pin hs-quote q${i % 6}`} data-g="pin">
+                  <span className="hs-stars" aria-label="5 de 5 estrellas">
+                    ★★★★★
+                  </span>
+                  <p>“{r.quote}”</p>
+                  <footer>
+                    <span className="hs-avatar">{r.name.charAt(0)}</span>
+                    <span>
+                      <b>{r.name}</b>
+                      {r.role} · {r.business}
+                      {r.country ? ` · ${r.country}` : ''}
+                    </span>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ---------- 6. Cierre ---------- */}
         <section className="hs-close" aria-labelledby="nos-close-t">
